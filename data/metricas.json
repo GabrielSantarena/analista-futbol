@@ -1,0 +1,343 @@
+{
+ "global": {
+  "Reglas del curso": {
+   "log_loss": 0.3766,
+   "brier": 0.1184,
+   "auc": 0.73,
+   "goles": 345,
+   "xg_total": 865.3
+  },
+  "Logística simple": {
+   "log_loss": 0.2804,
+   "brier": 0.0787,
+   "auc": 0.7487,
+   "goles": 345,
+   "xg_total": 382.7
+  },
+  "Modelo propio": {
+   "log_loss": 0.2532,
+   "brier": 0.0717,
+   "auc": 0.8122,
+   "goles": 345,
+   "xg_total": 363.7
+  },
+  "StatsBomb (referencia)": {
+   "log_loss": 0.2502,
+   "brier": 0.0706,
+   "auc": 0.8167,
+   "goles": 345,
+   "xg_total": 350.5
+  }
+ },
+ "por_torneo": {
+  "Copa América 2024": {
+   "Reglas del curso": {
+    "log_loss": 0.3796,
+    "brier": 0.1197,
+    "auc": 0.7044,
+    "goles": 69,
+    "xg_total": 182.4
+   },
+   "Logística simple": {
+    "log_loss": 0.2822,
+    "brier": 0.0789,
+    "auc": 0.7224,
+    "goles": 69,
+    "xg_total": 80.2
+   },
+   "Modelo propio": {
+    "log_loss": 0.2531,
+    "brier": 0.0717,
+    "auc": 0.7948,
+    "goles": 69,
+    "xg_total": 75.7
+   },
+   "StatsBomb (referencia)": {
+    "log_loss": 0.2474,
+    "brier": 0.0698,
+    "auc": 0.8039,
+    "goles": 69,
+    "xg_total": 73.8
+   }
+  },
+  "Euro 2024": {
+   "Reglas del curso": {
+    "log_loss": 0.369,
+    "brier": 0.1152,
+    "auc": 0.7136,
+    "goles": 107,
+    "xg_total": 318.4
+   },
+   "Logística simple": {
+    "log_loss": 0.2543,
+    "brier": 0.0685,
+    "auc": 0.7258,
+    "goles": 107,
+    "xg_total": 137.1
+   },
+   "Modelo propio": {
+    "log_loss": 0.2334,
+    "brier": 0.0641,
+    "auc": 0.7921,
+    "goles": 107,
+    "xg_total": 125.3
+   },
+   "StatsBomb (referencia)": {
+    "log_loss": 0.2282,
+    "brier": 0.0627,
+    "auc": 0.8028,
+    "goles": 107,
+    "xg_total": 120.8
+   }
+  },
+  "Mundial 2022": {
+   "Reglas del curso": {
+    "log_loss": 0.382,
+    "brier": 0.1207,
+    "auc": 0.7511,
+    "goles": 169,
+    "xg_total": 364.6
+   },
+   "Logística simple": {
+    "log_loss": 0.303,
+    "brier": 0.0878,
+    "auc": 0.7747,
+    "goles": 169,
+    "xg_total": 165.4
+   },
+   "Modelo propio": {
+    "log_loss": 0.2712,
+    "brier": 0.0785,
+    "auc": 0.8307,
+    "goles": 169,
+    "xg_total": 162.7
+   },
+   "StatsBomb (referencia)": {
+    "log_loss": 0.2715,
+    "brier": 0.0781,
+    "auc": 0.8299,
+    "goles": 169,
+    "xg_total": 155.9
+   }
+  }
+ },
+ "calibracion": {
+  "Reglas del curso": [
+   {
+    "xg_predicho": 0.05,
+    "gol_real": 0.029,
+    "tiros": 1530
+   },
+   {
+    "xg_predicho": 0.3,
+    "gol_real": 0.106,
+    "tiros": 1374
+   },
+   {
+    "xg_predicho": 0.6,
+    "gol_real": 0.214,
+    "tiros": 571
+   },
+   {
+    "xg_predicho": 0.756,
+    "gol_real": 0.711,
+    "tiros": 45
+   }
+  ],
+  "Logística simple": [
+   {
+    "xg_predicho": 0.025,
+    "gol_real": 0.02,
+    "tiros": 245
+   },
+   {
+    "xg_predicho": 0.043,
+    "gol_real": 0.031,
+    "tiros": 1295
+   },
+   {
+    "xg_predicho": 0.077,
+    "gol_real": 0.098,
+    "tiros": 800
+   },
+   {
+    "xg_predicho": 0.122,
+    "gol_real": 0.124,
+    "tiros": 469
+   },
+   {
+    "xg_predicho": 0.192,
+    "gol_real": 0.143,
+    "tiros": 421
+   },
+   {
+    "xg_predicho": 0.303,
+    "gol_real": 0.255,
+    "tiros": 188
+   },
+   {
+    "xg_predicho": 0.473,
+    "gol_real": 0.37,
+    "tiros": 46
+   },
+   {
+    "xg_predicho": 0.746,
+    "gol_real": 0.696,
+    "tiros": 56
+   }
+  ],
+  "Modelo propio": [
+   {
+    "xg_predicho": 0.019,
+    "gol_real": 0.019,
+    "tiros": 924
+   },
+   {
+    "xg_predicho": 0.043,
+    "gol_real": 0.043,
+    "tiros": 1007
+   },
+   {
+    "xg_predicho": 0.078,
+    "gol_real": 0.06,
+    "tiros": 603
+   },
+   {
+    "xg_predicho": 0.122,
+    "gol_real": 0.117,
+    "tiros": 349
+   },
+   {
+    "xg_predicho": 0.193,
+    "gol_real": 0.204,
+    "tiros": 285
+   },
+   {
+    "xg_predicho": 0.314,
+    "gol_real": 0.281,
+    "tiros": 185
+   },
+   {
+    "xg_predicho": 0.479,
+    "gol_real": 0.5,
+    "tiros": 88
+   },
+   {
+    "xg_predicho": 0.729,
+    "gol_real": 0.671,
+    "tiros": 79
+   }
+  ],
+  "StatsBomb (referencia)": [
+   {
+    "xg_predicho": 0.018,
+    "gol_real": 0.022,
+    "tiros": 959
+   },
+   {
+    "xg_predicho": 0.044,
+    "gol_real": 0.034,
+    "tiros": 994
+   },
+   {
+    "xg_predicho": 0.076,
+    "gol_real": 0.073,
+    "tiros": 641
+   },
+   {
+    "xg_predicho": 0.12,
+    "gol_real": 0.125,
+    "tiros": 335
+   },
+   {
+    "xg_predicho": 0.192,
+    "gol_real": 0.217,
+    "tiros": 272
+   },
+   {
+    "xg_predicho": 0.311,
+    "gol_real": 0.279,
+    "tiros": 154
+   },
+   {
+    "xg_predicho": 0.487,
+    "gol_real": 0.527,
+    "tiros": 93
+   },
+   {
+    "xg_predicho": 0.763,
+    "gol_real": 0.694,
+    "tiros": 72
+   }
+  ]
+ },
+ "importancia": [
+  {
+   "variable": "angulo",
+   "importancia": 0.04468
+  },
+  {
+   "variable": "distancia",
+   "importancia": 0.01122
+  },
+  {
+   "variable": "parte_cuerpo",
+   "importancia": 0.0081
+  },
+  {
+   "variable": "rivales_cono",
+   "importancia": 0.00801
+  },
+  {
+   "variable": "arquero_dist",
+   "importancia": 0.00519
+  },
+  {
+   "variable": "rivales_cerca",
+   "importancia": 0.00461
+  },
+  {
+   "variable": "tipo_pase",
+   "importancia": 0.00149
+  },
+  {
+   "variable": "arquero_en_linea",
+   "importancia": 0.00144
+  },
+  {
+   "variable": "altura_pase",
+   "importancia": 0.00131
+  },
+  {
+   "variable": "tecnica",
+   "importancia": 0.00092
+  },
+  {
+   "variable": "bajo_presion",
+   "importancia": 0.00059
+  },
+  {
+   "variable": "patron_juego",
+   "importancia": 0.0003
+  },
+  {
+   "variable": "primer_toque",
+   "importancia": 4e-05
+  },
+  {
+   "variable": "tras_regate",
+   "importancia": 0.0
+  },
+  {
+   "variable": "mano_a_mano",
+   "importancia": -0.0002
+  },
+  {
+   "variable": "tipo_tiro",
+   "importancia": -0.00044
+  }
+ ],
+ "n_train": 39226,
+ "n_test": 3520,
+ "tasa_penal": 0.756
+}

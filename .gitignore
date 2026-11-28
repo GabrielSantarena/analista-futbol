@@ -1,0 +1,9 @@
+cache/
+__pycache__/
+*.pyc
+*.log
+.venv/
+.ipynb_checkpoints/
+.instalado
+_site/
+data/ligas/

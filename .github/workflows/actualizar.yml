@@ -1,0 +1,50 @@
+# Baja las ligas, entrena el modelo y publica el dashboard en GitHub Pages.
+# Corre solo cuatro veces por día (8:17, 12:17, 16:17 y 20:17 hora argentina), al subir cambios
+# y cuando lo lanzás a mano desde la pestaña Actions ("Run workflow").
+name: Actualizar prode
+
+on:
+  schedule:
+    - cron: "17 11,15,19,23 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ligas.txt
+      - name: Instalar librerías
+        run: pip install -r requirements-ligas.txt
+      - name: Bajar ligas y predecir
+        run: python scripts/04_ligas.py
+      - name: Armar el dashboard
+        run: python scripts/05_exportar_html.py --salida _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

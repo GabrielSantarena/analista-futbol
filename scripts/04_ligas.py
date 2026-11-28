@@ -1,0 +1,101 @@
+"""Paso 4: ligas actuales (football-data.co.uk) + predicciones para el prode.
+
+Baja resultados, xG (Europa), tiros y cuotas; entrena un modelo Poisson por liga;
+predice los próximos partidos y mide cómo le habría ido en lo que va de la temporada.
+
+Uso:
+    python scripts/04_ligas.py                       # ligas por defecto
+    python scripts/04_ligas.py --ligas ARG E0 SP1    # solo algunas
+    python scripts/04_ligas.py --todas               # las 35 ligas disponibles
+
+Correrlo desde tu PC o Colab (football-data.co.uk tiene que ser accesible).
+Los archivos se actualizan cada 2-3 días: volvé a correrlo antes de cada fecha.
+"""
+import argparse
+import json
+import sys
+from datetime import date, timedelta
+from pathlib import Path
+
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from futbol import ligas as L  # noqa: E402
+from futbol.extraccion import configurar_logging  # noqa: E402
+
+POR_DEFECTO = ["ARG", "BRA", "CHL", "COL", "MEX", "USA", "E0", "E1", "SP1", "I1", "D1", "F1", "N1", "P1"]
+SALIDA = Path("data/ligas")
+
+
+def temporada_anterior(t: str) -> str:
+    a = int(t[:2]) - 1
+    return f"{a:02d}{a + 1:02d}"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ligas", nargs="*", default=POR_DEFECTO)
+    ap.add_argument("--todas", action="store_true")
+    ap.add_argument("--sin-backtest", action="store_true")
+    args = ap.parse_args()
+    codigos = list(L.EUROPA) + list(L.NUEVAS) if args.todas else args.ligas
+    SALIDA.mkdir(parents=True, exist_ok=True)
+    log = configurar_logging("data/errores_extraccion.log")
+
+    temp = L.temporada_europea()
+    partidos = []
+    for c in codigos:
+        try:
+            if c in L.EUROPA:
+                # Temporada actual + anterior (la anterior pesa poco por el decaimiento, pero ayuda al arranque)
+                df = pd.concat([L.descargar_europa(c, temporada_anterior(temp)), L.descargar_europa(c, temp)])
+            elif c in L.NUEVAS:
+                df = L.descargar_nueva(c, desde=date.today() - timedelta(days=550))
+            else:
+                log.warning("Código de liga desconocido: %s", c)
+                continue
+            partidos.append(df)
+            log.info("%s: %d partidos", c, len(df))
+        except Exception as e:
+            log.error("No se pudo bajar %s: %s", c, e)
+    if not partidos:
+        sys.exit("No se bajó ninguna liga. Revisá la conexión o data/errores_extraccion.log")
+    partidos = pd.concat(partidos, ignore_index=True)
+    partidos.to_parquet(SALIDA / "partidos.parquet", index=False)
+
+    proximos = L.descargar_proximos()
+    proximos = proximos[proximos.codigo.isin(codigos) & (proximos.fecha >= pd.Timestamp(date.today()) - pd.Timedelta(days=1))]
+
+    predicciones, rankings, metricas, backtests = [], [], {}, []
+    for c, p in partidos.groupby("codigo"):
+        # Liga actual = última temporada; el modelo usa todo con decaimiento
+        modelo = L.ModeloPoisson().fit(p)
+        r = modelo.ranking()
+        r.insert(0, "codigo", c)
+        rankings.append(r)
+        px = proximos[proximos.codigo == c]
+        if len(px):
+            pr = L.predecir_partidos(modelo, px)
+            pr.insert(0, "codigo", c)
+            predicciones.append(pr)
+        if not args.sin_backtest:
+            ultima = p[p.temporada == p.temporada.max()]
+            desde = ultima.fecha.min() + pd.Timedelta(days=21)
+            bt = L.backtest(p, desde=desde)
+            if len(bt):
+                bt.insert(0, "codigo", c)
+                backtests.append(bt)
+                metricas[c] = L.evaluar_backtest(bt)
+                log.info("%s backtest: %s", c, metricas[c])
+
+    pd.concat(rankings).to_parquet(SALIDA / "ranking.parquet", index=False)
+    (pd.concat(predicciones) if predicciones else pd.DataFrame()).to_parquet(SALIDA / "predicciones.parquet", index=False)
+    if backtests:
+        pd.concat(backtests).to_parquet(SALIDA / "backtest.parquet", index=False)
+    json.dump({"actualizado": str(date.today()), "backtest": metricas}, open(SALIDA / "metricas.json", "w"),
+              ensure_ascii=False, indent=1)
+    log.info("Listo: %d partidos, %d predicciones", len(partidos), sum(len(x) for x in predicciones))
+
+
+if __name__ == "__main__":
+    main()

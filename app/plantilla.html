@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1118">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prode">
+<meta name="description" content="Predicciones para el prode: 1X2, doble oportunidad y goles de las ligas de hoy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1118'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%232ecc71' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ffb000'/%3E%3C/svg%3E">
+<title>Prode · Gabriel Santarena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1118; --panel: #121b26; --panel2: #172231; --line: #243246; --fg: #e8edf2; --muted: #93a0b0;
+    --verde: #2ecc71; --rojo: #e85d5d; --azul: #3d8bff; --rosa: #ff5fb0; --amarillo: #f5b13d; --cancha: #5b6b7f;
+    --radius: 10px; --ambar: #ffb000;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header.top { position: sticky; top: 0; z-index: 10; background: rgba(11,17,24,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .top-in { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 10px 16px; }
+  .brand { font-weight: 700; white-space: nowrap; }
+  nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  nav::-webkit-scrollbar { display: none; }
+  nav[hidden], header.top[hidden] { display: none; }
+  nav button { background: none; border: 0; color: var(--muted); padding: 8px 12px; border-radius: 8px; font: inherit; cursor: pointer; white-space: nowrap; }
+  nav button:hover { color: var(--fg); background: var(--panel); }
+  nav button.on { color: var(--fg); background: var(--panel2); box-shadow: inset 0 -2px 0 var(--azul); }
+  main { max-width: 1200px; margin: 0 auto; padding: 18px 16px 60px; }
+  section[data-sec] > h1 { margin: 4px 0 4px; font-size: 26px; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin: 0 0 16px; }
+  .controls label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+  select, input[type=range] { font: inherit; }
+  select { background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; max-width: 100%; }
+  .chk { flex-direction: row !important; align-items: center; gap: 6px !important; color: var(--fg) !important; font-size: 14px !important; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; min-width: 0; }
+  .card h2 { font-size: 15px; margin: 0 0 10px; font-weight: 600; }
+  .card h2 small { color: var(--muted); font-weight: 400; }
+  .kpis { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-bottom: 14px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
+  .kpi .l { color: var(--muted); font-size: 12px; }
+  .kpi .v { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .kpi .d { color: var(--muted); font-size: 12px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
+  .tabs button { background: var(--panel); border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: 14px; }
+  .tabs button.on { color: var(--fg); border-color: var(--azul); background: #16263c; }
+  .tw { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child, th.l, td.l { text-align: left; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; cursor: pointer; user-select: none; position: sticky; top: 0; background: var(--panel); }
+  th.s::after { content: " ↓"; } th.s.asc::after { content: " ↑"; }
+  tr.click { cursor: pointer; } tr.click:hover td { background: var(--panel2); } tr.sel td { background: #16263c; }
+  .scroll { max-height: 460px; overflow: auto; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { font-family: inherit; }
+  .tip { position: fixed; z-index: 50; pointer-events: none; background: #0f1824; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.4); max-width: 260px; }
+  .tip .m { color: var(--muted); }
+  .leg { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .leg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+  .badge { display: inline-block; min-width: 28px; text-align: center; padding: 2px 7px; border-radius: 6px; font-weight: 700; font-size: 13px; }
+  .b1 { background: #1d3b2b; color: #7ee2a4; } .bX { background: #3a3220; color: #f5c46a; } .b2 { background: #3b2130; color: #ff9ccc; }
+  .conf-alta { color: var(--verde); } .conf-media { color: var(--amarillo); } .conf-baja { color: var(--muted); }
+  .bar3 { display: flex; height: 22px; border-radius: 6px; overflow: hidden; min-width: 180px; font-size: 11px; font-weight: 600; }
+  .bar3 span { display: flex; align-items: center; justify-content: center; color: #08111a; overflow: hidden; }
+  .mk { color: var(--muted); font-size: 11px; margin-top: 3px; }
+  .match { display: grid; grid-template-columns: minmax(180px, 1.2fr) minmax(200px, 1fr) auto; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .consejo { display: flex; gap: 14px; text-align: center; }
+  .extras { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font-size: 12px; color: var(--muted); }
+  .chip b { color: var(--fg); } .chip.alto { border-color: var(--verde); } .chip.alto b { color: var(--verde); }
+  @media (max-width: 760px) { .match { grid-template-columns: 1fr; gap: 8px; } .consejo { justify-content: space-between; } }
+  .forma span { display: inline-block; width: 18px; height: 18px; line-height: 18px; text-align: center; border-radius: 4px; font-size: 11px; font-weight: 700; margin-left: 2px; color: #08111a; }
+  .fG { background: var(--verde); } .fE { background: var(--amarillo); } .fP { background: var(--rojo); }
+  .note { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  .empty { padding: 26px; text-align: center; color: var(--muted); }
+  .empty code { color: var(--fg); background: var(--panel2); padding: 2px 6px; border-radius: 5px; }
+  .pbar { display: grid; grid-template-columns: 150px 1fr 40px; gap: 8px; align-items: center; font-size: 13px; margin: 5px 0; }
+  .pbar .t { height: 10px; background: var(--panel2); border-radius: 5px; overflow: hidden; }
+  .pbar .t b { display: block; height: 100%; border-radius: 5px; }
+  .pbar .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .big { font-size: 54px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  .pr-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 2px 0 12px; }
+  .pr-brand { font: 700 26px "Space Grotesk", Inter, sans-serif; margin: 0; }
+  .pr-sel { height: 44px; border-radius: 10px; border-color: #2a3a50; background: #121b26; font-weight: 500; max-width: 62%; }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--panel); border-radius: 10px; padding: 3px; margin-bottom: 10px; max-width: 620px; }
+  .seg button { height: 34px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font: 500 13px Inter, sans-serif; cursor: pointer; }
+  .seg button.on { background: #1e2e44; color: var(--fg); }
+  .dias { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--line); margin-bottom: 4px; scrollbar-width: none; }
+  .dias button { height: 40px; padding: 0 12px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font: 500 13px Inter, sans-serif; white-space: nowrap; cursor: pointer; }
+  .dias button.on { border-bottom-color: var(--verde); color: var(--fg); font-weight: 600; }
+  .plist { display: flex; flex-direction: column; gap: 6px; max-width: 760px; }
+  .prow { display: grid; grid-template-columns: 50px minmax(0, 1fr) 44px 44px 44px; gap: 6px; align-items: center; padding: 8px 4px; border: 0; border-bottom: 1px solid #1a2533; background: none; color: inherit; text-align: left; font: inherit; width: 100%; cursor: pointer; }
+  .prow:hover { background: #0f1822; }
+  .phead { cursor: default; font: 600 11px "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); border: 0; padding-bottom: 0; }
+  .phead:hover { background: none; } .phead span:nth-child(n+3) { text-align: center; }
+  .hora { font: 600 14px "IBM Plex Mono", ui-monospace, monospace; }
+  .eq { min-width: 0; display: flex; flex-direction: column; }
+  .eq small { font-size: 10px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  .eq b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .eq .vis { font-size: 13px; color: #b8c2cf; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .caja { height: 36px; border-radius: 6px; background: var(--panel); color: var(--muted); display: flex; align-items: center; justify-content: center; font: 600 13px "IBM Plex Mono", ui-monospace, monospace; box-sizing: border-box; }
+  .caja.on { background: var(--verde); color: #07120c; } .caja.doble { border: 2px solid var(--verde); background: none; color: var(--fg); }
+  .pabierto { background: var(--panel); border: 1px solid var(--verde); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .ptop { display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; gap: 6px; align-items: end; background: none; border: 0; color: inherit; text-align: left; font: inherit; padding: 0; cursor: pointer; }
+  .ptop .eq b { font-size: 16px; white-space: normal; } .ptop .eq span { color: #b8c2cf; font-size: 14px; }
+  .big { text-align: right; display: flex; flex-direction: column; }
+  .big strong { font: 600 36px "IBM Plex Mono", ui-monospace, monospace; line-height: 1; color: var(--ambar); text-shadow: 0 0 12px rgba(255,176,0,.45); }
+  .big small { font-size: 12px; color: var(--muted); }
+  .barra { display: flex; gap: 3px; height: 8px; } .barra i { display: block; border-radius: 4px; }
+  .mk2 { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); flex-wrap: wrap; }
+  .fila3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; text-align: center; }
+  .fila3 div { background: var(--panel2); border-radius: 8px; padding: 6px 0; } .fila3 small { display: block; font-size: 10px; color: var(--muted); }
+  .fila3 b.verde { color: var(--verde); }
+  .leyenda { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 11px; color: var(--muted); padding: 10px 4px; max-width: 760px; }
+  .leyenda span { display: flex; align-items: center; gap: 5px; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; box-sizing: border-box; } .sw.on { background: var(--verde); } .sw.doble { border: 2px solid var(--verde); }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 30px; }
+  @media (max-width: 640px) { .brand { display: none; } .pbar { grid-template-columns: 110px 1fr 34px; } section[data-sec] > h1 { font-size: 22px; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><div class="brand">⚽ Analista de fútbol</div><nav id="nav"></nav></div></header>
+<main id="main"></main>
+<div id="tip" class="tip" hidden></div>
+<script>const DATA = /*__DATOS__*/null;</script>
+<script>
+"use strict";
+// ---------------------------------------------------------------- utilidades
+const NS = "http://www.w3.org/2000/svg";
+const C = { verde: "#2ecc71", rojo: "#e85d5d", azul: "#3d8bff", rosa: "#ff5fb0", amarillo: "#f5b13d", muted: "#93a0b0", line: "#243246", cancha: "#5b6b7f", fg: "#e8edf2", bg: "#0b1118", panel2: "#172231" };
+const COMPS = ["Mundial 2022", "Copa América 2024", "Euro 2024"];
+
+function h(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "style" && typeof v === "object") Object.assign(e.style, v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(k));
+  return e;
+}
+function s(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) if (v != null) e.setAttribute(k, v);
+  if (parent) parent.append(e);
+  return e;
+}
+function filas(cols) {
+  const ks = Object.keys(cols), n = cols[ks[0]].length, out = new Array(n);
+  for (let i = 0; i < n; i++) { const o = {}; for (const k of ks) o[k] = cols[k][i]; out[i] = o; }
+  return out;
+}
+const num = (v, d = 2) => v == null || Number.isNaN(v) ? "—" : Number(v).toFixed(d).replace(".", ",");
+const pct = (v, d = 0) => v == null || Number.isNaN(v) ? "—" : (100 * v).toFixed(d).replace(".", ",") + "%";
+const signo = (v, d = 2) => v == null ? "—" : (v > 0 ? "+" : "") + num(v, d);
+const fecha = (iso) => { if (!iso) return ""; const [y, m, d] = iso.slice(0, 10).split("-"); return `${d}/${m}/${y.slice(2)}`; };
+const corto = (n) => { const p = String(n).split(" "); if (p.length <= 2) return p[p.length - 1];
+  const part = ["de", "di", "da", "del", "van", "von", "dos", "le", "la", "mac"]; if (part.includes(p[p.length - 2].toLowerCase())) return p.slice(-2).join(" ");
+  return p.length >= 4 ? p[p.length - 2] : p[p.length - 1]; };
+const uniq = (a) => [...new Set(a)];
+const sum = (a, f = (x) => x) => a.reduce((t, x) => t + (+f(x) || 0), 0);
+
+const tip = document.getElementById("tip");
+function mostrarTip(ev, lineas) {
+  tip.replaceChildren(...lineas.map(([t, m]) => h("div", { class: m ? "m" : null }, t)));
+  tip.hidden = false;
+  const w = tip.offsetWidth, hh = tip.offsetHeight;
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
+  if (y + hh > innerHeight - 8) y = ev.clientY - hh - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function conTip(el, lineas) {
+  el.addEventListener("mousemove", (ev) => mostrarTip(ev, typeof lineas === "function" ? lineas() : lineas));
+  el.addEventListener("mouseleave", () => { tip.hidden = true; });
+  el.style.cursor = "default";
+}
+function selectEl(opciones, valor, onchange, etiqueta) {
+  const sel = h("select", { onchange: (e) => onchange(e.target.value) },
+    opciones.map((o) => { const [v, t] = Array.isArray(o) ? o : [o, o]; return h("option", { value: v, selected: String(v) === String(valor) }, t); }));
+  return etiqueta ? h("label", {}, etiqueta, sel) : sel;
+}
+function tabla(cols, datos, { orden, asc = false, alto, onFila, sel, filaClase } = {}) {
+  let k = orden, a = asc;
+  const wrap = h("div", { class: "tw" + (alto ? " scroll" : "") });
+  if (alto) wrap.style.maxHeight = alto + "px";
+  const pintar = () => {
+    const d = k ? [...datos].sort((x, y) => { const vx = x[k], vy = y[k];
+      if (vx == null) return 1; if (vy == null) return -1; return (vx > vy ? 1 : vx < vy ? -1 : 0) * (a ? 1 : -1); }) : datos;
+    const thead = h("thead", {}, h("tr", {}, cols.map((c) => h("th", { class: [c.izq ? "l" : "", c.k === k ? "s" + (a ? " asc" : "") : ""].join(" "),
+      onclick: () => { if (c.sinOrden) return; a = c.k === k ? !a : !!c.asc; k = c.k; pintar(); } }, c.t))));
+    const tbody = h("tbody", {}, d.map((f) => h("tr", { class: [onFila ? "click" : "", sel && sel(f) ? "sel" : "", filaClase ? filaClase(f) : ""].join(" "),
+      onclick: onFila ? () => onFila(f) : null }, cols.map((c) => { const v = c.f ? c.f(f[c.k], f) : f[c.k];
+        return h("td", { class: c.izq ? "l" : null }, v == null ? "—" : v); }))));
+    wrap.replaceChildren(h("table", {}, thead, tbody));
+  };
+  pintar();
+  return wrap;
+}
+function card(titulo, ...kids) { return h("div", { class: "card" }, titulo ? h("h2", {}, ...[].concat(titulo)) : null, ...kids); }
+function kpi(l, v, d) { return h("div", { class: "kpi" }, h("div", { class: "l" }, l), h("div", { class: "v" }, v), d ? h("div", { class: "d" }, d) : null); }
+function vacio(texto) { return h("div", { class: "empty" }, texto); }
+
+// ---------------------------------------------------------------- canchas (coordenadas StatsBomb 120x80)
+function mediaCancha(ancho = 420) {
+  const pad = 8, sc = (ancho - 2 * pad) / 80, alto = 2 * pad + 62 * sc;
+  const svg = s("svg", { viewBox: `0 0 ${ancho} ${alto}`, role: "img" });
+  const px = (y) => pad + y * sc, py = (x) => pad + (120 - x) * sc;
+  const st = { fill: "none", stroke: C.cancha, "stroke-width": 1.2 };
+  const rect = (x0, x1, y0, y1) => s("rect", { x: px(y0), y: py(x1), width: (y1 - y0) * sc, height: (x1 - x0) * sc, ...st }, svg);
+  rect(58, 120, 0, 80); rect(102, 120, 18, 62); rect(114, 120, 30, 50);
+  s("line", { x1: px(36), x2: px(44), y1: py(120), y2: py(120), stroke: C.fg, "stroke-width": 4 }, svg);
+  s("circle", { cx: px(40), cy: py(108), r: 1.8, fill: C.cancha }, svg);
+  const r = 10 * sc, ang = Math.acos(6 / 10);
+  s("path", { d: `M ${px(40 - 10 * Math.sin(ang))} ${py(102)} A ${r} ${r} 0 0 0 ${px(40 + 10 * Math.sin(ang))} ${py(102)}`, ...st }, svg);
+  s("path", { d: `M ${px(30)} ${py(60)} A ${r} ${r} 0 0 1 ${px(50)} ${py(60)}`, ...st }, svg);
+  return { svg, px, py, sc, ancho, alto };
+}
+function canchaEntera(ancho = 600) {
+  const pad = 8, sc = (ancho - 2 * pad) / 120, alto = 2 * pad + 80 * sc;
+  const svg = s("svg", { viewBox: `0 0 ${ancho} ${alto}`, role: "img" });
+  const px = (x) => pad + x * sc, py = (y) => pad + y * sc;
+  const st = { fill: "none", stroke: C.cancha, "stroke-width": 1.2 };
+  const capa = s("g", {}, svg);
+  const lineas = s("g", {}, svg);
+  s("rect", { x: px(0), y: py(0), width: 120 * sc, height: 80 * sc, ...st }, lineas);
+  s("line", { x1: px(60), x2: px(60), y1: py(0), y2: py(80), ...st }, lineas);
+  s("circle", { cx: px(60), cy: py(40), r: 10 * sc, ...st }, lineas);
+  for (const [a, b] of [[0, 18], [102, 120]]) s("rect", { x: px(a), y: py(18), width: 18 * sc, height: 44 * sc, ...st }, lineas);
+  for (const [a, b] of [[0, 6], [114, 120]]) s("rect", { x: px(a), y: py(30), width: 6 * sc, height: 20 * sc, ...st }, lineas);
+  return { svg, px, py, sc, capa, frente: s("g", {}, svg) };
+}
+
+// ---------------------------------------------------------------- gráficos
+function mapaTiros(tiros, titulo) {
+  const c = mediaCancha(420);
+  const orden = [...tiros].sort((a, b) => a.gol - b.gol);
+  for (const t of orden) {
+    const r = 3 + Math.sqrt(t.xg) * 14, x = c.px(t.y), y = c.py(Math.max(t.x, 59));
+    const fill = t.gol ? C.verde : C.muted, op = t.gol ? 0.92 : 0.45;
+    const m = t.cabeza ? s("path", { d: `M ${x} ${y - r} L ${x + r} ${y + r * 0.8} L ${x - r} ${y + r * 0.8} Z`, fill, "fill-opacity": op, stroke: t.gol ? "#fff" : "none" }, c.svg)
+                       : s("circle", { cx: x, cy: y, r, fill, "fill-opacity": op, stroke: t.gol ? "#fff" : "none", "stroke-width": 0.8 }, c.svg);
+    conTip(m, [[t.apodo || t.jugador], [`${t.equipo} · min ${t.minuto}`, 1], [`xG ${num(t.xg)} · StatsBomb ${num(t.xg_statsbomb)}`, 1],
+      [t.gol ? "⚽ Gol" : (t.resultado || ""), !t.gol], ...(t.penal ? [["Penal", 1]] : [])]);
+  }
+  c.svg.setAttribute("aria-label", titulo || "Mapa de tiros");
+  return h("div", {}, c.svg, h("div", { class: "leg" }, h("span", {}, h("i", { style: { background: C.verde } }), "Gol"),
+    h("span", {}, h("i", { style: { background: C.muted } }), "Sin gol"), h("span", {}, "▲ de cabeza"), h("span", {}, "Tamaño = xG")));
+}
+
+function ejes(svg, x, y, W, H, m, { xt, yt, xf = (v) => v, yf = (v) => v, xlab, ylab } = {}) {
+  const g = s("g", {}, svg);
+  for (const v of yt) { s("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: C.line }, g);
+    s("text", { x: m.l - 6, y: y(v) + 4, "text-anchor": "end", fill: C.muted, "font-size": 11 }, g).textContent = yf(v); }
+  for (const v of xt) s("text", { x: x(v), y: H - m.b + 16, "text-anchor": "middle", fill: C.muted, "font-size": 11 }, g).textContent = xf(v);
+  s("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: C.cancha }, g);
+  if (xlab) s("text", { x: (m.l + W - m.r) / 2, y: H - 4, "text-anchor": "middle", fill: C.muted, "font-size": 11 }, g).textContent = xlab;
+  if (ylab) { const t = s("text", { x: 12, y: (m.t + H - m.b) / 2, "text-anchor": "middle", fill: C.muted, "font-size": 11, transform: `rotate(-90 12 ${(m.t + H - m.b) / 2})` }, g); t.textContent = ylab; }
+}
+const ticks = (max, n = 5) => { const paso = [0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10, 20, 50].find((p) => max / p <= n) || 100; const o = []; for (let v = 0; v <= max + 1e-9; v += paso) o.push(+v.toFixed(4)); return o; };
+
+function xgFlow(tiros, local, visitante) {
+  const W = 760, H = 300, m = { l: 40, r: 14, t: 14, b: 34 };
+  const tmax = Math.max(95, ...tiros.map((t) => t.minuto + 3));
+  const series = [local, visitante].map((eq, i) => {
+    const ts = tiros.filter((t) => t.equipo === eq).sort((a, b) => a.minuto * 60 + a.segundo - b.minuto * 60 - b.segundo);
+    let acc = 0; const pts = [[0, 0]];
+    for (const t of ts) { const mm = t.minuto + t.segundo / 60; pts.push([mm, acc]); acc += t.xg; pts.push([mm, acc]); }
+    pts.push([tmax, acc]);
+    return { eq, color: i ? C.rosa : C.azul, pts, ts, total: acc };
+  });
+  const ymax = Math.max(1, ...series.map((s_) => s_.total)) * 1.1;
+  const x = (v) => m.l + (v / tmax) * (W - m.l - m.r), y = (v) => H - m.b - (v / ymax) * (H - m.t - m.b);
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "xG acumulado minuto a minuto" });
+  ejes(svg, x, y, W, H, m, { xt: [0, 15, 30, 45, 60, 75, 90, ...(tmax > 105 ? [105, 120] : [])], yt: ticks(ymax, 4), yf: (v) => num(v, 1), xlab: "Minuto" });
+  for (const v of [45, 90]) if (v < tmax) s("line", { x1: x(v), x2: x(v), y1: m.t, y2: H - m.b, stroke: C.cancha, "stroke-dasharray": "3 4" }, svg);
+  for (const se of series) {
+    s("path", { d: "M " + se.pts.map(([a, b]) => `${x(a)} ${y(b)}`).join(" L "), fill: "none", stroke: se.color, "stroke-width": 2.6 }, svg);
+    let acc = 0;
+    for (const t of se.ts) { acc += t.xg; const mm = t.minuto + t.segundo / 60;
+      const dot = s("circle", { cx: x(mm), cy: y(acc), r: t.gol ? 7 : 3.5, fill: t.gol ? se.color : C.bg, stroke: t.gol ? "#fff" : se.color, "stroke-width": t.gol ? 1.5 : 1.2 }, svg);
+      conTip(dot, [[t.apodo], [`min ${t.minuto} · xG ${num(t.xg)}`, 1], [t.gol ? "⚽ Gol" : t.resultado || "", !t.gol]]);
+      if (t.gol) s("text", { x: x(mm) + 6, y: y(acc) - 9, fill: C.fg, "font-size": 11 }, svg).textContent = corto(t.apodo); }
+  }
+  return h("div", {}, svg, h("div", { class: "leg" }, series.map((se) => h("span", {}, h("i", { style: { background: se.color } }),
+    `${se.eq}: ${num(se.total)} xG · ${se.ts.filter((t) => t.gol).length} goles`))));
+}
+
+function redPases(red, color) {
+  if (!red || !red.n.length) return vacio("Sin datos de pases para este equipo.");
+  const c = canchaEntera(640);
+  const maxA = Math.max(...red.a.map((a) => a[2]), 1), maxN = Math.max(...red.n.map((n) => n[4]), 1);
+  for (const [i, j, n] of red.a) { const a = red.n[i], b = red.n[j];
+    const l = s("line", { x1: c.px(a[2]), y1: c.py(a[3]), x2: c.px(b[2]), y2: c.py(b[3]), stroke: color, "stroke-width": 1 + 9 * n / maxA, "stroke-opacity": 0.2 + 0.6 * n / maxA, "stroke-linecap": "round" }, c.capa);
+    conTip(l, [[`${corto(a[0])} ↔ ${corto(b[0])}`], [`${n} pases`, 1]]); }
+  for (const n of red.n) { const r = 8 + 14 * n[4] / maxN;
+    const g = s("g", {}, c.frente);
+    s("circle", { cx: c.px(n[2]), cy: c.py(n[3]), r, fill: C.bg, stroke: color, "stroke-width": 2.5 }, g);
+    s("text", { x: c.px(n[2]), y: c.py(n[3]) + 4, "text-anchor": "middle", fill: C.fg, "font-size": 11, "font-weight": 700 }, g).textContent = n[1] ?? "";
+    s("text", { x: c.px(n[2]), y: c.py(n[3]) + r + 12, "text-anchor": "middle", fill: C.fg, "font-size": 10, "paint-order": "stroke", stroke: C.bg, "stroke-width": 3 }, g).textContent = corto(n[0]);
+    conTip(g, [[n[0]], [`Participó en ${n[4]} pases`, 1]]); }
+  return h("div", {}, c.svg, h("div", { class: "note" }, "11 inicial hasta el primer cambio. Círculo = posición media; línea = pases entre los dos (3 o más)."));
+}
+
+function mapaCalor(v) {
+  if (!v) return vacio("Sin datos de toques (necesita 90+ minutos).");
+  const c = canchaEntera(600), tot = sum(v), mx = Math.max(...v);
+  for (let i = 0; i < 12; i++) for (let j = 0; j < 8; j++) { const n = v[i * 8 + j]; if (!n) continue;
+    const r = s("rect", { x: c.px(i * 10), y: c.py(j * 10), width: 10 * c.sc, height: 10 * c.sc, fill: C.rosa, "fill-opacity": 0.08 + 0.82 * n / mx }, c.capa);
+    conTip(r, [[`${pct(n / tot)} de sus toques`], [`${n} acciones`, 1]]);
+    if (n / tot >= 0.03) s("text", { x: c.px(i * 10 + 5), y: c.py(j * 10 + 5) + 4, "text-anchor": "middle", fill: C.fg, "font-size": 10, "pointer-events": "none" }, c.frente).textContent = pct(n / tot); }
+  return h("div", {}, c.svg, h("div", { class: "note" }, "Ataca hacia la derecha →"));
+}
+
+function barrasH(datos, { etiqueta, valor, color, fmt = (v) => num(v), titulo }) {
+  const W = 640, bh = 24, m = { l: 160, r: 56, t: 6, b: 6 }, H = m.t + m.b + datos.length * bh;
+  const vals = datos.map(valor), mn = Math.min(0, ...vals), mx = Math.max(0, ...vals), rng = (mx - mn) || 1;
+  const x = (v) => m.l + (v - mn) / rng * (W - m.l - m.r);
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": titulo || "Gráfico de barras" });
+  s("line", { x1: x(0), x2: x(0), y1: m.t, y2: H - m.b, stroke: C.cancha }, svg);
+  datos.forEach((d, i) => { const v = valor(d), y = m.t + i * bh;
+    s("text", { x: m.l - 8, y: y + bh / 2 + 4, "text-anchor": "end", fill: C.fg, "font-size": 12 }, svg).textContent = etiqueta(d);
+    const r = s("rect", { x: Math.min(x(0), x(v)), y: y + 4, width: Math.max(1, Math.abs(x(v) - x(0))), height: bh - 8, rx: 3, fill: color(d, v) }, svg);
+    conTip(r, [[etiqueta(d)], [fmt(v), 1]]);
+    s("text", { x: v >= 0 ? x(v) + 5 : x(v) - 5, y: y + bh / 2 + 4, "text-anchor": v >= 0 ? "start" : "end", fill: C.muted, "font-size": 11 }, svg).textContent = fmt(v); });
+  return svg;
+}
+
+function barrasPartidos(ep) {
+  const W = 640, H = 300, m = { l: 36, r: 10, t: 22, b: 64 }, n = ep.length;
+  const ymax = Math.max(1, ...ep.flatMap((e) => [e.xg_favor, e.xg_contra])) * 1.15;
+  const bw = (W - m.l - m.r) / Math.max(n, 1), y = (v) => H - m.b - v / ymax * (H - m.t - m.b);
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "xG a favor y en contra por partido" });
+  ejes(svg, (i) => m.l + (i + 0.5) * bw, y, W, H, m, { xt: [], yt: ticks(ymax, 4), yf: (v) => num(v, 1) });
+  ep.forEach((e, i) => { const x0 = m.l + i * bw, w = Math.min(28, bw * 0.34);
+    const a = s("rect", { x: x0 + bw / 2 - w - 1, y: y(e.xg_favor), width: w, height: H - m.b - y(e.xg_favor), fill: C.azul, rx: 2 }, svg);
+    const b = s("rect", { x: x0 + bw / 2 + 1, y: y(e.xg_contra), width: w, height: H - m.b - y(e.xg_contra), fill: C.rosa, rx: 2 }, svg);
+    for (const r of [a, b]) conTip(r, [[`vs ${e.rival}`], [`Resultado ${e.goles_favor}-${e.goles_contra}`, 1], [`xG ${num(e.xg_favor)} - ${num(e.xg_contra)}`, 1]]);
+    s("text", { x: x0 + bw / 2, y: Math.min(y(e.xg_favor), y(e.xg_contra)) - 6, "text-anchor": "middle", fill: C.fg, "font-size": 12, "font-weight": 700 }, svg).textContent = `${e.goles_favor}-${e.goles_contra}`;
+    const t = s("text", { x: x0 + bw / 2, y: H - m.b + 14, fill: C.muted, "font-size": 11, "text-anchor": "end", transform: `rotate(-35 ${x0 + bw / 2} ${H - m.b + 14})` }, svg); t.textContent = e.rival; });
+  return h("div", {}, svg, h("div", { class: "leg" }, h("span", {}, h("i", { style: { background: C.azul } }), "xG a favor"), h("span", {}, h("i", { style: { background: C.rosa } }), "xG en contra"), h("span", {}, "Arriba: resultado")));
+}
+
+function radar(params, v1, v2, lo, hi, n1, n2) {
+  const W = 620, H = 440, cx = W / 2, cy = H / 2 + 4, R = 150, k = params.length;
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `Radar ${n1} vs ${n2}` });
+  svg.style.maxWidth = "560px"; svg.style.margin = "0 auto";
+  const pt = (i, f) => [cx + R * f * Math.sin(2 * Math.PI * i / k), cy - R * f * Math.cos(2 * Math.PI * i / k)];
+  for (const f of [0.25, 0.5, 0.75, 1]) s("polygon", { points: params.map((_, i) => pt(i, f).join(",")).join(" "), fill: f === 1 ? C.panel2 : "none", stroke: C.line }, svg);
+  params.forEach((p, i) => { const [x, y] = pt(i, 1.17); s("line", { x1: cx, y1: cy, x2: pt(i, 1)[0], y2: pt(i, 1)[1], stroke: C.line }, svg);
+    s("text", { x, y: y + 4, "text-anchor": Math.abs(x - cx) < 10 ? "middle" : x > cx ? "start" : "end", fill: C.fg, "font-size": 12 }, svg).textContent = p; });
+  const norm = (v, i) => Math.max(0.03, Math.min(1, (v - lo[i]) / ((hi[i] - lo[i]) || 1)));
+  for (const [vals, color, nom] of [[v1, C.azul, n1], [v2, C.rosa, n2]]) {
+    const pol = s("polygon", { points: vals.map((v, i) => pt(i, norm(v, i)).join(",")).join(" "), fill: color, "fill-opacity": 0.35, stroke: color, "stroke-width": 2 }, svg);
+    conTip(pol, [[nom], ...params.map((p, i) => [`${p}: ${num(vals[i])}`, 1])]); }
+  return h("div", {}, svg, h("div", { class: "leg" }, h("span", {}, h("i", { style: { background: C.azul } }), n1), h("span", {}, h("i", { style: { background: C.rosa } }), n2),
+    h("span", {}, "Escala: del mínimo al percentil 95 de los jugadores con 180+ minutos")));
+}
+
+function dispersion(datos, { x: fx, y: fy, etiqueta, xlab, ylab, invertirY }) {
+  const W = 640, H = 420, m = { l: 46, r: 16, t: 14, b: 40 };
+  const xs = datos.map(fx), ys = datos.map(fy);
+  const xmx = Math.max(...xs) * 1.08, ymx = Math.max(...ys) * 1.08;
+  const x = (v) => m.l + v / xmx * (W - m.l - m.r);
+  const y = (v) => invertirY ? m.t + v / ymx * (H - m.t - m.b) : H - m.b - v / ymx * (H - m.t - m.b);
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${xlab} contra ${ylab}` });
+  ejes(svg, x, invertirY ? (v) => m.t + v / ymx * (H - m.t - m.b) : y, W, H, m, { xt: ticks(xmx, 6), yt: ticks(ymx, 5), xf: (v) => num(v, 1), yf: (v) => num(v, 1), xlab, ylab });
+  const mx = sum(xs) / xs.length, my = sum(ys) / ys.length;
+  s("line", { x1: x(mx), x2: x(mx), y1: m.t, y2: H - m.b, stroke: C.cancha, "stroke-dasharray": "3 4" }, svg);
+  s("line", { x1: m.l, x2: W - m.r, y1: y(my), y2: y(my), stroke: C.cancha, "stroke-dasharray": "3 4" }, svg);
+  datos.forEach((d) => { const c_ = s("circle", { cx: x(fx(d)), cy: y(fy(d)), r: 5, fill: C.azul, "fill-opacity": 0.85 }, svg);
+    conTip(c_, [[etiqueta(d)], [`${xlab}: ${num(fx(d))}`, 1], [`${ylab}: ${num(fy(d))}`, 1]]);
+    s("text", { x: x(fx(d)) + 7, y: y(fy(d)) + 4, fill: C.muted, "font-size": 10 }, svg).textContent = etiqueta(d); });
+  return svg;
+}
+
+function lineas(series, etiquetasX, { ylab, puntos } = {}) {
+  const W = 760, H = 280, m = { l: 40, r: 12, t: 12, b: 70 };
+  const n = etiquetasX.length, ymax = Math.max(1, ...series.flatMap((s_) => s_.v.filter((v) => v != null))) * 1.1;
+  const x = (i) => m.l + (n <= 1 ? 0.5 : i / (n - 1)) * (W - m.l - m.r), y = (v) => H - m.b - v / ymax * (H - m.t - m.b);
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": ylab || "Evolución" });
+  ejes(svg, x, y, W, H, m, { xt: [], yt: ticks(ymax, 4), yf: (v) => num(v, 1) });
+  const cada = Math.ceil(n / 24);
+  etiquetasX.forEach((t, i) => { if (i % cada) return; const tx = s("text", { x: x(i), y: H - m.b + 12, fill: C.muted, "font-size": 10, "text-anchor": "end", transform: `rotate(-50 ${x(i)} ${H - m.b + 12})` }, svg); tx.textContent = t; });
+  for (const se of series) {
+    const ok = se.v.map((v, i) => [i, v]).filter(([, v]) => v != null);
+    s("path", { d: "M " + ok.map(([i, v]) => `${x(i)} ${y(v)}`).join(" L "), fill: "none", stroke: se.color, "stroke-width": se.ancho || 2.4, "stroke-dasharray": se.dash }, svg);
+    if (se.puntos) ok.forEach(([i, v]) => { const c_ = s("circle", { cx: x(i), cy: y(v), r: 3.5, fill: se.color }, svg); conTip(c_, [[etiquetasX[i]], [`${se.nombre}: ${num(v)}`, 1]]); });
+  }
+  if (puntos) puntos.forEach((p, i) => { const c_ = s("rect", { x: x(i) - 5, y: H - m.b - 12, width: 10, height: 10, rx: 2, fill: p.color }, svg); conTip(c_, p.tip); });
+  return h("div", {}, svg, h("div", { class: "leg" }, series.map((se) => h("span", {}, h("i", { style: { background: se.color } }), se.nombre))));
+}
+
+// ---------------------------------------------------------------- datos
+const HAY_TORNEOS = !!DATA.partidos;
+const P = HAY_TORNEOS ? filas(DATA.partidos) : [], T = HAY_TORNEOS ? filas(DATA.tiros) : [], J = HAY_TORNEOS ? filas(DATA.jugadores) : [];
+const EP = HAY_TORNEOS ? filas(DATA.equipos_partido) : [], ET = HAY_TORNEOS ? filas(DATA.equipos_torneo) : [];
+const L = DATA.ligas;
+const estado = { comp: "Mundial 2022" };
+
+// ---------------------------------------------------------------- secciones
+const SECCIONES = [];
+function seccion(id, titulo, render) { if (id === "prode" || HAY_TORNEOS) SECCIONES.push({ id, titulo, render }); }
+
+const DIAS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+const hoyISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+function diaCorto(iso) { if (!iso) return ""; const [y, m, d] = iso.slice(0, 10).split("-").map(Number); return `${DIAS[new Date(y, m - 1, d).getDay()]} ${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}`; }
+function nombreDia(iso) { const hoy = hoyISO(); const [y, m, d] = hoy.split("-").map(Number); const man = new Date(y, m - 1, d + 1);
+  const manISO = `${man.getFullYear()}-${String(man.getMonth() + 1).padStart(2, "0")}-${String(man.getDate()).padStart(2, "0")}`;
+  const base = diaCorto(iso); return iso.slice(0, 10) === hoy ? `Hoy · ${base}` : iso.slice(0, 10) === manISO ? `Mañana · ${base}` : base.charAt(0).toUpperCase() + base.slice(1); }
+const pDoble = (p) => p.doble === "1X" ? p.p_local + p.p_empate : p.doble === "X2" ? p.p_empate + p.p_visitante : p.p_local + p.p_visitante;
+function tarjetaPartido(p, liga) {
+  return h("div", { class: "match" },
+      h("div", {}, h("div", { class: "mk" }, [liga, `${diaCorto(p.fecha)}${p.hora ? " · " + p.hora : ""}`].filter(Boolean).join(" · ")), h("div", { style: { fontWeight: 600 } }, `${p.local} vs ${p.visitante}`),
+        p.equipo_nuevo ? h("div", { class: "mk" }, "⚠ equipo sin historial: usa uno promedio") : null),
+      h("div", {}, h("div", { class: "bar3" },
+        h("span", { style: { width: pct(p.p_local), background: "#7ee2a4" } }, pct(p.p_local)),
+        h("span", { style: { width: pct(p.p_empate), background: "#f5c46a" } }, pct(p.p_empate)),
+        h("span", { style: { width: pct(p.p_visitante), background: "#ff9ccc" } }, pct(p.p_visitante))),
+        h("div", { class: "mk" }, p.mercado_local != null ? `Mercado: ${pct(p.mercado_local)} · ${pct(p.mercado_empate)} · ${pct(p.mercado_visitante)}` : "Sin cuotas")),
+      h("div", { class: "consejo" },
+        h("div", {}, h("div", { class: "mk" }, "1X2"), h("span", { class: "badge b" + p["1x2"] }, p["1x2"])),
+        h("div", {}, h("div", { class: "mk" }, "Doble"), h("span", { class: "badge bX" }, p.doble), h("div", { class: "mk" }, pct(pDoble(p)))),
+        h("div", {}, h("div", { class: "mk" }, "Confianza"), h("div", { class: "conf-" + String(p.confianza).split(" ")[0] }, String(p.confianza).split(" ")[0])),
+        h("div", {}, h("div", { class: "mk" }, "Marcador"), h("div", {}, p.marcador_probable)),
+        h("div", {}, h("div", { class: "mk" }, "+2,5"), h("div", {}, pct(p.p_over_25)))),
+      p.p_ambos_marcan != null ? h("div", { class: "extras" },
+        [["Ambos marcan", p.p_ambos_marcan], ["+1,5 goles", p.p_over_15], ["+3,5 goles", p.p_over_35],
+         [`Valla invicta ${p.local}`, p.p_valla_local], [`Valla invicta ${p.visitante}`, p.p_valla_visitante],
+         [`${p.local} gana por 2+`, p.p_local_por_2], [`${p.visitante} gana por 2+`, p.p_visitante_por_2]]
+          .map(([t, v]) => h("span", { class: "chip" + (v >= 0.6 ? " alto" : "") }, `${t} `, h("b", {}, pct(v)))),
+        p.top_marcadores ? h("span", { class: "chip" }, "Marcadores: ", h("b", {}, p.top_marcadores)) : null) : null);
+}
+
+const TODAS = "__todas";
+const ligaCorta = (c) => c && L && L.nombres[c] ? L.nombres[c].split(" (")[0] : "";
+const claveP = (p) => `${p.codigo}|${p.fecha}|${p.local}|${p.visitante}`;
+function cajas(p) {
+  const pick = p["1x2"], doble = String(p.doble || "");
+  return [["1", p.p_local], ["X", p.p_empate], ["2", p.p_visitante]].map(([k, v]) =>
+    h("span", { class: "caja" + (k === pick ? " on" : doble.includes(k) ? " doble" : "") }, Math.round(v * 100)));
+}
+function filaPartido(p, conLiga) {
+  estado.abiertos = estado.abiertos || new Set();
+  const k = claveP(p), abierto = estado.abiertos.has(k);
+  const toggle = () => { if (abierto) estado.abiertos.delete(k); else estado.abiertos.add(k); render(); };
+  const conf = String(p.confianza || "").split(" ")[0];
+  const liga = conLiga ? ligaCorta(p.codigo) : "";
+  if (!abierto) {
+    const tag = [liga, conf === "baja" ? "parejo" : null].filter(Boolean).join(" · ");
+    return h("button", { class: "prow", onclick: toggle, "aria-expanded": "false", title: "Tocá para ver el detalle" },
+      h("span", { class: "hora" }, p.hora || "—"),
+      h("span", { class: "eq" }, tag ? h("small", {}, tag) : null, h("b", {}, p.local), h("span", { class: "vis" }, p.visitante)), ...cajas(p));
+  }
+  const pick = p["1x2"], pv = pick === "1" ? p.p_local : pick === "X" ? p.p_empate : p.p_visitante;
+  const texto = pick === "1" ? `gana ${p.local}` : pick === "2" ? `gana ${p.visitante}` : "empate";
+  const pDobleV = pDoble(p);
+  const chips = p.p_ambos_marcan != null ? [["Ambos marcan", p.p_ambos_marcan], ["+1,5", p.p_over_15], ["+3,5", p.p_over_35],
+    [`Valla ${p.local}`, p.p_valla_local], [`Valla ${p.visitante}`, p.p_valla_visitante],
+    [`${p.local} por 2+`, p.p_local_por_2], [`${p.visitante} por 2+`, p.p_visitante_por_2]] : [];
+  return h("article", { class: "pabierto" },
+    h("button", { class: "ptop", onclick: toggle, "aria-expanded": "true", title: "Tocá para cerrar" },
+      h("span", { class: "hora" }, p.hora || "—"),
+      h("span", { class: "eq" }, h("small", {}, [liga, `confianza ${conf}`].filter(Boolean).join(" · ")), h("b", {}, p.local), h("span", {}, p.visitante)),
+      h("span", { class: "big" }, h("strong", {}, pct(pv)), h("small", {}, texto))),
+    h("div", { class: "barra" }, h("i", { style: { width: pct(p.p_local), background: "var(--verde)" } }),
+      h("i", { style: { width: pct(p.p_empate), background: "#f5c46a" } }), h("i", { style: { width: pct(p.p_visitante), background: "#ff9ccc" } })),
+    h("div", { class: "mk2" }, h("span", {}, `Modelo ${pct(p.p_local)} · ${pct(p.p_empate)} · ${pct(p.p_visitante)}`),
+      h("span", {}, p.mercado_local != null ? `Casas ${pct(p.mercado_local)} · ${pct(p.mercado_empate)} · ${pct(p.mercado_visitante)}` : "Sin cuotas")),
+    h("div", { class: "fila3" }, h("div", {}, h("small", {}, "DOBLE"), h("b", { class: "verde" }, `${p.doble} · ${pct(pDobleV)}`)),
+      h("div", {}, h("small", {}, "MARCADOR"), h("b", {}, p.marcador_probable)), h("div", {}, h("small", {}, "+2,5 GOLES"), h("b", {}, pct(p.p_over_25)))),
+    chips.length ? h("div", { class: "extras" }, chips.map(([t, v]) => h("span", { class: "chip" + (v >= 0.6 ? " alto" : "") }, `${t} `, h("b", {}, pct(v)))),
+      p.top_marcadores ? h("span", { class: "chip" }, "Marcadores ", h("b", {}, p.top_marcadores)) : null) : null,
+    p.equipo_nuevo ? h("div", { class: "mk" }, "Un equipo no tiene historial: se usa uno promedio.") : null);
+}
+function vistaProximos(root, todos, conLiga) {
+  if (!todos.length) { root.append(card(null, vacio("No hay próximos partidos publicados todavía."))); return; }
+  const dias = uniq(todos.map((p) => String(p.fecha).slice(0, 10))), hoy = hoyISO();
+  if (!estado.dia || !dias.includes(estado.dia)) estado.dia = dias.find((d) => d >= hoy) || dias[0];
+  root.append(h("div", { class: "dias" }, dias.map((d) => h("button", { class: d === estado.dia ? "on" : null, onclick: () => { estado.dia = d; render(); } },
+    nombreDia(d), h("span", {}, ` (${todos.filter((p) => String(p.fecha).slice(0, 10) === d).length})`)))));
+  const delDia = todos.filter((p) => String(p.fecha).slice(0, 10) === estado.dia);
+  root.append(h("div", { class: "plist" },
+    h("div", { class: "prow phead", "aria-hidden": "true" }, h("span", {}, "HORA"), h("span", {}, "PARTIDO"), h("span", {}, "1"), h("span", {}, "X"), h("span", {}, "2")),
+    ...delDia.map((p) => filaPartido(p, conLiga))),
+    h("div", { class: "leyenda" }, h("span", {}, h("i", { class: "sw on" }), "Consejo"), h("span", {}, h("i", { class: "sw doble" }), "Doble oportunidad"),
+      h("span", {}, "Tocá un partido para abrirlo")));
+}
+
+// ===== Ligas y prode =====
+seccion("prode", "Prode", (root) => {
+  if (!L) { root.append(h("h1", {}, "Prode"), card(null, h("div", { class: "empty" }, "Todavía no hay ligas cargadas. Hacé doble clic en ",
+    h("code", {}, "actualizar.bat"), " (Windows) o corré ", h("code", {}, "./actualizar.sh"), " (Mac/Linux) en la carpeta del proyecto."))); return; }
+  const codigos = Object.keys(L.nombres).sort((a, b) => (a !== "ARG") - (b !== "ARG") || L.nombres[a].localeCompare(L.nombres[b]));
+  if (!estado.liga || (estado.liga !== TODAS && !L.nombres[estado.liga])) estado.liga = TODAS;
+  const esTodas = estado.liga === TODAS;
+  if (esTodas || !estado.subLiga) estado.subLiga = "proximos";
+  const sel = h("select", { class: "pr-sel", "aria-label": "Liga", onchange: (e) => { estado.liga = e.target.value; render(); } },
+    [[TODAS, "Todas las ligas"], ...codigos.map((c) => [c, L.nombres[c]])].map(([v, t]) => h("option", { value: v, selected: v === estado.liga }, t)));
+  root.append(h("div", { class: "pr-head" }, h("h1", { class: "pr-brand" }, "Prode"), sel));
+  const subs = [["proximos", "Próximos"], ["tabla", "Tabla"], ["fuerza", "Fuerza"], ["equipo", "Equipo"], ["modelo", "Acierto"]];
+  if (!esTodas) root.append(h("div", { class: "seg" }, subs.map(([k, t]) => h("button", { class: estado.subLiga === k ? "on" : null, onclick: () => { estado.subLiga = k; render(); } }, t))));
+  if (estado.subLiga === "proximos") {
+    const lista = (esTodas ? codigos : [estado.liga]).flatMap((c) => (L.pred[c] ? filas(L.pred[c]) : []).map((p) => ({ ...p, codigo: c })))
+      .sort((a, b) => String(a.inicio || a.fecha).localeCompare(String(b.inicio || b.fecha)));
+    vistaProximos(root, lista, esTodas);
+    root.append(h("p", { class: "note" }, `Horarios en hora argentina · datos de football-data.co.uk actualizados al ${fecha(L.actualizado)}.`));
+    return;
+  }
+  const cod = estado.liga, PL = filas(L.partidos[cod]), hayXG = PL.some((p) => p.xg_local != null);
+  root.append(h("p", { class: "sub" }, `${L.nombres[cod]} · temporada ${L.partidos[cod].temporada} · último partido ${fecha(PL[PL.length - 1]?.fecha)}`));
+
+  // tabla de posiciones
+  const tablaPos = () => {
+    const m = new Map();
+    const reg = (eq, gf, gc, xgf, xgc, f) => { if (!m.has(eq)) m.set(eq, { equipo: eq, pj: 0, g: 0, e: 0, p: 0, gf: 0, gc: 0, pts: 0, xgf: 0, xgc: 0, forma: [] });
+      const o = m.get(eq); o.pj++; o.gf += gf; o.gc += gc; o.xgf += xgf || 0; o.xgc += xgc || 0;
+      const r = gf > gc ? "G" : gf === gc ? "E" : "P"; o[r.toLowerCase()]++; o.pts += r === "G" ? 3 : r === "E" ? 1 : 0; o.forma.push(r); };
+    for (const p of PL) { reg(p.local, p.goles_local, p.goles_visitante, p.xg_local, p.xg_visitante); reg(p.visitante, p.goles_visitante, p.goles_local, p.xg_visitante, p.xg_local); }
+    const t = [...m.values()].map((o) => ({ ...o, dg: o.gf - o.gc, xgdif: (o.xgf - o.xgc) / o.pj, forma: o.forma.slice(-5) }));
+    t.sort((a, b) => b.pts - a.pts || b.dg - a.dg || b.gf - a.gf); t.forEach((o, i) => { o.pos = i + 1; });
+    return t;
+  };
+
+  if (false) {
+  } else if (estado.subLiga === "tabla") {
+    const t = tablaPos();
+    const cols = [{ k: "pos", t: "#", asc: true }, { k: "equipo", t: "Equipo", izq: true }, { k: "pj", t: "PJ" }, { k: "g", t: "G" }, { k: "e", t: "E" }, { k: "p", t: "P" },
+      { k: "gf", t: "GF" }, { k: "gc", t: "GC" }, { k: "dg", t: "DG", f: (v) => signo(v, 0) }, { k: "pts", t: "Pts", f: (v) => h("b", {}, v) },
+      ...(hayXG ? [{ k: "xgf", t: "xG a favor", f: (v) => num(v, 1) }, { k: "xgc", t: "xG en contra", f: (v) => num(v, 1) }, { k: "xgdif", t: "Dif. xG/p", f: (v) => signo(v) }] : []),
+      { k: "forma", t: "Últimos 5", sinOrden: true, f: (v) => h("span", { class: "forma" }, v.map((r) => h("span", { class: "f" + r }, r))) }];
+    root.append(card(null, tabla(cols, t, { orden: "pos", asc: true })), cod === "ARG" ? h("p", { class: "note" }, "Tabla anual: todos los partidos de la temporada juntos.") : null);
+  } else if (estado.subLiga === "fuerza") {
+    const r = filas(L.ranking[cod]).sort((a, b) => b.balance - a.balance);
+    const W = 640, bh = 22, m = { l: 160, r: 40, t: 24, b: 6 }, H = m.t + m.b + r.length * bh, mx = Math.max(...r.map((d) => Math.max(d.ataque, d.defensa)));
+    const x0 = m.l + (W - m.l - m.r) / 2, esc = (v) => v / mx * (W - m.l - m.r) / 2;
+    const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Fuerza de ataque y defensa de cada equipo" });
+    svg.style.maxWidth = "760px";
+    s("text", { x: x0 - 6, y: 14, "text-anchor": "end", fill: C.rojo, "font-size": 11 }, svg).textContent = "← goles en contra";
+    s("text", { x: x0 + 6, y: 14, fill: C.verde, "font-size": 11 }, svg).textContent = "goles a favor →";
+    r.forEach((d, i) => { const y = m.t + i * bh;
+      s("text", { x: m.l - 8, y: y + bh / 2 + 4, "text-anchor": "end", fill: C.fg, "font-size": 12 }, svg).textContent = d.equipo;
+      const a = s("rect", { x: x0, y: y + 3, width: esc(d.ataque), height: bh - 6, fill: C.verde, rx: 2 }, svg);
+      const b = s("rect", { x: x0 - esc(d.defensa), y: y + 3, width: esc(d.defensa), height: bh - 6, fill: C.rojo, rx: 2 }, svg);
+      for (const el of [a, b]) conTip(el, [[d.equipo], [`Hace ${num(d.ataque)} y recibe ${num(d.defensa)} goles por partido`, 1], [`Balance ${signo(d.balance)}`, 1]]); });
+    root.append(card(["Fuerza de cada equipo ", h("small", {}, "· contra un rival promedio en cancha neutral")], svg,
+      h("div", { class: "note" }, "Sale del modelo: pesa más lo reciente y descuenta la dificultad de los rivales. Ordenado por balance.")));
+  } else if (estado.subLiga === "equipo") {
+    const equipos = uniq(PL.flatMap((p) => [p.local, p.visitante])).sort();
+    if (!estado.equipoLiga || !equipos.includes(estado.equipoLiga)) estado.equipoLiga = equipos[0];
+    const eq = estado.equipoLiga;
+    const hist = PL.filter((p) => p.local === eq || p.visitante === eq).map((p) => { const L_ = p.local === eq;
+      const gf = L_ ? p.goles_local : p.goles_visitante, gc = L_ ? p.goles_visitante : p.goles_local;
+      return { fecha: p.fecha, rival: L_ ? p.visitante : p.local, cond: L_ ? "L" : "V", gf, gc, xgf: L_ ? p.xg_local : p.xg_visitante, xgc: L_ ? p.xg_visitante : p.xg_local,
+        res: gf > gc ? "G" : gf === gc ? "E" : "P" }; });
+    const pts = sum(hist, (x) => x.res === "G" ? 3 : x.res === "E" ? 1 : 0);
+    const mm = (a, k = 5) => a.map((_, i) => { const w = a.slice(Math.max(0, i - k + 1), i + 1).filter((v) => v != null); return w.length ? sum(w) / w.length : null; });
+    root.append(h("div", { class: "controls" }, selectEl(equipos, eq, (v) => { estado.equipoLiga = v; render(); }, "Equipo")));
+    const loc = hist.filter((x) => x.cond === "L"), vis = hist.filter((x) => x.cond === "V");
+    const ppp = (a) => a.length ? num(sum(a, (x) => x.res === "G" ? 3 : x.res === "E" ? 1 : 0) / a.length) : "—";
+    root.append(h("div", { class: "kpis" }, kpi("Puntos", pts, `${num(pts / hist.length)} por partido`), kpi("Goles", `${sum(hist, (x) => x.gf)} - ${sum(hist, (x) => x.gc)}`),
+      kpi("Local", ppp(loc) + " pts/p"), kpi("Visitante", ppp(vis) + " pts/p"),
+      kpi("Forma", h("span", { class: "forma" }, hist.slice(-5).map((x) => h("span", { class: "f" + x.res }, x.res))))));
+    const usaXG = hayXG && hist.every((x) => x.xgf != null);
+    const af = hist.map((x) => usaXG ? x.xgf : x.gf), ec = hist.map((x) => usaXG ? x.xgc : x.gc);
+    root.append(card([`Tendencia: ${usaXG ? "xG" : "goles"} a favor y en contra `, h("small", {}, "· media de los últimos 5")],
+      lineas([{ nombre: (usaXG ? "xG" : "Goles") + " a favor", v: mm(af), color: C.azul }, { nombre: (usaXG ? "xG" : "Goles") + " en contra", v: mm(ec), color: C.rosa }],
+        hist.map((x) => `${x.cond === "L" ? "vs" : "@"} ${x.rival}`),
+        { puntos: hist.map((x) => ({ color: x.res === "G" ? C.verde : x.res === "E" ? C.amarillo : C.rojo, tip: [[`${x.cond === "L" ? "vs" : "@"} ${x.rival}`], [`${x.gf}-${x.gc} · ${fecha(x.fecha)}`, 1]] })) })));
+    root.append(card("Partidos", tabla([{ k: "fecha", t: "Fecha", izq: true, f: fecha }, { k: "cond", t: "", izq: true }, { k: "rival", t: "Rival", izq: true },
+      { k: "gf", t: "GF" }, { k: "gc", t: "GC" }, { k: "res", t: "", f: (v) => h("span", { class: "forma" }, h("span", { class: "f" + v }, v)) },
+      ...(usaXG ? [{ k: "xgf", t: "xG a favor", f: (v) => num(v) }, { k: "xgc", t: "xG en contra", f: (v) => num(v) }] : [])], [...hist].reverse())));
+  } else {
+    const m = L.metricas[cod];
+    if (!m) { root.append(card(null, vacio("No hay simulación para esta liga (corré 04_ligas.py sin --sin-backtest)."))); return; }
+    root.append(h("p", { class: "sub" }, `Simulación de la temporada: cada semana el modelo se entrenó solo con los partidos anteriores y predijo esa semana (${m.partidos} partidos).`));
+    root.append(h("div", { class: "kpis" }, kpi("Acierto 1X2 del modelo", pct(m.acierto_1x2)),
+      m.acierto_1x2_mercado != null ? kpi("Acierto del favorito de las casas", pct(m.acierto_1x2_mercado)) : null,
+      kpi("Acierto con doble oportunidad", pct(m.acierto_doble)),
+      kpi("Brier modelo", num(m.brier_modelo, 3), "más bajo es mejor"), m.brier_mercado != null ? kpi("Brier mercado", num(m.brier_mercado, 3)) : null));
+    root.append(h("p", { class: "note" }, "Si el mercado gana en Brier, conviene usar el modelo para detectar partidos raros y no como única fuente."));
+  }
+});
+
+// ===== Partidos de torneos =====
+function selectorTorneo(render) {
+  return selectEl(COMPS, estado.comp, (v) => { estado.comp = v; estado.partido = null; estado.jugador = null; estado.equipo = null; render(); }, "Torneo");
+}
+seccion("partidos", "Partidos", (root, render) => {
+  root.append(h("h1", {}, "Partidos"), h("p", { class: "sub" }, "Mundial 2022, Copa América 2024 y Euro 2024 con datos de StatsBomb y xG del modelo propio."));
+  const ps = P.filter((p) => p.competicion === estado.comp).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  if (!estado.partido || !ps.some((p) => p.match_id === estado.partido)) estado.partido = (ps.find((p) => p.etapa === "Final") || ps[0]).match_id;
+  const p = ps.find((x) => x.match_id === estado.partido);
+  root.append(h("div", { class: "controls" }, selectorTorneo(render),
+    selectEl(ps.map((x) => [x.match_id, `${fecha(x.fecha)} · ${x.local} ${x.goles_local}-${x.goles_visitante} ${x.visitante} (${x.etapa})`]), p.match_id, (v) => { estado.partido = +v; render(); }, "Partido")));
+  const ts = T.filter((t) => t.match_id === p.match_id);
+  root.append(h("div", { class: "kpis" }, kpi(p.local, `${p.goles_local}`, `xG ${num(p.xg_local)} · ${ts.filter((t) => t.equipo === p.local).length} tiros`),
+    kpi(p.visitante, `${p.goles_visitante}`, `xG ${num(p.xg_visitante)} · ${ts.filter((t) => t.equipo === p.visitante).length} tiros`),
+    kpi("Fase", p.etapa, fecha(p.fecha))));
+  root.append(card("xG acumulado minuto a minuto", xgFlow(ts, p.local, p.visitante)));
+  root.append(h("div", { class: "grid", style: { marginTop: "14px" } }, card(p.local, mapaTiros(ts.filter((t) => t.equipo === p.local), p.local)),
+    card(p.visitante, mapaTiros(ts.filter((t) => t.equipo === p.visitante), p.visitante))));
+  if (!estado.equipoRed || ![p.local, p.visitante].includes(estado.equipoRed)) estado.equipoRed = p.local;
+  root.append(h("div", { style: { marginTop: "14px" } }, card(["Red de pases ", h("small", {}, "· ", estado.equipoRed)],
+    h("div", { class: "tabs" }, [p.local, p.visitante].map((e) => h("button", { class: e === estado.equipoRed ? "on" : null, onclick: () => { estado.equipoRed = e; render(); } }, e))),
+    redPases(DATA.redes[`${p.match_id}|${estado.equipoRed}`], estado.equipoRed === p.local ? C.azul : C.rosa))));
+  root.append(h("div", { style: { marginTop: "14px" } }, card("Todos los tiros", tabla([{ k: "minuto", t: "Min", asc: true, izq: true }, { k: "equipo", t: "Equipo", izq: true }, { k: "apodo", t: "Jugador", izq: true },
+    { k: "resultado", t: "Resultado", izq: true, f: (v, f) => f.gol ? "⚽ Gol" : v }, { k: "xg", t: "xG propio", f: (v) => num(v) }, { k: "xg_statsbomb", t: "xG StatsBomb", f: (v) => num(v) }], ts, { orden: "minuto", asc: true }))));
+});
+
+// ===== Equipos =====
+seccion("equipos", "Equipos", (root, render) => {
+  root.append(h("h1", {}, "Equipos"), h("p", { class: "sub" }, "Goles y xG a favor y en contra. Los goles incluyen alargue y no la tanda de penales."));
+  root.append(h("div", { class: "controls" }, selectorTorneo(render)));
+  const et = ET.filter((e) => e.competicion === estado.comp);
+  if (!estado.equipo || !et.some((e) => e.equipo === estado.equipo)) estado.equipo = [...et].sort((a, b) => b.xg_dif_pp - a.xg_dif_pp)[0].equipo;
+  root.append(card(["Tabla ", h("small", {}, "· tocá una fila para ver el equipo")], tabla([{ k: "equipo", t: "Equipo", izq: true }, { k: "partidos", t: "PJ" },
+    { k: "goles_favor", t: "GF" }, { k: "goles_contra", t: "GC" }, { k: "xg_favor", t: "xG a favor", f: (v) => num(v, 1) }, { k: "xg_contra", t: "xG en contra", f: (v) => num(v, 1) },
+    { k: "xg_favor_pp", t: "xG/p a favor", f: (v) => num(v) }, { k: "xg_contra_pp", t: "xG/p en contra", f: (v) => num(v) }, { k: "xg_dif_pp", t: "Dif. xG/p", f: (v) => signo(v) }],
+    et, { orden: "xg_dif_pp", alto: 420, onFila: (f) => { estado.equipo = f.equipo; render(); }, sel: (f) => f.equipo === estado.equipo })));
+  const ep = EP.filter((e) => e.competicion === estado.comp && e.equipo === estado.equipo).sort((a, b) => a.fecha.localeCompare(b.fecha));
+  root.append(h("div", { class: "grid", style: { marginTop: "14px" } },
+    card(["Dominio ", h("small", {}, "· arriba a la derecha: genera mucho y concede poco")], dispersion(et, { x: (d) => d.xg_favor_pp, y: (d) => d.xg_contra_pp, etiqueta: (d) => d.equipo,
+      xlab: "xG a favor por partido", ylab: "xG en contra por partido", invertirY: true })),
+    card(estado.equipo + " partido a partido", barrasPartidos(ep))));
+});
+
+// ===== Jugadores =====
+const PARAMS_PCTL = [["npxg_p90", "npxG"], ["tiros_p90", "Tiros"], ["xa_p90", "xA"], ["pases_clave_p90", "Pases clave"], ["pases_al_area_p90", "Pases al área"],
+  ["pases_progresivos_p90", "Pases progresivos"], ["conducciones_progresivas_p90", "Conducciones progr."], ["regates_ok_p90", "Regates"], ["pct_pases", "% de pases"],
+  ["recuperaciones_p90", "Recuperaciones"], ["presiones_p90", "Presiones"], ["quites_ok_p90", "Quites"], ["intercepciones_p90", "Intercepciones"]];
+const PARAMS_RADAR = [["npxg_p90", "npxG/90"], ["xa_p90", "xA/90"], ["pases_clave_p90", "Pases clave/90"], ["pases_progresivos_p90", "Pases progr./90"], ["regates_ok_p90", "Regates/90"], ["recuperaciones_p90", "Recuperac./90"]];
+seccion("jugadores", "Jugadores", (root, render) => {
+  root.append(h("h1", {}, "Jugadores"), h("p", { class: "sub" }, "Métricas cada 90 minutos y percentiles contra jugadores de la misma posición en los tres torneos (180+ minutos)."));
+  estado.pos = estado.pos || "Todas"; estado.minMin = estado.minMin ?? 180;
+  const rango = h("input", { type: "range", min: 0, max: 700, step: 30, value: estado.minMin, oninput: (e) => { lab.textContent = `Minutos mínimos: ${e.target.value}`; }, onchange: (e) => { estado.minMin = +e.target.value; render(); } });
+  const lab = h("span", {}, `Minutos mínimos: ${estado.minMin}`);
+  root.append(h("div", { class: "controls" }, selectorTorneo(render), selectEl(["Todas", "Delantero", "Mediocampista", "Defensor", "Arquero"], estado.pos, (v) => { estado.pos = v; render(); }, "Posición"),
+    h("label", {}, lab, rango)));
+  const js = J.filter((j) => j.competicion === estado.comp && j.minutos >= estado.minMin && (estado.pos === "Todas" || j.grupo === estado.pos));
+  if (!estado.jugador || !J.some((j) => j.competicion === estado.comp && j.jugador === estado.jugador)) estado.jugador = [...js].sort((a, b) => b.xg - a.xg)[0]?.jugador;
+  root.append(card(["Ranking ", h("small", {}, `· ${js.length} jugadores · tocá una fila para ver su perfil`)], tabla([{ k: "apodo", t: "Jugador", izq: true }, { k: "equipo", t: "Equipo", izq: true },
+    { k: "grupo", t: "Posición", izq: true }, { k: "minutos", t: "Min", f: (v) => num(v, 0) }, { k: "goles", t: "Goles" }, { k: "xg", t: "xG", f: (v) => num(v) }, { k: "xa", t: "xA", f: (v) => num(v) },
+    { k: "goles_menos_xg", t: "Goles − xG", f: (v) => signo(v) }, { k: "npxg_p90", t: "npxG/90", f: (v) => num(v) }, { k: "xa_p90", t: "xA/90", f: (v) => num(v) },
+    { k: "pases_progresivos_p90", t: "Pases progr./90", f: (v) => num(v, 1) }, { k: "regates_ok_p90", t: "Regates/90", f: (v) => num(v, 1) }, { k: "recuperaciones_p90", t: "Recup./90", f: (v) => num(v, 1) }],
+    js, { orden: "xg", alto: 420, onFila: (f) => { estado.jugador = f.jugador; render(); document.getElementById("perfil")?.scrollIntoView({ behavior: "smooth" }); }, sel: (f) => f.jugador === estado.jugador })));
+  const j = J.find((x) => x.competicion === estado.comp && x.jugador === estado.jugador);
+  if (!j) return;
+  const perfil = h("div", { id: "perfil", style: { marginTop: "18px" } });
+  perfil.append(h("h1", { style: { fontSize: "22px" } }, `${j.apodo} · ${j.equipo}`),
+    h("div", { class: "kpis" }, kpi("Minutos", num(j.minutos, 0), `${j.partidos} partidos · ${j.grupo}`), kpi("Goles", j.goles, `${j.npg} sin penal`), kpi("xG", num(j.xg), `npxG ${num(j.npxg)}`),
+      kpi("Asistencias", j.asistencias, `xA ${num(j.xa)}`), kpi("Goles − xG", signo(j.goles_menos_xg))));
+  const pb = PARAMS_PCTL.map(([k, t]) => { const v = j["pctl_" + k];
+    return h("div", { class: "pbar" }, h("span", {}, t), h("div", { class: "t" }, h("b", { style: { width: (v ?? 0) + "%", background: v == null ? C.line : v >= 80 ? C.verde : v >= 50 ? C.azul : v >= 25 ? C.amarillo : C.rojo } })),
+      h("span", { class: "n" }, v == null ? "—" : Math.round(v))); });
+  const ts = T.filter((t) => t.competicion === estado.comp && t.jugador === j.jugador);
+  perfil.append(h("div", { class: "grid" },
+    card(["Percentiles ", h("small", {}, `· contra ${j.grupo.toLowerCase()}s, cada 90 min`)], j.minutos >= 180 ? pb : vacio("Necesita 180+ minutos para comparar.")),
+    card("Dónde tocó la pelota", mapaCalor(DATA.toques[`${estado.comp}|${j.jugador}`])),
+    card(["Tiros ", h("small", {}, `· ${ts.length} tiros, ${sum(ts, (t) => t.gol)} goles, ${num(sum(ts, (t) => t.xg))} xG`)], ts.length ? mapaTiros(ts) : vacio("No remató."))));
+  const ref = J.filter((x) => x.minutos >= 180);
+  const lo = PARAMS_RADAR.map(([k]) => Math.min(...ref.map((x) => x[k] ?? 0)));
+  const hi = PARAMS_RADAR.map(([k]) => { const v = ref.map((x) => x[k] ?? 0).sort((a, b) => a - b); return v[Math.floor(v.length * 0.95)]; });
+  const candidatos = J.filter((x) => x.minutos >= 180 && x.jugador !== j.jugador).sort((a, b) => a.apodo.localeCompare(b.apodo));
+  if (!estado.otro || !candidatos.some((x) => `${x.competicion}|${x.jugador}` === estado.otro)) {
+    const mismo = candidatos.filter((x) => x.competicion === estado.comp && x.grupo === j.grupo).sort((a, b) => b.xg - a.xg)[0] || candidatos[0];
+    estado.otro = `${mismo.competicion}|${mismo.jugador}`; }
+  const o = candidatos.find((x) => `${x.competicion}|${x.jugador}` === estado.otro);
+  perfil.append(h("div", { style: { marginTop: "14px" } }, card("Comparar con otro jugador",
+    h("div", { class: "controls" }, selectEl(candidatos.map((x) => [`${x.competicion}|${x.jugador}`, `${x.apodo} (${x.equipo}, ${x.competicion})`]), estado.otro, (v) => { estado.otro = v; render(); }, "Segundo jugador")),
+    radar(PARAMS_RADAR.map(([, t]) => t), PARAMS_RADAR.map(([k]) => j[k] ?? 0), PARAMS_RADAR.map(([k]) => o[k] ?? 0), lo, hi, j.apodo, o.apodo))));
+  root.append(perfil);
+});
+
+// ===== Calculadora =====
+seccion("calculadora", "Calculadora de xG", (root, render) => {
+  root.append(h("h1", {}, "Calculadora de xG"), h("p", { class: "sub" }, "Tocá la cancha para elegir desde dónde se remata. El color de fondo muestra el xG de cada zona con las opciones elegidas."));
+  const cfg = estado.calc = estado.calc || { x: 108, y: 40, parte: "pie", riv: 1, mano: 0, penal: 0 };
+  const K = DATA.calc;
+  const capa = K.capas[`${cfg.parte}|${cfg.mano ? 0 : cfg.riv}|${cfg.mano}`];
+  const valor = (x, y) => { const d = 120 - x, l = y - 40; const di = Math.floor(d), li = Math.round(l) + 30;
+    if (di < 0 || di >= K.dist.length || li < 0 || li >= K.lat.length) return null; return capa[di * K.lat.length + li] / 1000; };
+  const c = mediaCancha(460);
+  const fondo = s("g", {}, c.svg); c.svg.prepend(fondo);
+  const mx = Math.max(...capa) / 1000;
+  for (let di = 0; di < K.dist.length; di++) for (let li = 0; li < K.lat.length; li++) { const v = capa[di * K.lat.length + li] / 1000;
+    if (v < 0.02 || Math.abs(li - 30) > 22) continue; const x = 120 - di - 1, y = li - 30 + 40 - 0.5;
+    s("rect", { x: c.px(y), y: c.py(x + 1), width: c.sc + 0.3, height: c.sc + 0.3, fill: C.verde, "fill-opacity": Math.min(0.85, 0.05 + 0.8 * Math.sqrt(v / mx)) }, fondo); }
+  const p = cfg.penal ? K.penal : valor(cfg.x, cfg.y);
+  const px_ = cfg.penal ? 108 : cfg.x, py_ = cfg.penal ? 40 : cfg.y;
+  s("line", { x1: c.px(py_), y1: c.py(px_), x2: c.px(36), y2: c.py(120), stroke: C.azul, "stroke-opacity": 0.7 }, c.svg);
+  s("line", { x1: c.px(py_), y1: c.py(px_), x2: c.px(44), y2: c.py(120), stroke: C.azul, "stroke-opacity": 0.7 }, c.svg);
+  s("circle", { cx: c.px(py_), cy: c.py(px_), r: 9, fill: C.amarillo, stroke: "#fff", "stroke-width": 2 }, c.svg);
+  c.svg.style.cursor = "crosshair";
+  c.svg.addEventListener("click", (ev) => { const pt = c.svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    const q = pt.matrixTransform(c.svg.getScreenCTM().inverse()); const y = (q.x - 8) / c.sc, x = 120 - (q.y - 8) / c.sc;
+    if (x >= 80.5 && x <= 120 && y >= 18 && y <= 62) { cfg.x = Math.round(x * 2) / 2; cfg.y = Math.round(y * 2) / 2; cfg.penal = 0; render(); } });
+  const dist = Math.hypot(120 - px_, 40 - py_), ang = Math.abs(Math.atan2(44 - py_, 120 - px_) - Math.atan2(36 - py_, 120 - px_)) * 180 / Math.PI;
+  const botones = (opts, actual, f) => h("div", { class: "tabs" }, opts.map(([v, t]) => h("button", { class: String(actual) === String(v) ? "on" : null, onclick: () => { f(v); render(); } }, t)));
+  root.append(h("div", { class: "grid" }, card(null, c.svg, h("div", { class: "note" }, "Zona de cálculo: los últimos 40 metros y hasta 22 metros a cada lado del arco.")),
+    card(null, h("div", { class: "l", style: { color: "var(--muted)" } }, "Probabilidad de gol"), h("div", { class: "big" }, p == null ? "—" : pct(p)),
+      h("p", { class: "note" }, cfg.penal ? "Penal: tasa histórica de conversión." : `A ${num(dist, 1)} m del centro del arco, con ${num(ang, 0)}° de ángulo de visión.`),
+      h("h2", { style: { marginTop: "16px" } }, "Remate"), botones([["pie", "Con el pie"], ["cabeza", "De cabeza (tras centro)"]], cfg.parte, (v) => { cfg.parte = v; cfg.penal = 0; }),
+      h("h2", {}, "Rivales tapando el arco"), botones([[0, "Ninguno"], [1, "1"], [2, "2"], [3, "3 o más"]], cfg.mano ? -1 : cfg.riv, (v) => { cfg.riv = +v; cfg.mano = 0; cfg.penal = 0; }),
+      h("h2", {}, "Situación"), botones([[0, "Normal"], [1, "Mano a mano"], [2, "Penal"]], cfg.penal ? 2 : cfg.mano, (v) => { cfg.mano = +v === 1 ? 1 : 0; cfg.penal = +v === 2 ? 1 : 0; }),
+      h("p", { class: "note" }, "Calculado con el modelo propio (regresión logística + gradient boosting) entrenado con ~39.000 tiros."))));
+});
+
+// ===== Modelo =====
+seccion("modelo", "El modelo", (root) => {
+  const M = DATA.modelo;
+  root.append(h("h1", {}, "Cómo rinde el modelo de xG"), h("p", { class: "sub" }, `Entrenado con ${M.n_train.toLocaleString("es-AR")} tiros de ligas europeas y evaluado en ${M.n_test.toLocaleString("es-AR")} tiros de tres torneos que nunca vio.`));
+  const g = Object.entries(M.global).map(([k, v]) => ({ modelo: k, ...v }));
+  root.append(card(null, tabla([{ k: "modelo", t: "Modelo", izq: true }, { k: "log_loss", t: "Log loss", asc: true, f: (v) => num(v, 3) }, { k: "brier", t: "Brier", asc: true, f: (v) => num(v, 3) },
+    { k: "auc", t: "AUC", f: (v) => num(v, 3) }, { k: "xg_total", t: "xG total", f: (v) => num(v, 0) }, { k: "goles", t: "Goles reales" }], g, { orden: "auc" }),
+    h("div", { class: "note" }, "Log loss y Brier: más bajo es mejor. AUC: más alto es mejor. El xG total debería parecerse a los goles reales.")));
+  // calibración
+  const W = 520, H = 400, m = { l: 46, r: 14, t: 14, b: 40 }, x = (v) => m.l + v / 0.8 * (W - m.l - m.r), y = (v) => H - m.b - v / 0.8 * (H - m.t - m.b);
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Curva de calibración" });
+  ejes(svg, x, y, W, H, m, { xt: [0, 0.2, 0.4, 0.6, 0.8], yt: [0, 0.2, 0.4, 0.6, 0.8], xf: (v) => pct(v), yf: (v) => pct(v), xlab: "xG predicho" });
+  s("line", { x1: x(0), y1: y(0), x2: x(0.8), y2: y(0.8), stroke: C.cancha, "stroke-dasharray": "4 4" }, svg);
+  const col = { "Reglas del curso": C.rojo, "Logística simple": C.amarillo, "Modelo propio": C.verde, "StatsBomb (referencia)": C.azul };
+  for (const [k, pts] of Object.entries(M.calibracion)) { const c_ = col[k] || C.muted;
+    s("path", { d: "M " + pts.map((p) => `${x(Math.min(p.xg_predicho, 0.8))} ${y(Math.min(p.gol_real, 0.8))}`).join(" L "), fill: "none", stroke: c_, "stroke-width": k === "Modelo propio" ? 3 : 1.6 }, svg);
+    for (const p of pts) conTip(s("circle", { cx: x(Math.min(p.xg_predicho, 0.8)), cy: y(Math.min(p.gol_real, 0.8)), r: 4, fill: c_ }, svg), [[k], [`Predicho ${pct(p.xg_predicho, 1)} · real ${pct(p.gol_real, 1)}`, 1], [`${p.tiros} tiros`, 1]]); }
+  const imp = M.importancia.slice(0, 10);
+  const NOM = { angulo: "Ángulo de visión", distancia: "Distancia", rivales_cono: "Rivales tapando", parte_cuerpo: "Parte del cuerpo", rivales_cerca: "Rivales a menos de 3 m",
+    arquero_dist: "Posición del arquero", tipo_pase: "Pase previo", tecnica: "Técnica", altura_pase: "Altura del pase", arquero_en_linea: "Arquero en línea", patron_juego: "Origen de la jugada",
+    mano_a_mano: "Mano a mano", primer_toque: "De primera", bajo_presion: "Bajo presión", tras_regate: "Tras regate", tipo_tiro: "Tipo de tiro" };
+  const tot = sum(M.importancia.filter((d) => d.importancia > 0), (d) => d.importancia);
+  root.append(h("div", { class: "grid", style: { marginTop: "14px" } },
+    card(["Calibración ", h("small", {}, "· ¿los tiros de 0,3 entran el 30% de las veces?")], svg, h("div", { class: "leg" }, Object.entries(col).map(([k, c_]) => h("span", {}, h("i", { style: { background: c_ } }), k)))),
+    card("Qué pesa más en la probabilidad de gol", barrasH(imp, { etiqueta: (d) => NOM[d.variable] || d.variable, valor: (d) => d.importancia / tot, color: () => C.verde, fmt: (v) => pct(v), titulo: "Importancia de variables" }))));
+});
+
+// ---------------------------------------------------------------- navegación
+const nav = document.getElementById("nav"), main = document.getElementById("main");
+let actual = null;
+function ir(id) {
+  if (!SECCIONES.some((s_) => s_.id === id)) id = SECCIONES[0].id;
+  actual = id;
+  // En algunos visores (vista previa de Claude, iframes) no se puede tocar la URL: seguimos igual.
+  try { if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id); } catch (e) { /* sin links por sección */ }
+  render();
+  try { scrollTo({ top: 0 }); } catch (e) { /* visor sin scroll */ }
+}
+function render() {
+  tip.hidden = true;
+  nav.hidden = SECCIONES.length < 2;
+  document.querySelector("header.top").hidden = SECCIONES.length < 2;
+  nav.replaceChildren(...SECCIONES.map((s_) => h("button", { class: s_.id === actual ? "on" : null, onclick: () => ir(s_.id) }, s_.titulo)));
+  const sec = SECCIONES.find((s_) => s_.id === actual);
+  const root = h("section", { "data-sec": true, id: "sec-" + sec.id });
+  const y = scrollY;
+  try { sec.render(root, render); } catch (e) { console.error(e); root.append(card(null, vacio("Error al dibujar esta sección: " + e.message))); }
+  main.replaceChildren(root, h("footer", {}, `Datos: ${[HAY_TORNEOS ? "StatsBomb Open Data" : null, L ? "football-data.co.uk" : null].filter(Boolean).join(" y ")} · generado el ${fecha(DATA.generado)} · Proyecto de Gabriel Santarena`));
+  try { scrollTo({ top: y }); } catch (e) { /* visor sin scroll */ }
+}
+addEventListener("hashchange", () => { const id = location.hash.slice(1); if (id && id !== actual) ir(id); });
+let inicial = "";
+try { inicial = location.hash.slice(1); } catch (e) { inicial = ""; }
+ir(inicial || (L ? "prode" : "partidos"));
+</script>
+</body>
+</html>
