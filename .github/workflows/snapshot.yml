@@ -1,0 +1,30 @@
+# Temporal: genera el dashboard y guarda una copia en la rama "snapshot" para revisarlo.
+name: Snapshot para revisar
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ligas.txt
+      - run: pip install -r requirements-ligas.txt
+      - run: python scripts/04_ligas.py
+      - run: python scripts/05_exportar_html.py --salida _site/index.html
+      - name: Guardar en la rama snapshot
+        run: |
+          mkdir -p /tmp/snap && cp _site/index.html /tmp/snap/ && cp -r data/ligas /tmp/snap/ligas
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan snapshot
+          git rm -rq --cached . && git clean -fdq -e /tmp
+          cp -r /tmp/snap/* .
+          git add index.html ligas
+          git commit -qm "Snapshot $(date -u +%F_%H%M)"
+          git push -f origin snapshot
