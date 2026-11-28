@@ -365,6 +365,8 @@ def backtest(partidos: pd.DataFrame, desde: pd.Timestamp | None = None, cada_dia
         if len(semana) and len(historia) >= 30:
             m = ModeloPoisson(**kw).fit(historia, hasta=corte)
             pr = predecir_partidos(m, semana)
+            pr["goles_local"] = semana.goles_local.values
+            pr["goles_visitante"] = semana.goles_visitante.values
             pr["resultado"] = np.select([semana.goles_local.values > semana.goles_visitante.values,
                                          semana.goles_local.values == semana.goles_visitante.values], ["1", "X"], "2")
             filas.append(pr)
@@ -388,4 +390,12 @@ def evaluar_backtest(bt: pd.DataFrame) -> dict:
         favorito = np.array(["1", "X", "2"])[pk.argmax(axis=1)]
         out.update({"acierto_1x2_mercado": round(float((favorito == bt.loc[ok, "resultado"].to_numpy()).mean()), 3),
                     "brier_mercado": round(float(((pk - y[ok.to_numpy()]) ** 2).sum(axis=1).mean()), 4)})
+        # Combinado: promedio de modelo y casas (lo que muestra el dashboard como probabilidad principal)
+        pc = (pm[ok.to_numpy()] + pk) / 2
+        res = bt.loc[ok, "resultado"].to_numpy()
+        pick = np.array(["1", "X", "2"])[pc.argmax(axis=1)]
+        dobles = np.array(["1X", "X2", "12"])[np.stack([pc[:, 0] + pc[:, 1], pc[:, 1] + pc[:, 2], pc[:, 0] + pc[:, 2]], axis=1).argmax(axis=1)]
+        out.update({"acierto_1x2_combinado": round(float((pick == res).mean()), 3),
+                    "acierto_doble_combinado": round(float(np.mean([r in d for r, d in zip(res, dobles)])), 3),
+                    "brier_combinado": round(float(((pc - y[ok.to_numpy()]) ** 2).sum(axis=1).mean()), 4)})
     return out

@@ -118,6 +118,31 @@
   .fila3 b.verde { color: var(--verde); }
   .leyenda { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 11px; color: var(--muted); padding: 10px 4px; max-width: 760px; }
   .leyenda span { display: flex; align-items: center; gap: 5px; }
+  .buscar { width: 100%; max-width: 760px; height: 44px; border-radius: 10px; border: 1px solid #2a3a50; background: #121b26; color: var(--fg); font: 15px Inter, sans-serif; padding: 0 14px; margin: 0 0 8px; box-sizing: border-box; }
+  .filtros { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+  .filtros button { height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--muted); font: 500 13px Inter, sans-serif; cursor: pointer; }
+  .filtros button.on { border-color: var(--verde); color: var(--fg); background: #13261c; }
+  .boleta { background: linear-gradient(0deg, #121b26, #121b26); border: 1px solid #2a3a50; border-radius: 12px; padding: 10px 12px; margin: 8px 0; max-width: 760px; }
+  .boleta-t { font-weight: 700; margin-bottom: 6px; } .boleta-t small { color: var(--muted); font-weight: 400; }
+  .boleta-f { display: grid; grid-template-columns: 18px 46px minmax(0, 1fr) auto 40px auto; gap: 6px; align-items: center; font-size: 13px; padding: 4px 0; border-top: 1px solid #1a2533; }
+  .boleta-f .n { color: var(--muted); font-size: 12px; } .bt-eq { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bt-p { font: 600 13px "IBM Plex Mono", monospace; color: var(--ambar); text-align: right; } .bt-d { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .mia { font-style: normal; color: var(--ambar); margin-left: 6px; text-transform: none; letter-spacing: 0; }
+  .fuentes { display: grid; gap: 4px; font-size: 12px; }
+  .fuentes div { display: grid; grid-template-columns: 86px repeat(3, minmax(0, 1fr)); gap: 6px; text-align: center; color: var(--muted); }
+  .fuentes div:first-child { color: var(--fg); font-weight: 600; } .fuentes small { text-align: left; font-size: 10px; letter-spacing: .06em; align-self: center; }
+  .tujugada { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .tujugada small { font-size: 10px; color: var(--muted); letter-spacing: .06em; }
+  .tujugada div { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tujugada button { min-width: 44px; height: 36px; border-radius: 8px; border: 1px solid #2a3a50; background: #0e1620; color: var(--fg); font: 600 13px "IBM Plex Mono", monospace; cursor: pointer; }
+  .tujugada button.on { background: var(--ambar); color: #1a1200; border-color: var(--ambar); }
+  .rrow { display: grid; grid-template-columns: minmax(0, 1fr) 64px 64px; gap: 8px; align-items: center; padding: 8px 4px; border-bottom: 1px solid #1a2533; }
+  .rrow .eq b { display: flex; gap: 6px; align-items: baseline; white-space: normal; flex-wrap: wrap; font-size: 14px; }
+  .score { font: 600 14px "IBM Plex Mono", monospace; color: var(--ambar); font-style: normal; } .score.vs { color: var(--muted); }
+  .rr { text-align: center; border-radius: 8px; padding: 4px 0; background: var(--panel); font: 600 13px "IBM Plex Mono", monospace; }
+  .rr small { display: block; font: 500 9px Inter, sans-serif; color: var(--muted); letter-spacing: .06em; }
+  .rr.ok { background: #13261c; color: var(--verde); } .rr.mal { background: #2a1517; color: #ff8a8a; }
+  .h2 { font-size: 17px; margin: 18px 0 8px; }
+  .btn-sec { height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #5a2a2e; background: none; color: #ff8a8a; font: 500 13px Inter, sans-serif; cursor: pointer; }
   .fz { display: grid; grid-template-columns: minmax(0, 1.3fr) 1fr 1fr; gap: 6px; align-items: center; padding: 3px 0; font-size: 13px; }
   .fz-n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .fz-c, .fz-f { display: flex; align-items: center; gap: 4px; height: 16px; } .fz-c { flex-direction: row-reverse; }
@@ -449,64 +474,170 @@ function tarjetaPartido(p, liga) {
 
 const TODAS = "__todas";
 const ligaCorta = (c) => c && L && L.nombres[c] ? L.nombres[c].split(" (")[0] : "";
-const claveP = (p) => `${p.codigo}|${p.fecha}|${p.local}|${p.visitante}`;
-function cajas(p) {
-  const pick = p["1x2"], doble = String(p.doble || "");
-  return [["1", p.p_local], ["X", p.p_empate], ["2", p.p_visitante]].map(([k, v]) =>
-    h("span", { class: "caja" + (k === pick ? " on" : doble.includes(k) ? " doble" : "") }, Math.round(v * 100)));
+const sinAcentos = (t) => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const isoDia = (f) => String(f).slice(0, 10);
+const difDias = (a, b) => Math.round((new Date(isoDia(a) + "T12:00") - new Date(isoDia(b) + "T12:00")) / 864e5);
+
+// ---- Probabilidad principal: promedio del modelo y de las casas (si hay cuotas) ----
+function probs(p) {
+  const m = [p.p_local, p.p_empate, p.p_visitante];
+  const k = [p.mercado_local, p.mercado_empate, p.mercado_visitante];
+  const conCasas = k.every((v) => v != null && !Number.isNaN(v));
+  const c = conCasas ? m.map((v, i) => (v + k[i]) / 2) : m;
+  const t = c[0] + c[1] + c[2], pc = c.map((v) => v / t);
+  const i = pc.indexOf(Math.max(...pc));
+  const [doble, pDoble] = [["1X", pc[0] + pc[1]], ["X2", pc[1] + pc[2]], ["12", pc[0] + pc[2]]].sort((a, b) => b[1] - a[1])[0];
+  const pPick = pc[i];
+  return { p: pc, pick: ["1", "X", "2"][i], pPick, doble, pDoble, conCasas, modelo: m, casas: conCasas ? k : null,
+    conf: pPick >= 0.55 ? "alta" : pPick >= 0.45 ? "media" : "baja" };
+}
+
+// ---- Mis jugadas (se guardan en este navegador) ----
+const JUG_KEY = "prode_jugadas_v1";
+let memJug = null;
+function jugadas() { if (memJug) return memJug; try { memJug = JSON.parse(localStorage.getItem(JUG_KEY) || "{}"); } catch (e) { memJug = {}; } return memJug; }
+function grabarJugadas() { try { localStorage.setItem(JUG_KEY, JSON.stringify(memJug || {})); } catch (e) { /* sin almacenamiento: quedan hasta cerrar */ } }
+const claveJ = (p) => `${p.codigo}|${p.local}|${p.visitante}|${isoDia(p.fecha)}`;
+function marcarJugada(p, v) {
+  const j = jugadas(), k = claveJ(p);
+  if (j[k] && j[k].v === v) delete j[k];
+  else j[k] = { v, codigo: p.codigo, local: p.local, visitante: p.visitante, fecha: isoDia(p.fecha), hora: p.hora || "" };
+  grabarJugadas();
+}
+function resultadoDe(j) {
+  const PL = L.partidos[j.codigo] ? filas(L.partidos[j.codigo]) : [];
+  const r = PL.find((x) => x.local === j.local && x.visitante === j.visitante && Math.abs(difDias(x.fecha, j.fecha)) <= 1);
+  if (!r) return null;
+  return { gl: r.goles_local, gv: r.goles_visitante, res: r.goles_local > r.goles_visitante ? "1" : r.goles_local === r.goles_visitante ? "X" : "2" };
+}
+
+function cajas(pr) {
+  return ["1", "X", "2"].map((k, i) => h("span", { class: "caja" + (k === pr.pick ? " on" : pr.doble.includes(k) ? " doble" : "") }, Math.round(pr.p[i] * 100)));
 }
 function filaPartido(p, conLiga) {
   estado.abiertos = estado.abiertos || new Set();
-  const k = claveP(p), abierto = estado.abiertos.has(k);
+  const k = claveP(p), abierto = estado.abiertos.has(k), pr = probs(p);
   const toggle = () => { if (abierto) estado.abiertos.delete(k); else estado.abiertos.add(k); render(); };
-  const conf = String(p.confianza || "").split(" ")[0];
   const liga = conLiga ? ligaCorta(p.codigo) : "";
+  const mia = jugadas()[claveJ(p)];
   if (!abierto) {
-    const tag = [liga, conf === "baja" ? "parejo" : null].filter(Boolean).join(" · ");
+    const tag = [liga, pr.conf === "baja" ? "parejo" : null].filter(Boolean).join(" · ");
     return h("button", { class: "prow", onclick: toggle, "aria-expanded": "false", title: "Tocá para ver el detalle" },
       h("span", { class: "hora" }, p.hora || "—"),
-      h("span", { class: "eq" }, tag ? h("small", {}, tag) : null, h("b", {}, p.local), h("span", { class: "vis" }, p.visitante)), ...cajas(p));
+      h("span", { class: "eq" }, tag || mia ? h("small", {}, tag, mia ? h("i", { class: "mia" }, `tu jugada: ${mia.v}`) : null) : null,
+        h("b", {}, p.local), h("span", { class: "vis" }, p.visitante)), ...cajas(pr));
   }
-  const pick = p["1x2"], pv = pick === "1" ? p.p_local : pick === "X" ? p.p_empate : p.p_visitante;
-  const texto = pick === "1" ? `gana ${p.local}` : pick === "2" ? `gana ${p.visitante}` : "empate";
-  const pDobleV = pDoble(p);
+  const texto = pr.pick === "1" ? `gana ${p.local}` : pr.pick === "2" ? `gana ${p.visitante}` : "empate";
   const chips = p.p_ambos_marcan != null ? [["Ambos marcan", p.p_ambos_marcan], ["+1,5", p.p_over_15], ["+3,5", p.p_over_35],
     [`Valla ${p.local}`, p.p_valla_local], [`Valla ${p.visitante}`, p.p_valla_visitante],
     [`${p.local} por 2+`, p.p_local_por_2], [`${p.visitante} por 2+`, p.p_visitante_por_2]] : [];
+  const fila3 = (a, b, c) => [a, b, c].map(([t, v]) => h("span", {}, pct(v)));
   return h("article", { class: "pabierto" },
     h("button", { class: "ptop", onclick: toggle, "aria-expanded": "true", title: "Tocá para cerrar" },
       h("span", { class: "hora" }, p.hora || "—"),
-      h("span", { class: "eq" }, h("small", {}, [liga, `confianza ${conf}`].filter(Boolean).join(" · ")), h("b", {}, p.local), h("span", {}, p.visitante)),
-      h("span", { class: "big" }, h("strong", {}, pct(pv)), h("small", {}, texto))),
-    h("div", { class: "barra" }, h("i", { style: { width: pct(p.p_local), background: "var(--verde)" } }),
-      h("i", { style: { width: pct(p.p_empate), background: "#f5c46a" } }), h("i", { style: { width: pct(p.p_visitante), background: "#ff9ccc" } })),
-    h("div", { class: "mk2" }, h("span", {}, `Modelo ${pct(p.p_local)} · ${pct(p.p_empate)} · ${pct(p.p_visitante)}`),
-      h("span", {}, p.mercado_local != null ? `Casas ${pct(p.mercado_local)} · ${pct(p.mercado_empate)} · ${pct(p.mercado_visitante)}` : "Sin cuotas")),
-    h("div", { class: "fila3" }, h("div", {}, h("small", {}, "DOBLE"), h("b", { class: "verde" }, `${p.doble} · ${pct(pDobleV)}`)),
+      h("span", { class: "eq" }, h("small", {}, [liga, `confianza ${pr.conf}`].filter(Boolean).join(" · ")), h("b", {}, p.local), h("span", {}, p.visitante)),
+      h("span", { class: "big" }, h("strong", {}, pct(pr.pPick)), h("small", {}, texto))),
+    h("div", { class: "barra" }, h("i", { style: { width: pct(pr.p[0]), background: "var(--verde)" } }),
+      h("i", { style: { width: pct(pr.p[1]), background: "#f5c46a" } }), h("i", { style: { width: pct(pr.p[2]), background: "#ff9ccc" } })),
+    h("div", { class: "fuentes" },
+      h("div", {}, h("small", {}, pr.conCasas ? "COMBINADO" : "MODELO"), ...fila3(...pr.p.map((v) => ["", v]))),
+      pr.conCasas ? h("div", {}, h("small", {}, "MODELO"), ...fila3(...pr.modelo.map((v) => ["", v]))) : null,
+      pr.conCasas ? h("div", {}, h("small", {}, "CASAS"), ...fila3(...pr.casas.map((v) => ["", v]))) : null),
+    h("div", { class: "fila3" }, h("div", {}, h("small", {}, "DOBLE"), h("b", { class: "verde" }, `${pr.doble} · ${pct(pr.pDoble)}`)),
       h("div", {}, h("small", {}, "MARCADOR"), h("b", {}, p.marcador_probable)), h("div", {}, h("small", {}, "+2,5 GOLES"), h("b", {}, pct(p.p_over_25)))),
     chips.length ? h("div", { class: "extras" }, chips.map(([t, v]) => h("span", { class: "chip" + (v >= 0.6 ? " alto" : "") }, `${t} `, h("b", {}, pct(v)))),
       p.top_marcadores ? h("span", { class: "chip" }, "Marcadores ", h("b", {}, p.top_marcadores)) : null) : null,
+    h("div", { class: "tujugada" }, h("small", {}, "TU JUGADA"),
+      h("div", {}, ["1", "X", "2", "1X", "X2", "12"].map((v) => h("button", { class: mia && mia.v === v ? "on" : null,
+        onclick: () => { marcarJugada(p, v); render(); } }, v)))),
     p.equipo_nuevo ? h("div", { class: "mk" }, "Un equipo no tiene historial: se usa uno promedio.") : null);
 }
+const claveP = (p) => `${p.codigo}|${p.fecha}|${p.local}|${p.visitante}`;
 const fechaInicio = (p) => { const t = String(p.inicio || p.fecha); const [d, hm = "23:59"] = t.split("T"); const [y, m, dd] = d.split("-").map(Number);
   const [H, M] = hm.split(":").map(Number); return new Date(y, m - 1, dd, H || 0, M || 0); };
+
 function vistaProximos(root, todosConJugados, conLiga) {
   // Los partidos que ya empezaron no sirven para el prode: se ocultan (la página se genera unas horas antes)
   const ahora = new Date();
   const todos = todosConJugados.filter((p) => fechaInicio(p) > ahora);
   const yaEmpezaron = todosConJugados.length - todos.length;
-  if (yaEmpezaron) root.append(h("p", { class: "note", style: { margin: "0 0 8px" } }, `${yaEmpezaron} partido${yaEmpezaron > 1 ? "s" : ""} ya empezaron o terminaron y no se muestran.`));
   if (!todos.length) { root.append(card(null, vacio("No hay próximos partidos publicados todavía."))); return; }
-  const dias = uniq(todos.map((p) => String(p.fecha).slice(0, 10))), hoy = hoyISO();
+  const dias = uniq(todos.map((p) => isoDia(p.fecha))), hoy = hoyISO();
   if (!estado.dia || !dias.includes(estado.dia)) estado.dia = dias.find((d) => d >= hoy) || dias[0];
-  root.append(h("div", { class: "dias" }, dias.map((d) => h("button", { class: d === estado.dia ? "on" : null, onclick: () => { estado.dia = d; render(); } },
-    nombreDia(d), h("span", {}, ` (${todos.filter((p) => String(p.fecha).slice(0, 10) === d).length})`)))));
-  const delDia = todos.filter((p) => String(p.fecha).slice(0, 10) === estado.dia);
-  root.append(h("div", { class: "plist" },
-    h("div", { class: "prow phead", "aria-hidden": "true" }, h("span", {}, "HORA"), h("span", {}, "PARTIDO"), h("span", {}, "1"), h("span", {}, "X"), h("span", {}, "2")),
-    ...delDia.map((p) => filaPartido(p, conLiga))),
-    h("div", { class: "leyenda" }, h("span", {}, h("i", { class: "sw on" }), "Consejo"), h("span", {}, h("i", { class: "sw doble" }), "Doble oportunidad"),
-      h("span", {}, "Tocá un partido para abrirlo")));
+  estado.filtro = estado.filtro || "todos";
+  const buscador = h("input", { type: "search", class: "buscar", placeholder: "Buscar equipo…", value: estado.busca || "", "aria-label": "Buscar equipo" });
+  const zona = h("div", {});
+  const pintar = () => {
+    const q = sinAcentos(estado.busca || "").trim();
+    let lista = q ? todos.filter((p) => sinAcentos(p.local + " " + p.visitante).includes(q)) : todos.filter((p) => isoDia(p.fecha) === estado.dia);
+    if (estado.filtro === "alta") lista = lista.filter((p) => probs(p).conf === "alta");
+    const kids = [];
+    if (!q) {
+      kids.push(h("div", { class: "dias" }, dias.map((d) => h("button", { class: d === estado.dia ? "on" : null, onclick: () => { estado.dia = d; render(); } },
+        nombreDia(d), h("span", {}, ` (${todos.filter((p) => isoDia(p.fecha) === d).length})`)))));
+      const delDia = todos.filter((p) => isoDia(p.fecha) === estado.dia).map((p) => ({ p, pr: probs(p) })).filter((x) => x.pr.conf !== "baja")
+        .sort((a, b) => b.pr.pPick - a.pr.pPick).slice(0, 5);
+      if (delDia.length) kids.push(h("div", { class: "boleta" }, h("div", { class: "boleta-t" }, "Boleta del día", h("small", {}, " · los más seguros")),
+        ...delDia.map(({ p, pr }, i) => h("div", { class: "boleta-f" }, h("span", { class: "n" }, i + 1), h("span", { class: "hora" }, p.hora || ""),
+          h("span", { class: "bt-eq" }, `${p.local} vs ${p.visitante}`), h("span", { class: "badge b" + pr.pick }, pr.pick), h("span", { class: "bt-p" }, pct(pr.pPick)),
+          h("span", { class: "bt-d" }, `${pr.doble} ${pct(pr.pDoble)}`)))));
+    } else kids.push(h("p", { class: "note" }, `${lista.length} partido${lista.length === 1 ? "" : "s"} con "${estado.busca}" en los próximos días.`));
+    kids.push(h("div", { class: "filtros" }, [["todos", "Todos"], ["alta", "Solo confianza alta"]].map(([k, t]) =>
+      h("button", { class: estado.filtro === k ? "on" : null, onclick: () => { estado.filtro = k; render(); } }, t))));
+    kids.push(lista.length ? h("div", { class: "plist" },
+      h("div", { class: "prow phead", "aria-hidden": "true" }, h("span", {}, "HORA"), h("span", {}, "PARTIDO"), h("span", {}, "1"), h("span", {}, "X"), h("span", {}, "2")),
+      ...lista.map((p) => filaPartido(p, conLiga))) : vacio(q ? "Ningún partido con ese equipo." : "No hay partidos de confianza alta este día."));
+    kids.push(h("div", { class: "leyenda" }, h("span", {}, h("i", { class: "sw on" }), "Consejo"), h("span", {}, h("i", { class: "sw doble" }), "Doble oportunidad"),
+      h("span", {}, "Porcentajes: modelo + casas promediados")));
+    zona.replaceChildren(...kids);
+  };
+  buscador.addEventListener("input", (e) => { estado.busca = e.target.value; pintar(); });
+  root.append(buscador);
+  if (yaEmpezaron) root.append(h("p", { class: "note", style: { margin: "6px 0" } }, `${yaEmpezaron} partido${yaEmpezaron > 1 ? "s" : ""} ya empezaron o terminaron y no se muestran.`));
+  root.append(zona);
+  pintar();
+}
+
+function vistaResultados(root, codigos, conLiga) {
+  const rows = codigos.flatMap((c) => (L.resultados && L.resultados[c] ? filas(L.resultados[c]) : []).map((r) => ({ ...r, codigo: c })))
+    .map((r) => { const pr = probs(r); return { ...r, pr, okPick: pr.pick === r.resultado, okDoble: pr.doble.includes(r.resultado) }; })
+    .sort((a, b) => isoDia(b.fecha).localeCompare(isoDia(a.fecha)));
+  if (!rows.length) { root.append(card(null, vacio("Todavía no hay resultados para comparar."))); return; }
+  const ult = isoDia(rows[0].fecha), sem = rows.filter((r) => difDias(ult, r.fecha) < 7);
+  root.append(h("div", { class: "kpis" }, kpi("Partidos (últimos 7 días)", sem.length),
+    kpi("Acertó el 1X2", pct(sem.filter((r) => r.okPick).length / sem.length), `${sem.filter((r) => r.okPick).length} de ${sem.length}`),
+    kpi("Acertó la doble", pct(sem.filter((r) => r.okDoble).length / sem.length), `${sem.filter((r) => r.okDoble).length} de ${sem.length}`)));
+  const dias = uniq(rows.map((r) => isoDia(r.fecha)));
+  if (!estado.diaRes || !dias.includes(estado.diaRes)) estado.diaRes = dias[0];
+  root.append(h("div", { class: "dias" }, dias.slice(0, 10).map((d) => h("button", { class: d === estado.diaRes ? "on" : null, onclick: () => { estado.diaRes = d; render(); } },
+    diaCorto(d), h("span", {}, ` (${rows.filter((r) => isoDia(r.fecha) === d).length})`)))));
+  const delDia = rows.filter((r) => isoDia(r.fecha) === estado.diaRes);
+  root.append(h("div", { class: "plist" }, ...delDia.map((r) => h("div", { class: "rrow" },
+    h("span", { class: "eq" }, conLiga ? h("small", {}, ligaCorta(r.codigo)) : null,
+      h("b", {}, h("span", {}, r.local), h("em", { class: "score" }, `${r.goles_local} - ${r.goles_visitante}`), h("span", {}, r.visitante))),
+    h("span", { class: "rr " + (r.okPick ? "ok" : "mal") }, h("small", {}, "1X2"), `${r.pr.pick} ${r.okPick ? "✓" : "✗"}`),
+    h("span", { class: "rr " + (r.okDoble ? "ok" : "mal") }, h("small", {}, "DOBLE"), `${r.pr.doble} ${r.okDoble ? "✓" : "✗"}`)))),
+    h("p", { class: "note" }, "Predicciones hechas antes de cada partido (el modelo solo conocía los partidos anteriores), con modelo + casas promediados."));
+}
+
+function vistaMisJugadas(root) {
+  const j = jugadas(), lista = Object.values(j).map((x) => ({ ...x, r: resultadoDe(x) })).sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+  if (!lista.length) { root.append(card(null, vacio("Todavía no marcaste jugadas. Abrí un partido en Próximos y elegí 1, X, 2 o una doble en \"Tu jugada\"."))); return; }
+  const resueltas = lista.filter((x) => x.r), ok = resueltas.filter((x) => x.v.includes(x.r.res));
+  root.append(h("div", { class: "kpis" }, kpi("Jugadas", lista.length, `${lista.length - resueltas.length} pendiente${lista.length - resueltas.length === 1 ? "" : "s"}`),
+    kpi("Aciertos", resueltas.length ? `${ok.length} de ${resueltas.length}` : "—", resueltas.length ? pct(ok.length / resueltas.length) : "sin partidos jugados")));
+  const fila = (x) => h("div", { class: "rrow" },
+    h("span", { class: "eq" }, h("small", {}, `${ligaCorta(x.codigo)} · ${diaCorto(x.fecha)}${x.hora ? " " + x.hora : ""}`),
+      h("b", {}, h("span", {}, x.local), x.r ? h("em", { class: "score" }, `${x.r.gl} - ${x.r.gv}`) : h("em", { class: "score vs" }, "vs"), h("span", {}, x.visitante))),
+    h("span", { class: "rr " + (!x.r ? "" : x.v.includes(x.r.res) ? "ok" : "mal") }, h("small", {}, "TU JUGADA"), `${x.v}${x.r ? (x.v.includes(x.r.res) ? " ✓" : " ✗") : ""}`));
+  const pend = lista.filter((x) => !x.r), res = lista.filter((x) => x.r).reverse();
+  if (pend.length) root.append(card("Pendientes", h("div", { class: "plist" }, ...pend.map(fila))));
+  if (res.length) root.append(h("div", { style: { marginTop: "12px" } }, card("Ya jugados", h("div", { class: "plist" }, ...res.map(fila)))));
+  const borrar = h("button", { class: "btn-sec", onclick: () => {
+    if (!estado.confirmarBorrar) { estado.confirmarBorrar = true; borrar.textContent = "Tocá de nuevo para borrar todo"; return; }
+    memJug = {}; grabarJugadas(); estado.confirmarBorrar = false; render(); } }, "Borrar mis jugadas");
+  estado.confirmarBorrar = false;
+  root.append(h("p", { class: "note" }, "Las jugadas se guardan solo en este navegador. Si un partido ya se jugó pero figura pendiente, todavía no se cargó el resultado."), borrar);
 }
 
 // ===== Ligas y prode =====
@@ -516,43 +647,69 @@ seccion("prode", "Prode", (root) => {
   const codigos = Object.keys(L.nombres).sort((a, b) => (a !== "ARG") - (b !== "ARG") || L.nombres[a].localeCompare(L.nombres[b]));
   if (!estado.liga || (estado.liga !== TODAS && !L.nombres[estado.liga])) estado.liga = TODAS;
   const esTodas = estado.liga === TODAS;
-  if (esTodas || !estado.subLiga) estado.subLiga = "proximos";
-  const sel = h("select", { class: "pr-sel", "aria-label": "Liga", onchange: (e) => { estado.liga = e.target.value; render(); } },
+  estado.modo = estado.modo || "proximos";
+  if (!estado.subLiga) estado.subLiga = "proximos";
+  const sel = h("select", { class: "pr-sel", "aria-label": "Liga", onchange: (e) => { estado.liga = e.target.value; estado.busca = ""; render(); } },
     [[TODAS, "Todas las ligas"], ...codigos.map((c) => [c, L.nombres[c]])].map(([v, t]) => h("option", { value: v, selected: v === estado.liga }, t)));
   root.append(h("div", { class: "pr-head" }, h("h1", { class: "pr-brand" }, "Prode"), sel));
-  const subs = [["proximos", "Próximos"], ["tabla", "Tabla"], ["fuerza", "Fuerza"], ["equipo", "Equipo"], ["modelo", "Acierto"]];
-  if (!esTodas) root.append(h("div", { class: "seg" }, subs.map(([k, t]) => h("button", { class: estado.subLiga === k ? "on" : null, onclick: () => { estado.subLiga = k; render(); } }, t))));
-  if (estado.subLiga === "proximos") {
-    const lista = (esTodas ? codigos : [estado.liga]).flatMap((c) => (L.pred[c] ? filas(L.pred[c]) : []).map((p) => ({ ...p, codigo: c })))
-      .sort((a, b) => String(a.inicio || a.fecha).localeCompare(String(b.inicio || b.fecha)));
-    vistaProximos(root, lista, esTodas);
-    root.append(h("p", { class: "note" }, `Horarios en hora argentina · datos de football-data.co.uk actualizados al ${fecha(L.actualizado)}.`));
+  const nota = h("p", { class: "note" }, `Horarios en hora argentina · datos de football-data.co.uk actualizados al ${fecha(L.actualizado)}.`);
+
+  if (esTodas) {
+    const modos = [["proximos", "Próximos"], ["resultados", "Resultados"], ["mias", "Mis jugadas"]];
+    root.append(h("div", { class: "seg" }, modos.map(([k, t]) => h("button", { class: estado.modo === k ? "on" : null, onclick: () => { estado.modo = k; render(); } }, t))));
+    if (estado.modo === "resultados") vistaResultados(root, codigos, true);
+    else if (estado.modo === "mias") vistaMisJugadas(root);
+    else vistaProximos(root, codigos.flatMap((c) => (L.pred[c] ? filas(L.pred[c]) : []).map((p) => ({ ...p, codigo: c })))
+      .sort((a, b) => String(a.inicio || a.fecha).localeCompare(String(b.inicio || b.fecha))), true);
+    root.append(nota);
     return;
   }
+
+  const subs = [["proximos", "Próximos"], ["tabla", "Tabla"], ["fuerza", "Fuerza"], ["equipo", "Equipo"], ["modelo", "Acierto"]];
+  root.append(h("div", { class: "seg" }, subs.map(([k, t]) => h("button", { class: estado.subLiga === k ? "on" : null, onclick: () => { estado.subLiga = k; render(); } }, t))));
   const cod = estado.liga, PL = filas(L.partidos[cod]), hayXG = PL.some((p) => p.xg_local != null);
+  if (estado.subLiga === "proximos") {
+    vistaProximos(root, (L.pred[cod] ? filas(L.pred[cod]) : []).map((p) => ({ ...p, codigo: cod })).sort((a, b) => String(a.inicio || a.fecha).localeCompare(String(b.inicio || b.fecha))), false);
+    root.append(nota);
+    return;
+  }
   root.append(h("p", { class: "sub" }, `${L.nombres[cod]} · temporada ${L.partidos[cod].temporada} · último partido ${fecha(PL[PL.length - 1]?.fecha)}`));
 
-  // tabla de posiciones
-  const tablaPos = () => {
+  const tablaPos = (lista = PL) => {
     const m = new Map();
-    const reg = (eq, gf, gc, xgf, xgc, f) => { if (!m.has(eq)) m.set(eq, { equipo: eq, pj: 0, g: 0, e: 0, p: 0, gf: 0, gc: 0, pts: 0, xgf: 0, xgc: 0, forma: [] });
+    const reg = (eq, gf, gc, xgf, xgc) => { if (!m.has(eq)) m.set(eq, { equipo: eq, pj: 0, g: 0, e: 0, p: 0, gf: 0, gc: 0, pts: 0, xgf: 0, xgc: 0, forma: [] });
       const o = m.get(eq); o.pj++; o.gf += gf; o.gc += gc; o.xgf += xgf || 0; o.xgc += xgc || 0;
       const r = gf > gc ? "G" : gf === gc ? "E" : "P"; o[r.toLowerCase()]++; o.pts += r === "G" ? 3 : r === "E" ? 1 : 0; o.forma.push(r); };
-    for (const p of PL) { reg(p.local, p.goles_local, p.goles_visitante, p.xg_local, p.xg_visitante); reg(p.visitante, p.goles_visitante, p.goles_local, p.xg_visitante, p.xg_local); }
+    for (const p of lista) { reg(p.local, p.goles_local, p.goles_visitante, p.xg_local, p.xg_visitante); reg(p.visitante, p.goles_visitante, p.goles_local, p.xg_visitante, p.xg_local); }
     const t = [...m.values()].map((o) => ({ ...o, dg: o.gf - o.gc, xgdif: (o.xgf - o.xgc) / o.pj, forma: o.forma.slice(-5) }));
     t.sort((a, b) => b.pts - a.pts || b.dg - a.dg || b.gf - a.gf); t.forEach((o, i) => { o.pos = i + 1; });
     return t;
   };
 
-  if (false) {
-  } else if (estado.subLiga === "tabla") {
-    const t = tablaPos();
+  if (estado.subLiga === "tabla") {
+    let lista = PL, aviso = null;
+    if (cod === "ARG") {
+      // Torneo actual = semestre del último partido; fase regular = las primeras 16 fechas de cada equipo (sin playoffs)
+      const ultimo = PL[PL.length - 1], mes = +String(ultimo.fecha).slice(5, 7), anio = String(ultimo.fecha).slice(0, 4);
+      const nombreT = mes >= 7 ? "Clausura" : "Apertura";
+      estado.tablaArg = estado.tablaArg || "torneo";
+      root.append(h("div", { class: "filtros" }, [["torneo", `${nombreT} ${anio}`], ["anual", "Anual"]].map(([k, t]) =>
+        h("button", { class: estado.tablaArg === k ? "on" : null, onclick: () => { estado.tablaArg = k; render(); } }, t))));
+      if (estado.tablaArg === "torneo") {
+        const delSem = PL.filter((p) => String(p.fecha).slice(0, 4) === anio && (+String(p.fecha).slice(5, 7) >= 7) === (mes >= 7));
+        const cuenta = {}, FASE = 16;
+        lista = delSem.filter((p) => { const a = cuenta[p.local] || 0, b = cuenta[p.visitante] || 0;
+          if (a >= FASE || b >= FASE) return false; cuenta[p.local] = a + 1; cuenta[p.visitante] = b + 1; return true; });
+        aviso = `${nombreT} ${anio}, fase regular (16 fechas, sin playoffs: quedaron afuera ${delSem.length - lista.length} partidos). Los datos no traen las zonas, así que va una sola tabla con los 30 equipos.`;
+      } else aviso = "Tabla anual: todos los partidos del año juntos, incluidos los playoffs.";
+    }
+    const t = tablaPos(lista);
     const cols = [{ k: "pos", t: "#", asc: true }, { k: "equipo", t: "Equipo", izq: true }, { k: "pts", t: "Pts", f: (v) => h("b", {}, v) }, { k: "pj", t: "PJ" },
       { k: "dg", t: "DG", f: (v) => signo(v, 0) }, { k: "g", t: "G" }, { k: "e", t: "E" }, { k: "p", t: "P" }, { k: "gf", t: "GF" }, { k: "gc", t: "GC" },
       ...(hayXG ? [{ k: "xgf", t: "xG a favor", f: (v) => num(v, 1) }, { k: "xgc", t: "xG en contra", f: (v) => num(v, 1) }, { k: "xgdif", t: "Dif. xG/p", f: (v) => signo(v) }] : []),
       { k: "forma", t: "Últimos 5", sinOrden: true, f: (v) => h("span", { class: "forma" }, v.map((r) => h("span", { class: "f" + r }, r))) }];
     root.append(card(null, tabla(cols, t, { orden: "pos", asc: true })));
-    if (cod === "ARG") root.append(h("p", { class: "note" }, "Tabla anual: todos los partidos de la temporada juntos."));
+    if (aviso) root.append(h("p", { class: "note" }, aviso));
   } else if (estado.subLiga === "fuerza") {
     const r = filas(L.ranking[cod]).sort((a, b) => b.balance - a.balance);
     // Escala desde el peor al mejor de la liga, para que se noten las diferencias
@@ -594,13 +751,18 @@ seccion("prode", "Prode", (root) => {
       ...(usaXG ? [{ k: "xgf", t: "xG a favor", f: (v) => num(v) }, { k: "xgc", t: "xG en contra", f: (v) => num(v) }] : [])], [...hist].reverse())));
   } else {
     const m = L.metricas[cod];
-    if (!m) { root.append(card(null, vacio("No hay simulación para esta liga (corré 04_ligas.py sin --sin-backtest)."))); return; }
-    root.append(h("p", { class: "sub" }, `Simulación de la temporada: cada semana el modelo se entrenó solo con los partidos anteriores y predijo esa semana (${m.partidos} partidos).`));
-    root.append(h("div", { class: "kpis" }, kpi("Acierto 1X2 del modelo", pct(m.acierto_1x2)),
-      m.acierto_1x2_mercado != null ? kpi("Acierto del favorito de las casas", pct(m.acierto_1x2_mercado)) : null,
-      kpi("Acierto con doble oportunidad", pct(m.acierto_doble)),
-      kpi("Brier modelo", num(m.brier_modelo, 3), "más bajo es mejor"), m.brier_mercado != null ? kpi("Brier mercado", num(m.brier_mercado, 3)) : null));
-    root.append(h("p", { class: "note" }, "Si el mercado gana en Brier, conviene usar el modelo para detectar partidos raros y no como única fuente."));
+    if (m) {
+      root.append(h("p", { class: "sub" }, `Simulación de la temporada: cada semana se predijo con lo que se sabía hasta ese momento (${m.partidos} partidos).`));
+      root.append(h("div", { class: "kpis" },
+        m.acierto_1x2_combinado != null ? kpi("1X2 · modelo + casas", pct(m.acierto_1x2_combinado), "lo que muestra la página") : null,
+        m.acierto_doble_combinado != null ? kpi("Doble · modelo + casas", pct(m.acierto_doble_combinado)) : null,
+        kpi("1X2 · solo modelo", pct(m.acierto_1x2)), m.acierto_1x2_mercado != null ? kpi("1X2 · solo casas", pct(m.acierto_1x2_mercado)) : null,
+        kpi("Doble · solo modelo", pct(m.acierto_doble))));
+      root.append(h("p", { class: "note" }, `Brier (más bajo es mejor): modelo ${num(m.brier_modelo, 3)}` + (m.brier_mercado != null ? ` · casas ${num(m.brier_mercado, 3)}` : "") +
+        (m.brier_combinado != null ? ` · combinado ${num(m.brier_combinado, 3)}` : "") + "."));
+    }
+    root.append(h("h2", { class: "h2" }, "Últimos resultados"));
+    vistaResultados(root, [cod], false);
   }
 });
 

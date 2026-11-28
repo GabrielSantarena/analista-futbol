@@ -140,6 +140,8 @@ def ligas():
     met = json.loads((DL / "metricas.json").read_text(encoding="utf-8"))
     out["actualizado"] = met.get("actualizado")
     pred = pd.read_parquet(DL / "predicciones.parquet") if (DL / "predicciones.parquet").exists() else pd.DataFrame()
+    bt = pd.read_parquet(DL / "backtest.parquet") if (DL / "backtest.parquet").exists() else pd.DataFrame()
+    out["resultados"] = {}
     rk = pd.read_parquet(DL / "ranking.parquet")
     for cod, g in p.groupby("codigo"):
         actual = g[g.temporada == g.temporada.max()].sort_values("fecha")
@@ -171,7 +173,27 @@ def ligas():
         r = rk[(rk.codigo == cod) & rk.equipo.isin(set(actual.local) | set(actual.visitante))]
         out["ranking"][cod] = col(r, ["equipo", "ataque", "defensa", "balance"], {"ataque": 2, "defensa": 2, "balance": 2})
         if cod in met.get("backtest", {}):
-            out["metricas"][cod] = met["backtest"][cod]
+            m = dict(met["backtest"][cod])
+            # Métricas del combinado (si el JSON viene de una versión vieja, se calculan acá)
+            if "acierto_1x2_combinado" not in m and len(bt):
+                m.update({k: v for k, v in L.evaluar_backtest(bt[bt.codigo == cod]).items() if "combinado" in k})
+            out["metricas"][cod] = m
+        # Resultados recientes: lo que predijo el modelo (sin ver el partido) y lo que pasó
+        if len(bt):
+            r = bt[bt.codigo == cod].copy()
+            if len(r):
+                r["fecha"] = pd.to_datetime(r.fecha)
+                r = r[r.fecha >= r.fecha.max() - pd.Timedelta(days=13)]
+                if "goles_local" not in r:
+                    r = r.merge(actual[["fecha", "local", "visitante", "goles_local", "goles_visitante"]],
+                                on=["fecha", "local", "visitante"], how="left")
+                for c in ["mercado_local", "mercado_empate", "mercado_visitante"]:
+                    if c not in r:
+                        r[c] = np.nan
+                out["resultados"][cod] = col(r.dropna(subset=["goles_local"]).sort_values("fecha"),
+                    ["fecha", "local", "visitante", "goles_local", "goles_visitante", "resultado", "p_local", "p_empate",
+                     "p_visitante", "mercado_local", "mercado_empate", "mercado_visitante"],
+                    {c: 3 for c in ["p_local", "p_empate", "p_visitante", "mercado_local", "mercado_empate", "mercado_visitante"]})
     return out
 
 
