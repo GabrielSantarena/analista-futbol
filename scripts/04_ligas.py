@@ -72,12 +72,16 @@ def main():
     for c, p in partidos.groupby("codigo"):
         # Liga actual = última temporada; el modelo usa todo con decaimiento
         modelo = L.ModeloPoisson().fit(p)
+        stats = L.ModeloEstadisticas().fit(p)
         r = modelo.ranking()
+        rs = stats.ranking()
+        if len(rs):
+            r = r.merge(rs, on="equipo", how="left")
         r.insert(0, "codigo", c)
         rankings.append(r)
         px = proximos[proximos.codigo == c]
         if len(px):
-            pr = L.predecir_partidos(modelo, px)
+            pr = L.predecir_partidos(modelo, px, stats)
             pr.insert(0, "codigo", c)
             predicciones.append(pr)
         if not args.sin_backtest:

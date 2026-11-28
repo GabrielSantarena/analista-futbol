@@ -141,6 +141,8 @@
   .rr { text-align: center; border-radius: 8px; padding: 4px 0; background: var(--panel); font: 600 13px "IBM Plex Mono", monospace; }
   .rr small { display: block; font: 500 9px Inter, sans-serif; color: var(--muted); letter-spacing: .06em; }
   .rr.ok { background: #13261c; color: var(--verde); } .rr.mal { background: #2a1517; color: #ff8a8a; }
+  .mas { display: grid; gap: 10px; border-top: 1px solid #1a2533; padding-top: 10px; }
+  .mas-f { display: grid; gap: 4px; font-size: 13px; } .mas-f small { font-size: 10px; color: var(--muted); letter-spacing: .06em; }
   .h2 { font-size: 17px; margin: 18px 0 8px; }
   .btn-sec { height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #5a2a2e; background: none; color: #ff8a8a; font: 500 13px Inter, sans-serif; cursor: pointer; }
   .fz { display: grid; grid-template-columns: minmax(0, 1.3fr) 1fr 1fr; gap: 6px; align-items: center; padding: 3px 0; font-size: 13px; }
@@ -547,6 +549,19 @@ function filaPartido(p, conLiga) {
       h("div", {}, h("small", {}, "MARCADOR"), h("b", {}, p.marcador_probable)), h("div", {}, h("small", {}, "+2,5 GOLES"), h("b", {}, pct(p.p_over_25)))),
     chips.length ? h("div", { class: "extras" }, chips.map(([t, v]) => h("span", { class: "chip" + (v >= 0.6 ? " alto" : "") }, `${t} `, h("b", {}, pct(v)))),
       p.top_marcadores ? h("span", { class: "chip" }, "Marcadores ", h("b", {}, p.top_marcadores)) : null) : null,
+    p.corners_esp != null || p.tarjetas_esp != null ? h("div", { class: "mas" },
+      p.corners_esp != null ? h("div", { class: "mas-f" }, h("small", {}, "CÓRNERS"),
+        h("span", {}, "Esperados ", h("b", {}, `${num(p.corners_local_esp, 1)} - ${num(p.corners_visitante_esp, 1)}`), ` (total ${num(p.corners_esp, 1)})`),
+        h("div", { class: "extras" }, [["+8,5", p.p_corners_85], ["+9,5", p.p_corners_95], ["+10,5", p.p_corners_105],
+          [`Más ${p.local}`, p.p_mas_corners_local], [`Más ${p.visitante}`, p.p_mas_corners_visitante]].filter(([, v]) => v != null)
+          .map(([t, v]) => h("span", { class: "chip" + (v >= 0.6 ? " alto" : "") }, `${t} `, h("b", {}, pct(v)))))) : null,
+      p.tarjetas_esp != null ? h("div", { class: "mas-f" }, h("small", {}, "TARJETAS"),
+        h("span", {}, "Esperadas ", h("b", {}, `${num(p.tarjetas_local_esp, 1)} - ${num(p.tarjetas_visitante_esp, 1)}`), ` (total ${num(p.tarjetas_esp, 1)})`),
+        h("div", { class: "extras" }, [["+2,5", p.p_tarjetas_25], ["+3,5", p.p_tarjetas_35], ["+4,5", p.p_tarjetas_45], ["+5,5", p.p_tarjetas_55]]
+          .filter(([, v]) => v != null).map(([t, v]) => h("span", { class: "chip" + (v >= 0.6 ? " alto" : "") }, `${t} `, h("b", {}, pct(v)))))) : null,
+      p.tiros_local_esp != null ? h("div", { class: "mas-f" }, h("small", {}, "REMATES"),
+        h("span", {}, "Esperados ", h("b", {}, `${num(p.tiros_local_esp, 0)} - ${num(p.tiros_visitante_esp, 0)}`),
+          p.al_arco_local_esp != null ? ` · al arco ${num(p.al_arco_local_esp, 0)} - ${num(p.al_arco_visitante_esp, 0)}` : "")) : null) : null,
     h("div", { class: "tujugada" }, h("small", {}, "TU JUGADA"),
       h("div", {}, ["1", "X", "2", "1X", "X2", "12"].map((v) => h("button", { class: mia && mia.v === v ? "on" : null,
         onclick: () => { marcarJugada(p, v); render(); } }, v)))),
@@ -724,13 +739,25 @@ seccion("prode", "Prode", (root) => {
     root.append(card(["Fuerza de cada equipo ", h("small", {}, "· goles por partido contra un rival promedio")],
       h("div", { class: "fz fz-head" }, h("span", {}, "Equipo"), h("span", { style: { color: "var(--rojo)", textAlign: "right" } }, "← en contra"), h("span", { style: { color: "var(--verde)" } }, "a favor →")),
       ...filasF, h("div", { class: "note" }, "Sale del modelo: pesa más lo reciente y descuenta la dificultad de los rivales. Barra más larga = más goles; el número es el valor exacto. Ordenado de mejor a peor balance.")));
+    if (r.some((d) => d.corners_favor != null)) {
+      const n1 = (v) => num(v, 1);
+      root.append(h("div", { style: { marginTop: "12px" } }, card(["Córners, tarjetas y remates ", h("small", {}, "· por partido contra un rival promedio")],
+        tabla([{ k: "equipo", t: "Equipo", izq: true }, { k: "corners_favor", t: "Córners a favor", f: n1 }, { k: "corners_contra", t: "Córners en contra", f: n1 },
+          { k: "tarjetas_favor", t: "Tarjetas", f: n1 }, { k: "tarjetas_contra", t: "Tarjetas del rival", f: n1 },
+          { k: "tiros_favor", t: "Remates", f: n1 }, { k: "tiros_contra", t: "Remates en contra", f: n1 },
+          { k: "al_arco_favor", t: "Al arco", f: n1 }, { k: "al_arco_contra", t: "Al arco en contra", f: n1 }].filter((c) => c.k === "equipo" || r[0][c.k] !== undefined),
+          r, { orden: "corners_favor" }))));
+    }
   } else if (estado.subLiga === "equipo") {
     const equipos = uniq(PL.flatMap((p) => [p.local, p.visitante])).sort();
     if (!estado.equipoLiga || !equipos.includes(estado.equipoLiga)) estado.equipoLiga = tablaPos()[0]?.equipo || equipos[0];
     const eq = estado.equipoLiga;
     const hist = PL.filter((p) => p.local === eq || p.visitante === eq).map((p) => { const L_ = p.local === eq;
       const gf = L_ ? p.goles_local : p.goles_visitante, gc = L_ ? p.goles_visitante : p.goles_local;
+      const yo = L_ ? "local" : "visitante", el = L_ ? "visitante" : "local";
+      const tj = (lado) => p["amarillas_" + lado] == null ? null : p["amarillas_" + lado] + (p["rojas_" + lado] || 0);
       return { fecha: p.fecha, rival: L_ ? p.visitante : p.local, cond: L_ ? "L" : "V", gf, gc, xgf: L_ ? p.xg_local : p.xg_visitante, xgc: L_ ? p.xg_visitante : p.xg_local,
+        cf: p["corners_" + yo], cc: p["corners_" + el], tf: tj(yo), tr: p["tiros_" + yo], ta: p["al_arco_" + yo],
         res: gf > gc ? "G" : gf === gc ? "E" : "P" }; });
     const pts = sum(hist, (x) => x.res === "G" ? 3 : x.res === "E" ? 1 : 0);
     const mm = (a, k = 5) => a.map((_, i) => { const w = a.slice(Math.max(0, i - k + 1), i + 1).filter((v) => v != null); return w.length ? sum(w) / w.length : null; });
@@ -740,6 +767,9 @@ seccion("prode", "Prode", (root) => {
     root.append(h("div", { class: "kpis" }, kpi("Puntos", pts, `${num(pts / hist.length)} por partido`), kpi("Goles", `${sum(hist, (x) => x.gf)} - ${sum(hist, (x) => x.gc)}`),
       kpi("Local", ppp(loc) + " pts/p"), kpi("Visitante", ppp(vis) + " pts/p"),
       kpi("Forma", h("span", { class: "forma" }, hist.slice(-5).map((x) => h("span", { class: "f" + x.res }, x.res))))));
+    const prom = (k) => { const v = hist.map((x) => x[k]).filter((v) => v != null); return v.length ? num(sum(v) / v.length, 1) : null; };
+    if (prom("cf") != null) root.append(h("div", { class: "kpis" }, kpi("Córners por partido", `${prom("cf")} - ${prom("cc")}`, "a favor - en contra"),
+      kpi("Tarjetas por partido", prom("tf")), prom("tr") != null ? kpi("Remates por partido", prom("tr"), `${prom("ta")} al arco`) : null));
     const usaXG = hayXG && hist.every((x) => x.xgf != null);
     const af = hist.map((x) => usaXG ? x.xgf : x.gf), ec = hist.map((x) => usaXG ? x.xgc : x.gc);
     root.append(card([`Tendencia: ${usaXG ? "xG" : "goles"} a favor y en contra `, h("small", {}, "· media de los últimos 5")],
@@ -748,7 +778,9 @@ seccion("prode", "Prode", (root) => {
         { puntos: hist.map((x) => ({ color: x.res === "G" ? C.verde : x.res === "E" ? C.amarillo : C.rojo, tip: [[`${x.cond === "L" ? "vs" : "@"} ${x.rival}`], [`${x.gf}-${x.gc} · ${fecha(x.fecha)}`, 1]] })) })));
     root.append(card("Partidos", tabla([{ k: "fecha", t: "Fecha", izq: true, f: fecha }, { k: "cond", t: "", izq: true }, { k: "rival", t: "Rival", izq: true },
       { k: "gf", t: "GF" }, { k: "gc", t: "GC" }, { k: "res", t: "", f: (v) => h("span", { class: "forma" }, h("span", { class: "f" + v }, v)) },
-      ...(usaXG ? [{ k: "xgf", t: "xG a favor", f: (v) => num(v) }, { k: "xgc", t: "xG en contra", f: (v) => num(v) }] : [])], [...hist].reverse())));
+      ...(usaXG ? [{ k: "xgf", t: "xG a favor", f: (v) => num(v) }, { k: "xgc", t: "xG en contra", f: (v) => num(v) }] : []),
+      ...(hist.some((x) => x.cf != null) ? [{ k: "cf", t: "Córners", f: (v, o) => v == null ? "—" : `${v}-${o.cc}` }, { k: "tf", t: "Tarjetas", f: (v) => v ?? "—" },
+        { k: "tr", t: "Remates", f: (v, o) => v == null ? "—" : `${v} (${o.ta ?? "—"})` }] : [])], [...hist].reverse())));
   } else {
     const m = L.metricas[cod];
     if (m) {
@@ -757,7 +789,9 @@ seccion("prode", "Prode", (root) => {
         m.acierto_1x2_combinado != null ? kpi("1X2 · modelo + casas", pct(m.acierto_1x2_combinado), "lo que muestra la página") : null,
         m.acierto_doble_combinado != null ? kpi("Doble · modelo + casas", pct(m.acierto_doble_combinado)) : null,
         kpi("1X2 · solo modelo", pct(m.acierto_1x2)), m.acierto_1x2_mercado != null ? kpi("1X2 · solo casas", pct(m.acierto_1x2_mercado)) : null,
-        kpi("Doble · solo modelo", pct(m.acierto_doble))));
+        kpi("Doble · solo modelo", pct(m.acierto_doble)),
+        m.acierto_corners != null ? kpi("Córners +9,5", pct(m.acierto_corners), `elegir siempre lo más común: ${pct(m.base_corners)}`) : null,
+        m.acierto_tarjetas != null ? kpi("Tarjetas +4,5", pct(m.acierto_tarjetas), `elegir siempre lo más común: ${pct(m.base_tarjetas)}`) : null));
       root.append(h("p", { class: "note" }, `Brier (más bajo es mejor): modelo ${num(m.brier_modelo, 3)}` + (m.brier_mercado != null ? ` · casas ${num(m.brier_mercado, 3)}` : "") +
         (m.brier_combinado != null ? ` · combinado ${num(m.brier_combinado, 3)}` : "") + "."));
     }

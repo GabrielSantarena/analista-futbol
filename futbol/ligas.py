@@ -19,7 +19,7 @@ from io import StringIO
 
 import numpy as np
 import pandas as pd
-from scipy.stats import poisson
+from scipy.stats import nbinom, poisson
 from sklearn.linear_model import PoissonRegressor
 
 from .extraccion import ClienteHTTP
@@ -50,7 +50,8 @@ PAIS_A_CODIGO = {"Argentina": "ARG", "Brazil": "BRA", "Mexico": "MEX", "USA": "U
 
 COLUMNAS = ["codigo", "pais", "liga", "temporada", "fecha", "local", "visitante", "goles_local", "goles_visitante",
             "xg_local", "xg_visitante", "tiros_local", "tiros_visitante", "al_arco_local", "al_arco_visitante",
-            "cuota_local", "cuota_empate", "cuota_visitante"]
+            "cuota_local", "cuota_empate", "cuota_visitante",
+            "corners_local", "corners_visitante", "amarillas_local", "amarillas_visitante", "rojas_local", "rojas_visitante"]
 
 
 def temporada_europea(hoy: date | None = None) -> str:
@@ -84,6 +85,9 @@ def normalizar_europa(df: pd.DataFrame, div: str, temporada: str) -> pd.DataFram
         "tiros_local": _num(df, "HS"), "tiros_visitante": _num(df, "AS"),
         "al_arco_local": _num(df, "HST"), "al_arco_visitante": _num(df, "AST"),
         "cuota_local": _num(df, "AvgH"), "cuota_empate": _num(df, "AvgD"), "cuota_visitante": _num(df, "AvgA"),
+        "corners_local": _num(df, "HC"), "corners_visitante": _num(df, "AC"),
+        "amarillas_local": _num(df, "HY"), "amarillas_visitante": _num(df, "AY"),
+        "rojas_local": _num(df, "HR"), "rojas_visitante": _num(df, "AR"),
     })
     return out.dropna(subset=["fecha", "goles_local", "goles_visitante"])
 
@@ -317,6 +321,112 @@ class ModeloPoisson:
         return r.sort_values("balance", ascending=False).reset_index(drop=True)
 
 
+# ----------------------------------------------------------------------------------------------
+# Córners, tarjetas y remates
+# ----------------------------------------------------------------------------------------------
+STATS = {  # nombre: (columna local, columna visitante)
+    "corners": ("corners_local", "corners_visitante"),
+    "tarjetas": (None, None),  # amarillas + rojas
+    "tiros": ("tiros_local", "tiros_visitante"),
+    "al_arco": ("al_arco_local", "al_arco_visitante"),
+}
+
+
+def _stat(p: pd.DataFrame, nombre: str) -> tuple[pd.Series, pd.Series]:
+    if nombre == "tarjetas":
+        return (p.amarillas_local + p.rojas_local.fillna(0)), (p.amarillas_visitante + p.rojas_visitante.fillna(0))
+    a, b = STATS[nombre]
+    return p[a], p[b]
+
+
+class ModeloEstadisticas:
+    """Córners, tarjetas y remates esperados de cada equipo.
+
+    Para cada estadística: lo que produce el local = promedio de la liga de local x cuánto produce ese equipo
+    x cuánto le conceden al rival (los dos relativos al promedio, con pocos partidos se tira hacia 1).
+    Pesan más los partidos recientes. Para las probabilidades se usa una binomial negativa, porque córners y
+    tarjetas varían más que los goles.
+    """
+
+    def __init__(self, vida_media_dias: float = 120, previa: float = 6):
+        self.vida_media = vida_media_dias
+        self.previa = previa
+
+    def fit(self, partidos: pd.DataFrame, hasta: pd.Timestamp | None = None):
+        p = partidos.reindex(columns=list(dict.fromkeys([*partidos.columns, *COLUMNAS])))
+        ref = hasta if hasta is not None else p.fecha.max()
+        self.f_, self.c_, self.media_, self.disp_ = {}, {}, {}, {}
+        for nombre in STATS:
+            sl, sv = _stat(p, nombre)
+            ok = sl.notna() & sv.notna()
+            if ok.sum() < 30:
+                continue
+            q = p[ok]
+            sl, sv = sl[ok].to_numpy(float), sv[ok].to_numpy(float)
+            w = 0.5 ** ((ref - q.fecha).dt.days.clip(lower=0).to_numpy() / self.vida_media)
+            ml, mv = np.average(sl, weights=w), np.average(sv, weights=w)
+            largo = pd.DataFrame({"equipo": np.r_[q.local, q.visitante], "w": np.r_[w, w],
+                                  "hace": np.r_[sl / ml, sv / mv], "recibe": np.r_[sv / mv, sl / ml]})
+            g = largo.assign(wh=largo.w * largo.hace, wr=largo.w * largo.recibe).groupby("equipo")[["w", "wh", "wr"]].sum()
+            k = self.previa * w.mean()
+            self.f_[nombre] = (g.wh + k) / (g.w + k)
+            self.c_[nombre] = (g.wr + k) / (g.w + k)
+            self.media_[nombre] = (ml, mv)
+            # Dispersión del total: varianza de lo observado respecto de lo esperado (1 = Poisson)
+            el = ml * self.f_[nombre].reindex(q.local).to_numpy() * self.c_[nombre].reindex(q.visitante).to_numpy()
+            ev = mv * self.f_[nombre].reindex(q.visitante).to_numpy() * self.c_[nombre].reindex(q.local).to_numpy()
+            tot, esp = sl + sv, el + ev
+            self.disp_[nombre] = float(np.clip(np.average((tot - esp) ** 2, weights=w) / np.average(esp, weights=w), 1.0, 3.0))
+        return self
+
+    def esperado(self, nombre: str, local: str, visitante: str) -> tuple[float, float] | None:
+        if nombre not in self.media_:
+            return None
+        ml, mv = self.media_[nombre]
+        f, c = self.f_[nombre], self.c_[nombre]
+        return (ml * f.get(local, 1.0) * c.get(visitante, 1.0), mv * f.get(visitante, 1.0) * c.get(local, 1.0))
+
+    def _p_mas_de(self, nombre: str, media: float, linea: float) -> float:
+        r = self.disp_[nombre]
+        k = int(np.floor(linea))
+        if r <= 1.01:
+            return float(poisson.sf(k, media))
+        n = media / (r - 1)
+        return float(nbinom.sf(k, n, 1 / r))
+
+    def predecir(self, local: str, visitante: str) -> dict:
+        out = {}
+        e = self.esperado("corners", local, visitante)
+        if e:
+            t = e[0] + e[1]
+            out.update({"corners_local_esp": round(e[0], 2), "corners_visitante_esp": round(e[1], 2), "corners_esp": round(t, 2),
+                        **{f"p_corners_{str(x).replace('.', '')}": round(self._p_mas_de("corners", t, x), 3) for x in (7.5, 8.5, 9.5, 10.5, 11.5)}})
+            # Quién saca más córners (cada equipo por separado, Poisson)
+            a, b = poisson.pmf(np.arange(30), e[0]), poisson.pmf(np.arange(30), e[1])
+            m = np.outer(a, b)
+            out.update({"p_mas_corners_local": round(float(np.tril(m, -1).sum()), 3),
+                        "p_mas_corners_visitante": round(float(np.triu(m, 1).sum()), 3)})
+        e = self.esperado("tarjetas", local, visitante)
+        if e:
+            t = e[0] + e[1]
+            out.update({"tarjetas_local_esp": round(e[0], 2), "tarjetas_visitante_esp": round(e[1], 2), "tarjetas_esp": round(t, 2),
+                        **{f"p_tarjetas_{str(x).replace('.', '')}": round(self._p_mas_de("tarjetas", t, x), 3) for x in (2.5, 3.5, 4.5, 5.5)}})
+        for nombre in ("tiros", "al_arco"):
+            e = self.esperado(nombre, local, visitante)
+            if e:
+                out.update({f"{nombre}_local_esp": round(e[0], 1), f"{nombre}_visitante_esp": round(e[1], 1)})
+        return out
+
+    def ranking(self) -> pd.DataFrame:
+        """Promedios por partido de cada equipo contra un rival medio (local y visitante promediados)."""
+        filas = {}
+        for nombre in self.media_:
+            m = sum(self.media_[nombre]) / 2
+            filas[f"{nombre}_favor"] = self.f_[nombre] * m
+            filas[f"{nombre}_contra"] = self.c_[nombre] * m
+        return pd.DataFrame(filas).round(2).rename_axis("equipo").reset_index() if filas else pd.DataFrame()
+
+
 def consejo_prode(p_l: float, p_e: float, p_v: float) -> dict:
     """1X2 más probable y la mejor doble oportunidad, con un aviso si el partido es parejo."""
     uno = max([("1", p_l), ("X", p_e), ("2", p_v)], key=lambda t: t[1])
@@ -326,7 +436,7 @@ def consejo_prode(p_l: float, p_e: float, p_v: float) -> dict:
             "confianza": confianza}
 
 
-def predecir_partidos(modelo: ModeloPoisson, proximos: pd.DataFrame) -> pd.DataFrame:
+def predecir_partidos(modelo: ModeloPoisson, proximos: pd.DataFrame, stats: ModeloEstadisticas | None = None) -> pd.DataFrame:
     filas = []
     for r in proximos.itertuples():
         pr = modelo.predecir(r.local, r.visitante)
@@ -345,6 +455,8 @@ def predecir_partidos(modelo: ModeloPoisson, proximos: pd.DataFrame) -> pd.DataF
         if all(pd.notna(cuotas)):
             m = prob_mercado(*cuotas)
             fila.update({"mercado_local": m[0], "mercado_empate": m[1], "mercado_visitante": m[2]})
+        if stats is not None:
+            fila.update(stats.predecir(r.local, r.visitante))
         filas.append(fila)
     return pd.DataFrame(filas)
 
@@ -364,7 +476,12 @@ def backtest(partidos: pd.DataFrame, desde: pd.Timestamp | None = None, cada_dia
         historia = p[p.fecha < corte]
         if len(semana) and len(historia) >= 30:
             m = ModeloPoisson(**kw).fit(historia, hasta=corte)
-            pr = predecir_partidos(m, semana)
+            st = ModeloEstadisticas().fit(historia, hasta=corte)
+            pr = predecir_partidos(m, semana, st)
+            for c in ("corners", "tarjetas"):
+                if f"{c}_esp" in pr:
+                    a, b = _stat(semana.reindex(columns=list(dict.fromkeys([*semana.columns, *COLUMNAS]))), c)
+                    pr[f"{c}_real"] = (a + b).values
             pr["goles_local"] = semana.goles_local.values
             pr["goles_visitante"] = semana.goles_visitante.values
             pr["resultado"] = np.select([semana.goles_local.values > semana.goles_visitante.values,
@@ -398,4 +515,15 @@ def evaluar_backtest(bt: pd.DataFrame) -> dict:
         out.update({"acierto_1x2_combinado": round(float((pick == res).mean()), 3),
                     "acierto_doble_combinado": round(float(np.mean([r in d for r, d in zip(res, dobles)])), 3),
                     "brier_combinado": round(float(((pc - y[ok.to_numpy()]) ** 2).sum(axis=1).mean()), 4)})
+    # Córners (+9,5) y tarjetas (+4,5): acierto eligiendo el lado más probable
+    for c, col in (("corners", "p_corners_95"), ("tarjetas", "p_tarjetas_45")):
+        if col in bt and f"{c}_real" in bt:
+            d = bt[[col, f"{c}_real"]].dropna()
+            if len(d) >= 20:
+                linea = 9.5 if c == "corners" else 4.5
+                real = (d[f"{c}_real"] > linea).to_numpy()
+                out.update({f"partidos_{c}": int(len(d)),
+                            f"acierto_{c}": round(float(((d[col] > 0.5).to_numpy() == real).mean()), 3),
+                            f"base_{c}": round(float(max(real.mean(), 1 - real.mean())), 3),
+                            f"brier_{c}": round(float(((d[col].to_numpy() - real) ** 2).mean()), 4)})
     return out
