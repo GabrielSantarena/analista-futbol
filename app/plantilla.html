@@ -153,7 +153,8 @@ function s(tag, attrs = {}, parent) {
   return e;
 }
 function filas(cols) {
-  const ks = Object.keys(cols), n = cols[ks[0]].length, out = new Array(n);
+  // Solo las columnas que son listas (ej.: "temporada" es un texto suelto, no una columna)
+  const ks = Object.keys(cols).filter((k) => Array.isArray(cols[k])), n = ks.length ? cols[ks[0]].length : 0, out = new Array(n);
   for (let i = 0; i < n; i++) { const o = {}; for (const k of ks) o[k] = cols[k][i]; out[i] = o; }
   return out;
 }
