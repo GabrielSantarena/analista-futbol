@@ -24,6 +24,10 @@ from futbol import xg as X  # noqa: E402
 D = RAIZ / "data"
 
 
+EXTRA_PARTIDO = ["corners_local", "corners_visitante", "amarillas_local", "amarillas_visitante", "rojas_local", "rojas_visitante",
+                 "tiros_local", "tiros_visitante", "al_arco_local", "al_arco_visitante"]
+
+
 def col(df, cols, redondeo=None):
     """DataFrame → dict de listas (formato columnar, ocupa menos que una lista de objetos)."""
     out = {}
@@ -147,7 +151,8 @@ def ligas():
         actual = g[g.temporada == g.temporada.max()].sort_values("fecha")
         out["nombres"][cod] = f"{L.EUROPA[cod][1]} ({L.EUROPA[cod][0]})" if cod in L.EUROPA else L.NUEVAS.get(cod, cod)
         out["partidos"][cod] = {"temporada": str(actual.temporada.iat[0]), **col(
-            actual, ["fecha", "local", "visitante", "goles_local", "goles_visitante", "xg_local", "xg_visitante"],
+            actual, ["fecha", "local", "visitante", "goles_local", "goles_visitante", "xg_local", "xg_visitante"]
+            + [c for c in EXTRA_PARTIDO if c in actual and actual[c].notna().any()],
             {"xg_local": 2, "xg_visitante": 2})}
         if len(pred):
             pc = pred[pred.codigo == cod]
@@ -170,8 +175,13 @@ def ligas():
                                                        "mercado_empate", "mercado_visitante", "p_over_25", "p_over_15",
                                                        "p_over_35", "p_ambos_marcan", "p_valla_local", "p_valla_visitante",
                                                        "p_local_por_2", "p_visitante_por_2"]})
+                extra = [c for c in pc.columns if c.startswith(("p_corners", "p_tarjetas", "p_mas_corners", "corners_", "tarjetas_", "tiros_", "al_arco_"))
+                         and pc[c].notna().any()]
+                if extra:
+                    out["pred"][cod].update(col(pc, extra, {c: 3 for c in extra}))
         r = rk[(rk.codigo == cod) & rk.equipo.isin(set(actual.local) | set(actual.visitante))]
-        out["ranking"][cod] = col(r, ["equipo", "ataque", "defensa", "balance"], {"ataque": 2, "defensa": 2, "balance": 2})
+        extra = [c for c in r.columns if c.endswith(("_favor", "_contra")) and r[c].notna().any()]
+        out["ranking"][cod] = col(r, ["equipo", "ataque", "defensa", "balance", *extra], {"ataque": 2, "defensa": 2, "balance": 2, **{c: 2 for c in extra}})
         if cod in met.get("backtest", {}):
             m = dict(met["backtest"][cod])
             # Métricas del combinado (si el JSON viene de una versión vieja, se calculan acá)
