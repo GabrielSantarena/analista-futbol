@@ -550,12 +550,12 @@ function filaPartido(p, conLiga) {
     chips.length ? h("div", { class: "extras" }, chips.map(([t, v]) => h("span", { class: "chip" + (v >= 0.6 ? " alto" : "") }, `${t} `, h("b", {}, pct(v)))),
       p.top_marcadores ? h("span", { class: "chip" }, "Marcadores ", h("b", {}, p.top_marcadores)) : null) : null,
     p.corners_esp != null || p.tarjetas_esp != null ? h("div", { class: "mas" },
-      p.corners_esp != null ? h("div", { class: "mas-f" }, h("small", {}, "CÓRNERS"),
+      p.corners_esp != null ? h("div", { class: "mas-f" }, h("small", {}, "CÓRNERS · orientativo"),
         h("span", {}, "Esperados ", h("b", {}, `${num(p.corners_local_esp, 1)} - ${num(p.corners_visitante_esp, 1)}`), ` (total ${num(p.corners_esp, 1)})`),
         h("div", { class: "extras" }, [["+8,5", p.p_corners_85], ["+9,5", p.p_corners_95], ["+10,5", p.p_corners_105],
           [`Más ${p.local}`, p.p_mas_corners_local], [`Más ${p.visitante}`, p.p_mas_corners_visitante]].filter(([, v]) => v != null)
           .map(([t, v]) => h("span", { class: "chip" + (v >= 0.6 ? " alto" : "") }, `${t} `, h("b", {}, pct(v)))))) : null,
-      p.tarjetas_esp != null ? h("div", { class: "mas-f" }, h("small", {}, "TARJETAS"),
+      p.tarjetas_esp != null ? h("div", { class: "mas-f" }, h("small", {}, "TARJETAS · orientativo"),
         h("span", {}, "Esperadas ", h("b", {}, `${num(p.tarjetas_local_esp, 1)} - ${num(p.tarjetas_visitante_esp, 1)}`), ` (total ${num(p.tarjetas_esp, 1)})`),
         h("div", { class: "extras" }, [["+2,5", p.p_tarjetas_25], ["+3,5", p.p_tarjetas_35], ["+4,5", p.p_tarjetas_45], ["+5,5", p.p_tarjetas_55]]
           .filter(([, v]) => v != null).map(([t, v]) => h("span", { class: "chip" + (v >= 0.6 ? " alto" : "") }, `${t} `, h("b", {}, pct(v)))))) : null,
@@ -793,7 +793,8 @@ seccion("prode", "Prode", (root) => {
         m.acierto_corners != null ? kpi("Córners +9,5", pct(m.acierto_corners), `elegir siempre lo más común: ${pct(m.base_corners)}`) : null,
         m.acierto_tarjetas != null ? kpi("Tarjetas +4,5", pct(m.acierto_tarjetas), `elegir siempre lo más común: ${pct(m.base_tarjetas)}`) : null));
       root.append(h("p", { class: "note" }, `Brier (más bajo es mejor): modelo ${num(m.brier_modelo, 3)}` + (m.brier_mercado != null ? ` · casas ${num(m.brier_mercado, 3)}` : "") +
-        (m.brier_combinado != null ? ` · combinado ${num(m.brier_combinado, 3)}` : "") + "."));
+        (m.brier_combinado != null ? ` · combinado ${num(m.brier_combinado, 3)}` : "") + "." +
+        (m.acierto_corners != null ? " Córners y tarjetas son difíciles de predecir: si el acierto queda cerca de \"elegir siempre lo más común\", tomalos solo como referencia." : "")));
     }
     root.append(h("h2", { class: "h2" }, "Últimos resultados"));
     vistaResultados(root, [cod], false);
