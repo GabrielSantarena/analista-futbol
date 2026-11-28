@@ -64,7 +64,9 @@ def main():
     partidos.to_parquet(SALIDA / "partidos.parquet", index=False)
 
     proximos = L.descargar_proximos()
-    proximos = proximos[proximos.codigo.isin(codigos) & (proximos.fecha >= pd.Timestamp(date.today()) - pd.Timedelta(days=1))]
+    # Solo los que todavía no empezaron (hora argentina), con 3 h de margen por si la fuente se atrasa
+    ahora_ar = pd.Timestamp.now(tz="America/Argentina/Buenos_Aires").tz_localize(None)
+    proximos = proximos[proximos.codigo.isin(codigos) & (proximos.inicio >= ahora_ar - pd.Timedelta(hours=3))]
 
     predicciones, rankings, metricas, backtests = [], [], {}, []
     for c, p in partidos.groupby("codigo"):

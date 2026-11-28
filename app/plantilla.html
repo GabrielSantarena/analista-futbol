@@ -118,6 +118,12 @@
   .fila3 b.verde { color: var(--verde); }
   .leyenda { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 11px; color: var(--muted); padding: 10px 4px; max-width: 760px; }
   .leyenda span { display: flex; align-items: center; gap: 5px; }
+  .fz { display: grid; grid-template-columns: minmax(0, 1.3fr) 1fr 1fr; gap: 6px; align-items: center; padding: 3px 0; font-size: 13px; }
+  .fz-n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fz-c, .fz-f { display: flex; align-items: center; gap: 4px; height: 16px; } .fz-c { flex-direction: row-reverse; }
+  .fz-c b, .fz-f b { display: block; height: 12px; border-radius: 3px; } .fz-c b { background: var(--rojo); } .fz-f b { background: var(--verde); }
+  .fz em { font-style: normal; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .fz-head { font-size: 11px; color: var(--muted); }
   .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; box-sizing: border-box; } .sw.on { background: var(--verde); } .sw.doble { border: 2px solid var(--verde); }
   footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 30px; }
   @media (max-width: 640px) { .brand { display: none; } .pbar { grid-template-columns: 110px 1fr 34px; } section[data-sec] > h1 { font-size: 22px; } }
@@ -383,13 +389,14 @@ function dispersion(datos, { x: fx, y: fy, etiqueta, xlab, ylab, invertirY }) {
 }
 
 function lineas(series, etiquetasX, { ylab, puntos } = {}) {
-  const W = 760, H = 280, m = { l: 40, r: 12, t: 12, b: 70 };
+  const W = 420, H = 230, m = { l: 34, r: 10, t: 12, b: 26 };
   const n = etiquetasX.length, ymax = Math.max(1, ...series.flatMap((s_) => s_.v.filter((v) => v != null))) * 1.1;
   const x = (i) => m.l + (n <= 1 ? 0.5 : i / (n - 1)) * (W - m.l - m.r), y = (v) => H - m.b - v / ymax * (H - m.t - m.b);
   const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": ylab || "Evolución" });
+  svg.style.maxWidth = "620px";
   ejes(svg, x, y, W, H, m, { xt: [], yt: ticks(ymax, 4), yf: (v) => num(v, 1) });
-  const cada = Math.ceil(n / 24);
-  etiquetasX.forEach((t, i) => { if (i % cada) return; const tx = s("text", { x: x(i), y: H - m.b + 12, fill: C.muted, "font-size": 10, "text-anchor": "end", transform: `rotate(-50 ${x(i)} ${H - m.b + 12})` }, svg); tx.textContent = t; });
+  s("text", { x: m.l, y: H - 6, fill: C.muted, "font-size": 11 }, svg).textContent = "← más viejo";
+  s("text", { x: W - m.r, y: H - 6, fill: C.muted, "font-size": 11, "text-anchor": "end" }, svg).textContent = "más reciente →";
   for (const se of series) {
     const ok = se.v.map((v, i) => [i, v]).filter(([, v]) => v != null);
     s("path", { d: "M " + ok.map(([i, v]) => `${x(i)} ${y(v)}`).join(" L "), fill: "none", stroke: se.color, "stroke-width": se.ancho || 2.4, "stroke-dasharray": se.dash }, svg);
@@ -481,7 +488,14 @@ function filaPartido(p, conLiga) {
       p.top_marcadores ? h("span", { class: "chip" }, "Marcadores ", h("b", {}, p.top_marcadores)) : null) : null,
     p.equipo_nuevo ? h("div", { class: "mk" }, "Un equipo no tiene historial: se usa uno promedio.") : null);
 }
-function vistaProximos(root, todos, conLiga) {
+const fechaInicio = (p) => { const t = String(p.inicio || p.fecha); const [d, hm = "23:59"] = t.split("T"); const [y, m, dd] = d.split("-").map(Number);
+  const [H, M] = hm.split(":").map(Number); return new Date(y, m - 1, dd, H || 0, M || 0); };
+function vistaProximos(root, todosConJugados, conLiga) {
+  // Los partidos que ya empezaron no sirven para el prode: se ocultan (la página se genera unas horas antes)
+  const ahora = new Date();
+  const todos = todosConJugados.filter((p) => fechaInicio(p) > ahora);
+  const yaEmpezaron = todosConJugados.length - todos.length;
+  if (yaEmpezaron) root.append(h("p", { class: "note", style: { margin: "0 0 8px" } }, `${yaEmpezaron} partido${yaEmpezaron > 1 ? "s" : ""} ya empezaron o terminaron y no se muestran.`));
   if (!todos.length) { root.append(card(null, vacio("No hay próximos partidos publicados todavía."))); return; }
   const dias = uniq(todos.map((p) => String(p.fecha).slice(0, 10))), hoy = hoyISO();
   if (!estado.dia || !dias.includes(estado.dia)) estado.dia = dias.find((d) => d >= hoy) || dias[0];
@@ -533,29 +547,29 @@ seccion("prode", "Prode", (root) => {
   if (false) {
   } else if (estado.subLiga === "tabla") {
     const t = tablaPos();
-    const cols = [{ k: "pos", t: "#", asc: true }, { k: "equipo", t: "Equipo", izq: true }, { k: "pj", t: "PJ" }, { k: "g", t: "G" }, { k: "e", t: "E" }, { k: "p", t: "P" },
-      { k: "gf", t: "GF" }, { k: "gc", t: "GC" }, { k: "dg", t: "DG", f: (v) => signo(v, 0) }, { k: "pts", t: "Pts", f: (v) => h("b", {}, v) },
+    const cols = [{ k: "pos", t: "#", asc: true }, { k: "equipo", t: "Equipo", izq: true }, { k: "pts", t: "Pts", f: (v) => h("b", {}, v) }, { k: "pj", t: "PJ" },
+      { k: "dg", t: "DG", f: (v) => signo(v, 0) }, { k: "g", t: "G" }, { k: "e", t: "E" }, { k: "p", t: "P" }, { k: "gf", t: "GF" }, { k: "gc", t: "GC" },
       ...(hayXG ? [{ k: "xgf", t: "xG a favor", f: (v) => num(v, 1) }, { k: "xgc", t: "xG en contra", f: (v) => num(v, 1) }, { k: "xgdif", t: "Dif. xG/p", f: (v) => signo(v) }] : []),
       { k: "forma", t: "Últimos 5", sinOrden: true, f: (v) => h("span", { class: "forma" }, v.map((r) => h("span", { class: "f" + r }, r))) }];
-    root.append(card(null, tabla(cols, t, { orden: "pos", asc: true })), cod === "ARG" ? h("p", { class: "note" }, "Tabla anual: todos los partidos de la temporada juntos.") : null);
+    root.append(card(null, tabla(cols, t, { orden: "pos", asc: true })));
+    if (cod === "ARG") root.append(h("p", { class: "note" }, "Tabla anual: todos los partidos de la temporada juntos."));
   } else if (estado.subLiga === "fuerza") {
     const r = filas(L.ranking[cod]).sort((a, b) => b.balance - a.balance);
-    const W = 640, bh = 22, m = { l: 160, r: 40, t: 24, b: 6 }, H = m.t + m.b + r.length * bh, mx = Math.max(...r.map((d) => Math.max(d.ataque, d.defensa)));
-    const x0 = m.l + (W - m.l - m.r) / 2, esc = (v) => v / mx * (W - m.l - m.r) / 2;
-    const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Fuerza de ataque y defensa de cada equipo" });
-    svg.style.maxWidth = "760px";
-    s("text", { x: x0 - 6, y: 14, "text-anchor": "end", fill: C.rojo, "font-size": 11 }, svg).textContent = "← goles en contra";
-    s("text", { x: x0 + 6, y: 14, fill: C.verde, "font-size": 11 }, svg).textContent = "goles a favor →";
-    r.forEach((d, i) => { const y = m.t + i * bh;
-      s("text", { x: m.l - 8, y: y + bh / 2 + 4, "text-anchor": "end", fill: C.fg, "font-size": 12 }, svg).textContent = d.equipo;
-      const a = s("rect", { x: x0, y: y + 3, width: esc(d.ataque), height: bh - 6, fill: C.verde, rx: 2 }, svg);
-      const b = s("rect", { x: x0 - esc(d.defensa), y: y + 3, width: esc(d.defensa), height: bh - 6, fill: C.rojo, rx: 2 }, svg);
-      for (const el of [a, b]) conTip(el, [[d.equipo], [`Hace ${num(d.ataque)} y recibe ${num(d.defensa)} goles por partido`, 1], [`Balance ${signo(d.balance)}`, 1]]); });
-    root.append(card(["Fuerza de cada equipo ", h("small", {}, "· contra un rival promedio en cancha neutral")], svg,
-      h("div", { class: "note" }, "Sale del modelo: pesa más lo reciente y descuenta la dificultad de los rivales. Ordenado por balance.")));
+    // Escala desde el peor al mejor de la liga, para que se noten las diferencias
+    const esc = (v, a) => { const mn = Math.min(...a), mx = Math.max(...a); return 12 + 88 * (mx > mn ? (v - mn) / (mx - mn) : 0.5); };
+    const at = r.map((d) => d.ataque), de = r.map((d) => d.defensa);
+    const filasF = r.map((d, i) => { const fila = h("div", { class: "fz" },
+      h("span", { class: "fz-n" }, `${i + 1}. ${d.equipo}`),
+      h("span", { class: "fz-c" }, h("b", { style: { width: esc(d.defensa, de) + "%" } }), h("em", {}, num(d.defensa, 1))),
+      h("span", { class: "fz-f" }, h("b", { style: { width: esc(d.ataque, at) + "%" } }), h("em", {}, num(d.ataque, 1))));
+      conTip(fila, [[d.equipo], [`Hace ${num(d.ataque)} y recibe ${num(d.defensa)} goles por partido`, 1], [`Balance ${signo(d.balance)}`, 1]]);
+      return fila; });
+    root.append(card(["Fuerza de cada equipo ", h("small", {}, "· goles por partido contra un rival promedio")],
+      h("div", { class: "fz fz-head" }, h("span", {}, "Equipo"), h("span", { style: { color: "var(--rojo)", textAlign: "right" } }, "← en contra"), h("span", { style: { color: "var(--verde)" } }, "a favor →")),
+      ...filasF, h("div", { class: "note" }, "Sale del modelo: pesa más lo reciente y descuenta la dificultad de los rivales. Barra más larga = más goles; el número es el valor exacto. Ordenado de mejor a peor balance.")));
   } else if (estado.subLiga === "equipo") {
     const equipos = uniq(PL.flatMap((p) => [p.local, p.visitante])).sort();
-    if (!estado.equipoLiga || !equipos.includes(estado.equipoLiga)) estado.equipoLiga = equipos[0];
+    if (!estado.equipoLiga || !equipos.includes(estado.equipoLiga)) estado.equipoLiga = tablaPos()[0]?.equipo || equipos[0];
     const eq = estado.equipoLiga;
     const hist = PL.filter((p) => p.local === eq || p.visitante === eq).map((p) => { const L_ = p.local === eq;
       const gf = L_ ? p.goles_local : p.goles_visitante, gc = L_ ? p.goles_visitante : p.goles_local;
