@@ -226,6 +226,13 @@ class Prediccion:
     p_local_por_2: float = 0.0       # hándicap: local gana por 2 o más
     p_visitante_por_2: float = 0.0
     top_marcadores: str = ""         # "1-0 14% · 1-1 12% · 2-1 9%"
+    # Goles de cada equipo por separado: probabilidad de que haga 1 o más, 2 o más, 3 o más
+    p_local_1: float = 0.0
+    p_local_2: float = 0.0
+    p_local_3: float = 0.0
+    p_visitante_1: float = 0.0
+    p_visitante_2: float = 0.0
+    p_visitante_3: float = 0.0
 
 
 class ModeloPoisson:
@@ -309,7 +316,9 @@ class ModeloPoisson:
                           p_over_15=float(m[tot > 1.5].sum()), p_over_35=float(m[tot > 3.5].sum()),
                           p_ambos_marcan=float(m[1:, 1:].sum()), p_valla_local=float(m[:, 0].sum()),
                           p_valla_visitante=float(m[0, :].sum()), p_local_por_2=float(m[dif >= 2].sum()),
-                          p_visitante_por_2=float(m[dif <= -2].sum()), top_marcadores=top)
+                          p_visitante_por_2=float(m[dif <= -2].sum()), top_marcadores=top,
+                          p_local_1=float(m[1:, :].sum()), p_local_2=float(m[2:, :].sum()), p_local_3=float(m[3:, :].sum()),
+                          p_visitante_1=float(m[:, 1:].sum()), p_visitante_2=float(m[:, 2:].sum()), p_visitante_3=float(m[:, 3:].sum()))
 
     def ranking(self) -> pd.DataFrame:
         """Fuerza de cada equipo: ataque y defensa en goles esperados contra un rival promedio."""
@@ -394,6 +403,11 @@ class ModeloEstadisticas:
         n = media / (r - 1)
         return float(nbinom.sf(k, n, 1 / r))
 
+    def _por_equipo(self, nombre: str, e: tuple[float, float], lineas) -> dict:
+        """p_<stat>_<local|visitante>_<línea sin coma>: probabilidad de que ese equipo supere la línea."""
+        return {f"p_{nombre}_{lado}_{str(x).replace('.', '')}": round(self._p_mas_de(nombre, media, x), 3)
+                for lado, media in (("local", e[0]), ("visitante", e[1])) for x in lineas}
+
     def predecir(self, local: str, visitante: str) -> dict:
         out = {}
         e = self.esperado("corners", local, visitante)
@@ -406,15 +420,18 @@ class ModeloEstadisticas:
             m = np.outer(a, b)
             out.update({"p_mas_corners_local": round(float(np.tril(m, -1).sum()), 3),
                         "p_mas_corners_visitante": round(float(np.triu(m, 1).sum()), 3)})
+            out.update(self._por_equipo("corners", e, (2.5, 3.5, 4.5, 5.5, 6.5)))
         e = self.esperado("tarjetas", local, visitante)
         if e:
             t = e[0] + e[1]
             out.update({"tarjetas_local_esp": round(e[0], 2), "tarjetas_visitante_esp": round(e[1], 2), "tarjetas_esp": round(t, 2),
                         **{f"p_tarjetas_{str(x).replace('.', '')}": round(self._p_mas_de("tarjetas", t, x), 3) for x in (2.5, 3.5, 4.5, 5.5)}})
+            out.update(self._por_equipo("tarjetas", e, (0.5, 1.5, 2.5, 3.5)))
         for nombre in ("tiros", "al_arco"):
             e = self.esperado(nombre, local, visitante)
             if e:
                 out.update({f"{nombre}_local_esp": round(e[0], 1), f"{nombre}_visitante_esp": round(e[1], 1)})
+                out.update(self._por_equipo(nombre, e, (2.5, 3.5, 4.5, 5.5) if nombre == "al_arco" else (8.5, 10.5, 12.5, 14.5)))
         return out
 
     def ranking(self) -> pd.DataFrame:
@@ -449,6 +466,7 @@ def predecir_partidos(modelo: ModeloPoisson, proximos: pd.DataFrame, stats: Mode
                 "p_valla_local": pr.p_valla_local, "p_valla_visitante": pr.p_valla_visitante,
                 "p_local_por_2": pr.p_local_por_2, "p_visitante_por_2": pr.p_visitante_por_2,
                 "top_marcadores": pr.top_marcadores,
+                **{f"p_{lado}_{n}": getattr(pr, f"p_{lado}_{n}") for lado in ("local", "visitante") for n in (1, 2, 3)},
                 "equipo_nuevo": r.local not in modelo.ataque_.index or r.visitante not in modelo.ataque_.index,
                 **consejo_prode(pr.p_local, pr.p_empate, pr.p_visitante)}
         cuotas = [getattr(r, c, np.nan) for c in ("cuota_local", "cuota_empate", "cuota_visitante")]

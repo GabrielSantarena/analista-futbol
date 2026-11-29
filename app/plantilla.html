@@ -141,6 +141,13 @@
   .rr { text-align: center; border-radius: 8px; padding: 4px 0; background: var(--panel); font: 600 13px "IBM Plex Mono", monospace; }
   .rr small { display: block; font: 500 9px Inter, sans-serif; color: var(--muted); letter-spacing: .06em; }
   .rr.ok { background: #13261c; color: var(--verde); } .rr.mal { background: #2a1517; color: #ff8a8a; }
+  .peq { display: grid; gap: 10px; border-top: 1px solid #1a2533; padding-top: 10px; }
+  .peq-t { font-size: 10px; color: var(--muted); letter-spacing: .06em; font-weight: 600; }
+  .peq-m { display: grid; gap: 4px 4px; align-items: center; font-size: 13px; }
+  .peq-m small { font-size: 10px; color: var(--muted); text-align: center; } .peq-m small.peq-n { text-align: left; color: var(--fg); font-weight: 600; letter-spacing: .04em; }
+  .peq-eq { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .peq-esp { text-align: center; color: var(--muted); font: 12px "IBM Plex Mono", monospace; }
+  .peq-v { text-align: center; border-radius: 6px; padding: 4px 0; background: #0e1620; font: 600 13px "IBM Plex Mono", monospace; }
+  .peq-v.alto { background: #13261c; color: var(--verde); } .peq-v.bajo { color: var(--muted); }
   .mas { display: grid; gap: 10px; border-top: 1px solid #1a2533; padding-top: 10px; }
   .mas-f { display: grid; gap: 4px; font-size: 13px; } .mas-f small { font-size: 10px; color: var(--muted); letter-spacing: .06em; }
   .h2 { font-size: 17px; margin: 18px 0 8px; }
@@ -516,6 +523,30 @@ function resultadoDe(j) {
 function cajas(pr) {
   return ["1", "X", "2"].map((k, i) => h("span", { class: "caja" + (k === pr.pick ? " on" : pr.doble.includes(k) ? " doble" : "") }, Math.round(pr.p[i] * 100)));
 }
+// Mercados de cada equipo por separado: una mini tabla por mercado (equipo x línea)
+function porEquipo(p) {
+  const L3 = (nombre, lineas, etiqueta, esp) => {
+    const k = (lado, x) => `p_${nombre}_${lado}_${String(x).replace(".", "")}`;
+    if (p[k("local", lineas[0])] == null) return null;
+    return [etiqueta, lineas.map((x) => "+" + String(x).replace(".", ",")), esp, ["local", "visitante"].map((lado) => lineas.map((x) => p[k(lado, x)]))];
+  };
+  const mercados = [
+    p.p_local_1 != null ? ["GOLES", ["1+", "2+", "3+"], p.goles_esp_local != null ? [p.goles_esp_local, p.goles_esp_visitante] : null,
+      [[p.p_local_1, p.p_local_2, p.p_local_3], [p.p_visitante_1, p.p_visitante_2, p.p_visitante_3]]] : null,
+    L3("corners", [2.5, 3.5, 4.5, 5.5, 6.5], "CÓRNERS", p.corners_local_esp != null ? [p.corners_local_esp, p.corners_visitante_esp] : null),
+    L3("tarjetas", [0.5, 1.5, 2.5, 3.5], "TARJETAS", p.tarjetas_local_esp != null ? [p.tarjetas_local_esp, p.tarjetas_visitante_esp] : null),
+    L3("al_arco", [2.5, 3.5, 4.5, 5.5], "REMATES AL ARCO", p.al_arco_local_esp != null ? [p.al_arco_local_esp, p.al_arco_visitante_esp] : null),
+    L3("tiros", [8.5, 10.5, 12.5, 14.5], "REMATES", p.tiros_local_esp != null ? [p.tiros_local_esp, p.tiros_visitante_esp] : null),
+  ].filter(Boolean);
+  if (!mercados.length) return null;
+  return h("div", { class: "peq" }, h("div", { class: "peq-t" }, "POR EQUIPO"),
+    ...mercados.map(([t, lineas, esp, vals]) => h("div", { class: "peq-m", style: { gridTemplateColumns: `minmax(0, 1fr) 34px repeat(${lineas.length}, minmax(34px, 44px))` } },
+      h("small", { class: "peq-n" }, t), h("small", {}, "esp."), ...lineas.map((l) => h("small", {}, l)),
+      ...[p.local, p.visitante].flatMap((eq, i) => [h("span", { class: "peq-eq" }, eq), h("span", { class: "peq-esp" }, esp ? num(esp[i], 1) : "—"),
+        ...vals[i].map((v) => h("span", { class: "peq-v" + (v >= 0.7 ? " alto" : v < 0.3 ? " bajo" : "") }, Math.round(v * 100)))]))),
+    h("div", { class: "note", style: { margin: 0 } }, "Probabilidad (%) de que cada equipo llegue a esa cantidad." + (mercados.length > 1 ? " Córners, tarjetas y remates: orientativo." : "")));
+}
+
 function filaPartido(p, conLiga) {
   estado.abiertos = estado.abiertos || new Set();
   const k = claveP(p), abierto = estado.abiertos.has(k), pr = probs(p);
@@ -549,6 +580,7 @@ function filaPartido(p, conLiga) {
       h("div", {}, h("small", {}, "MARCADOR"), h("b", {}, p.marcador_probable)), h("div", {}, h("small", {}, "+2,5 GOLES"), h("b", {}, pct(p.p_over_25)))),
     chips.length ? h("div", { class: "extras" }, chips.map(([t, v]) => h("span", { class: "chip" + (v >= 0.6 ? " alto" : "") }, `${t} `, h("b", {}, pct(v)))),
       p.top_marcadores ? h("span", { class: "chip" }, "Marcadores ", h("b", {}, p.top_marcadores)) : null) : null,
+    conLiga ? porEquipo(p) : null,
     p.corners_esp != null || p.tarjetas_esp != null ? h("div", { class: "mas" },
       p.corners_esp != null ? h("div", { class: "mas-f" }, h("small", {}, "CÓRNERS · orientativo"),
         h("span", {}, "Esperados ", h("b", {}, `${num(p.corners_local_esp, 1)} - ${num(p.corners_visitante_esp, 1)}`), ` (total ${num(p.corners_esp, 1)})`),
