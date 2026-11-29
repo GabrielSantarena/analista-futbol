@@ -544,7 +544,7 @@ function porEquipo(p) {
       h("small", { class: "peq-n" }, t), h("small", {}, "esp."), ...lineas.map((l) => h("small", {}, l)),
       ...[p.local, p.visitante].flatMap((eq, i) => [h("span", { class: "peq-eq" }, eq), h("span", { class: "peq-esp" }, esp ? num(esp[i], 1) : "—"),
         ...vals[i].map((v) => h("span", { class: "peq-v" + (v >= 0.7 ? " alto" : v < 0.3 ? " bajo" : "") }, Math.round(v * 100)))]))),
-    h("div", { class: "note", style: { margin: 0 } }, "Probabilidad (%) de que cada equipo llegue a esa cantidad. Córners, tarjetas y remates: orientativo."));
+    h("div", { class: "note", style: { margin: 0 } }, "Probabilidad (%) de que cada equipo llegue a esa cantidad." + (mercados.length > 1 ? " Córners, tarjetas y remates: orientativo." : "")));
 }
 
 function filaPartido(p, conLiga) {
@@ -580,7 +580,7 @@ function filaPartido(p, conLiga) {
       h("div", {}, h("small", {}, "MARCADOR"), h("b", {}, p.marcador_probable)), h("div", {}, h("small", {}, "+2,5 GOLES"), h("b", {}, pct(p.p_over_25)))),
     chips.length ? h("div", { class: "extras" }, chips.map(([t, v]) => h("span", { class: "chip" + (v >= 0.6 ? " alto" : "") }, `${t} `, h("b", {}, pct(v)))),
       p.top_marcadores ? h("span", { class: "chip" }, "Marcadores ", h("b", {}, p.top_marcadores)) : null) : null,
-    porEquipo(p),
+    conLiga ? porEquipo(p) : null,
     p.corners_esp != null || p.tarjetas_esp != null ? h("div", { class: "mas" },
       p.corners_esp != null ? h("div", { class: "mas-f" }, h("small", {}, "CÓRNERS · orientativo"),
         h("span", {}, "Esperados ", h("b", {}, `${num(p.corners_local_esp, 1)} - ${num(p.corners_visitante_esp, 1)}`), ` (total ${num(p.corners_esp, 1)})`),
