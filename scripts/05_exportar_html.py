@@ -175,7 +175,8 @@ def ligas():
                                                        "mercado_empate", "mercado_visitante", "p_over_25", "p_over_15",
                                                        "p_over_35", "p_ambos_marcan", "p_valla_local", "p_valla_visitante",
                                                        "p_local_por_2", "p_visitante_por_2"]})
-                extra = [c for c in pc.columns if c.startswith(("p_corners", "p_tarjetas", "p_mas_corners", "corners_", "tarjetas_", "tiros_", "al_arco_"))
+                extra = [c for c in pc.columns if c.startswith(("p_corners", "p_tarjetas", "p_tiros", "p_al_arco", "p_mas_corners", "corners_", "tarjetas_", "tiros_", "al_arco_",
+                                                               "p_local_1", "p_local_2", "p_local_3", "p_visitante_1", "p_visitante_2", "p_visitante_3", "goles_esp_"))
                          and pc[c].notna().any()]
                 if extra:
                     out["pred"][cod].update(col(pc, extra, {c: 3 for c in extra}))
