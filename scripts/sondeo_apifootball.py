@@ -25,7 +25,7 @@ st = get("/status")
 out["status"] = {"errors": st.get("errors"), "plan": (st.get("response") or {}).get("subscription"), "requests": (st.get("response") or {}).get("requests")}
 LIGAS = {"ARG": 128, "BRA": 71, "MEX": 262, "CHL": 265, "COL": 239, "USA": 253, "E0": 39}
 out["ligas"] = {}
-for cod, lid in LIGAS.items():
+for cod, lid in {"ARG": 128}.items():
     j = get("/leagues", id=lid)
     resp = (j.get("response") or [{}])[0]
     temps = resp.get("seasons") or []
@@ -34,7 +34,7 @@ for cod, lid in LIGAS.items():
                          "temporada_actual": actual.get("year"), "inicio": actual.get("start"), "fin": actual.get("end"),
                          "cobertura": actual.get("coverage"), "ultimas_temporadas": [s.get("year") for s in temps[-4:]]}
 arg = out["ligas"]["ARG"]
-for anio in [arg.get("temporada_actual"), 2024]:
+for anio in []:
     j = get("/fixtures", league=128, season=anio)
     fx = j.get("response") or []
     jugados = [f for f in fx if (f.get("fixture") or {}).get("status", {}).get("short") in ("FT", "AET", "PEN")]
@@ -50,6 +50,19 @@ for anio in [arg.get("temporada_actual"), 2024]:
                                   "titulares": len(((l.get("response") or [{}])[0]).get("startXI") or [])}
         i = get("/injuries", league=128, season=anio)
         out["injuries_ejemplo"] = {"errors": i.get("errors"), "registros": len(i.get("response") or [])}
+# ¿Se puede pedir por fecha (sin temporada)?
+for ruta, params in [("/fixtures", {"date": "2026-11-29"}), ("/fixtures", {"live": "all"}), ("/fixtures", {"league": 128, "next": 5}),
+                     ("/fixtures", {"league": 128, "last": 5})]:
+    j = get(ruta, **params)
+    r = j.get("response") or []
+    out[f"{ruta} {params}"] = {"errors": j.get("errors"), "total": len(r),
+                               "ejemplo": [f"{x['teams']['home']['name']} - {x['teams']['away']['name']} {x['fixture']['date'][:10]}" for x in r[:3]]}
+    if params.get("date") and r:
+        fid = r[0]["fixture"]["id"]
+        s2 = get("/fixtures/statistics", fixture=fid)
+        out["stats_por_id_actual"] = {"errors": s2.get("errors"), "equipos": len(s2.get("response") or [])}
+        p2 = get("/predictions", fixture=fid)
+        out["predictions_actual"] = {"errors": p2.get("errors"), "hay": bool(p2.get("response"))}
 st = get("/status")
 out["requests_final"] = (st.get("response") or {}).get("requests")
 print(json.dumps(out, indent=1, ensure_ascii=False))
