@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [pruebas]
+    paths-ignore: [scripts/sondeo_apifootball.py, .github/workflows/sondeo.yml]
 permissions:
   contents: write
 jobs:
