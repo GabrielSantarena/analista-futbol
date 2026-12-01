@@ -17,6 +17,7 @@ from dataclasses import dataclass
 from datetime import date
 from io import StringIO
 
+import logging
 import numpy as np
 import pandas as pd
 from scipy.stats import nbinom, poisson
@@ -328,6 +329,48 @@ class ModeloPoisson:
                           "defensa": base * np.exp(-self.defensa_.values) * np.sqrt(self.ventaja_local_)})
         r["balance"] = r.ataque - r.defensa
         return r.sort_values("balance", ascending=False).reset_index(drop=True)
+
+
+def _norm_equipo(t: str) -> str:
+    import unicodedata
+    t = unicodedata.normalize("NFD", str(t)).encode("ascii", "ignore").decode().lower()
+    for x in (".", "-", "'", " fc", "fc ", " cf", "club ", " de ", "atletico", "atl "):
+        t = t.replace(x, " ")
+    return " ".join(t.split())
+
+
+def agregar_estadisticas_api(partidos: pd.DataFrame, api: pd.DataFrame) -> pd.DataFrame:
+    """Completa córners/tarjetas/remates de los partidos que no los traen, con lo recolectado de API-Football.
+
+    Los nombres de equipos no coinciden entre fuentes, así que se emparejan por liga, fecha (±1 día) y
+    marcador, eligiendo el par de nombres más parecido.
+    """
+    from difflib import SequenceMatcher
+    if api is None or not len(api):
+        return partidos
+    p = partidos.copy()
+    api = api.copy()
+    api["fecha"] = pd.to_datetime(api.fecha)
+    sim = lambda a, b: SequenceMatcher(None, _norm_equipo(a), _norm_equipo(b)).ratio()
+    cols = [c for c in api.columns if c.endswith(("_local", "_visitante")) and not c.startswith("goles")]
+    usados = 0
+    for cod, g in api.groupby("codigo"):
+        cand = p[(p.codigo == cod)]
+        for _, r in g.iterrows():
+            c = cand[(cand.fecha - r.fecha).abs() <= pd.Timedelta(days=1)]
+            c = c[(c.goles_local == r.goles_local) & (c.goles_visitante == r.goles_visitante)]
+            if not len(c):
+                continue
+            puntaje = c.apply(lambda x: sim(x.local, r.local) + sim(x.visitante, r.visitante), axis=1)
+            if puntaje.max() < 1.0:  # muy distintos: mejor no adivinar
+                continue
+            i = puntaje.idxmax()
+            for col in cols:
+                if col in p.columns and pd.isna(p.at[i, col]) and pd.notna(r[col]):
+                    p.at[i, col] = r[col]
+            usados += 1
+    logging.getLogger(__name__).info("Estadísticas de API-Football agregadas a %d partidos", usados)
+    return p
 
 
 # ----------------------------------------------------------------------------------------------

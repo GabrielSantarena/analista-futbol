@@ -1,0 +1,52 @@
+# Junta todos los días córners, tarjetas y remates de las ligas de América desde API-Football
+# (plan gratis: solo deja pedir ayer/hoy/mañana) y los guarda en la rama "datos-api".
+# Corre a las 8:41 hora argentina, con los partidos de ayer ya terminados.
+name: Recolectar estadísticas (API-Football)
+
+on:
+  schedule:
+    - cron: "41 11 * * *"
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Día a bajar (AAAA-MM-DD, hora argentina). Vacío = ayer. Solo ayer u hoy."
+        required: false
+  push:
+    branches: [main]
+    paths: [scripts/06_recolectar_api.py, .github/workflows/recolectar.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datos-api
+  cancel-in-progress: false
+
+jobs:
+  recolectar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas requests tzdata
+      - name: Traer lo ya juntado
+        run: |
+          mkdir -p data/apifootball
+          if git fetch -q origin datos-api; then git show origin/datos-api:estadisticas.csv > data/apifootball/estadisticas.csv || rm -f data/apifootball/estadisticas.csv; fi
+      - name: Bajar los partidos del día
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          FECHA: ${{ inputs.fecha }}
+        run: python scripts/06_recolectar_api.py --archivo data/apifootball/estadisticas.csv ${FECHA:+--fecha $FECHA}
+      - name: Guardar en la rama datos-api
+        run: |
+          cp data/apifootball/estadisticas.csv /tmp/estadisticas.csv
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan datos-api-nueva
+          git rm -rq --cached . && git clean -fdq
+          cp /tmp/estadisticas.csv . && git add estadisticas.csv
+          git commit -qm "Estadísticas al $(date -u +%F)"
+          git push -qf origin datos-api-nueva:datos-api

@@ -61,6 +61,11 @@ def main():
     if not partidos:
         sys.exit("No se bajó ninguna liga. Revisá la conexión o data/errores_extraccion.log")
     partidos = pd.concat(partidos, ignore_index=True)
+    # Córners, tarjetas y remates de las ligas de América (los junta scripts/06_recolectar_api.py día a día)
+    api = Path("data/apifootball/estadisticas.csv")
+    if api.exists():
+        partidos = L.agregar_estadisticas_api(partidos.reindex(columns=list(dict.fromkeys([*partidos.columns, *L.COLUMNAS]))),
+                                              pd.read_csv(api))
     partidos.to_parquet(SALIDA / "partidos.parquet", index=False)
 
     proximos = L.descargar_proximos()
