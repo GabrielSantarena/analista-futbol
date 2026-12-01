@@ -1,0 +1,80 @@
+{
+ "hay_clave": true,
+ "status": {
+  "errors": [],
+  "plan": {
+   "plan": "Free",
+   "end": "2027-12-01T00:00:00+00:00",
+   "active": true
+  },
+  "requests": {
+   "current": 11,
+   "limit_day": 100
+  }
+ },
+ "ligas": {
+  "ARG": {
+   "nombre": "Liga Profesional Argentina",
+   "errors": [],
+   "temporada_actual": 2026,
+   "inicio": "2026-01-22",
+   "fin": "2026-12-06",
+   "cobertura": {
+    "fixtures": {
+     "events": true,
+     "lineups": true,
+     "statistics_fixtures": true,
+     "statistics_players": true
+    },
+    "standings": true,
+    "players": true,
+    "top_scorers": true,
+    "top_assists": true,
+    "top_cards": true,
+    "injuries": false,
+    "predictions": true,
+    "odds": true
+   },
+   "ultimas_temporadas": [
+    2023,
+    2024,
+    2025,
+    2026
+   ]
+  }
+ },
+ "/fixtures {'date': '2026-11-29'}": {
+  "errors": {
+   "plan": "Free plans do not have access to this date, try from 2026-11-30 to 2026-12-02."
+  },
+  "total": 0,
+  "ejemplo": []
+ },
+ "/fixtures {'live': 'all'}": {
+  "errors": [],
+  "total": 3,
+  "ejemplo": [
+   "Real Tomayapo - Guabirá 2026-12-01",
+   "Canada W - Mexico W 2026-12-01",
+   "Club Sando - Violette AC 2026-12-01"
+  ]
+ },
+ "/fixtures {'league': 128, 'next': 5}": {
+  "errors": {
+   "plan": "Free plans do not have access to the Next parameter."
+  },
+  "total": 0,
+  "ejemplo": []
+ },
+ "/fixtures {'league': 128, 'last': 5}": {
+  "errors": {
+   "plan": "Free plans do not have access to the Last parameter."
+  },
+  "total": 0,
+  "ejemplo": []
+ },
+ "requests_final": {
+  "current": 11,
+  "limit_day": 100
+ }
+}
