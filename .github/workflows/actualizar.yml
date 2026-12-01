@@ -31,6 +31,10 @@ jobs:
           cache-dependency-path: requirements-ligas.txt
       - name: Instalar librerías
         run: pip install -r requirements-ligas.txt
+      - name: Traer estadísticas juntadas de API-Football
+        run: |
+          mkdir -p data/apifootball
+          if git fetch -q origin datos-api; then git show origin/datos-api:estadisticas.csv > data/apifootball/estadisticas.csv || true; fi
       - name: Bajar ligas y predecir
         run: python scripts/04_ligas.py
       - name: Armar el dashboard

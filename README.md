@@ -138,3 +138,13 @@ modelos/             modelo entrenado
 
 ---
 Proyecto de **Gabriel Santarena** · Tecnicatura Universitaria en Programación, UTN Facultad Regional San Rafael.
+
+## Estadísticas extra de América (API-Football)
+
+Football-data.co.uk no trae córners, tarjetas ni remates de Argentina, Brasil, México, Chile, Colombia y
+Estados Unidos. Para esas ligas, `scripts/06_recolectar_api.py` los baja de API-Football (plan gratis) una vez
+por día con el workflow **Recolectar estadísticas**, y los guarda en la rama `datos-api`. El plan gratis
+solo deja pedir partidos de ayer, hoy y mañana, así que los datos se van juntando de a poco: cuando una liga
+tiene unos 30 partidos con estadísticas, la página empieza a mostrar sus córners y tarjetas.
+
+Necesita la clave guardada como secreto del repo: `API_FOOTBALL_KEY`.
