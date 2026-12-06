@@ -93,7 +93,9 @@ def main():
             continue
         filas.append({"id": f["fixture"]["id"], "codigo": LIGAS[f["league"]["id"]], "fecha": f["fixture"]["date"][:10],
                       "local": f["teams"]["home"]["name"], "visitante": f["teams"]["away"]["name"],
-                      "goles_local": f["goals"]["home"], "goles_visitante": f["goals"]["away"], **lados})
+                      "goles_local": f["goals"]["home"], "goles_visitante": f["goals"]["away"],
+                      "ht_goles_local": ((f.get("score") or {}).get("halftime") or {}).get("home"),
+                      "ht_goles_visitante": ((f.get("score") or {}).get("halftime") or {}).get("away"), **lados})
     nuevo = pd.concat([previo, pd.DataFrame(filas)], ignore_index=True) if filas else previo
     if len(nuevo):
         nuevo = nuevo.drop_duplicates("id", keep="last").sort_values(["fecha", "codigo"])

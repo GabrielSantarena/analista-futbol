@@ -150,6 +150,41 @@
   .peq-v.alto { background: #13261c; color: var(--verde); } .peq-v.bajo { color: var(--muted); }
   .mas { display: grid; gap: 10px; border-top: 1px solid #1a2533; padding-top: 10px; }
   .mas-f { display: grid; gap: 4px; font-size: 13px; } .mas-f small { font-size: 10px; color: var(--muted); letter-spacing: .06em; }
+  .plist > *, .pabierto > * { flex-shrink: 0; }
+  .mercados { display: flex; flex-direction: column; gap: 0; border-top: 1px solid #1a2533; padding-top: 8px; }
+  .tabs2 { display: flex; flex-wrap: wrap; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-bottom: 6px; }
+  .tabs2::-webkit-scrollbar { display: none; }
+  .tabs2 button { flex: none; height: 30px; padding: 0 9px; border-radius: 999px; border: 1px solid #2a3a50; background: none; color: var(--muted); font: 600 12px Inter, sans-serif; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+  .tabs2 button.on { background: #13261c; border-color: var(--verde); color: var(--fg); }
+  .avt { font-style: normal; color: var(--ambar); font-size: 11px; }
+  .aviso { display: flex; gap: 6px; align-items: flex-start; background: #2a2208; border: 1px solid #5a4510; color: #f3d9a0; border-radius: 8px; padding: 6px 8px; font-size: 12px; margin-bottom: 4px; }
+  .aviso i { font-style: normal; color: var(--ambar); }
+  .mk2 { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 6px 8px; align-items: center; padding: 6px 0; border-top: 1px solid #1a2533; }
+  .mk2.una { grid-template-columns: 1fr; }
+  .mk2 > small { font: 600 10px Inter, sans-serif; color: var(--muted); letter-spacing: .05em; line-height: 1.2; }
+  .ops { display: grid; gap: 4px; }
+  .op { min-height: 40px; border-radius: 8px; border: 1px solid #223146; background: #0e1620; color: var(--fg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 2px; position: relative; cursor: pointer; min-width: 0; }
+  .op span { font: 500 10px Inter, sans-serif; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .op b { font: 600 13px "IBM Plex Mono", monospace; }
+  .op.alto b { color: var(--verde); }
+  .op.sel { border-color: var(--ambar); background: #2a2208; } .op.sel b { color: var(--ambar); }
+  .op.sel::after { content: "✓"; position: absolute; top: 2px; right: 4px; font-size: 9px; color: var(--ambar); }
+  .peqt { display: grid; gap: 3px; align-items: center; font-size: 12px; }
+  .peqt small { font-size: 9px; color: var(--muted); text-align: center; }
+  .peqt .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .peqt .e { color: var(--muted); text-align: center; font: 11px "IBM Plex Mono", monospace; }
+  .peqt .op { min-height: 30px; }
+  .jug { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; border-top: 1px solid #1a2533; padding-top: 8px; margin-top: 4px; }
+  .jug small { font: 600 10px Inter, sans-serif; color: var(--muted); letter-spacing: .05em; }
+  .jug i { font-style: normal; font: 600 12px "IBM Plex Mono", monospace; background: #2a2208; color: var(--ambar); border-radius: 6px; padding: 4px 7px; }
+  .jug .vacia { font-size: 12px; color: var(--muted); }
+  .mtab { display: grid; grid-template-columns: 1fr 64px 48px; gap: 4px; font-size: 13px; padding: 4px 0; }
+  .mtab b { text-align: right; font-family: "IBM Plex Mono", monospace; } .mtab b.ambar { color: var(--ambar); }
+  .jrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding: 8px 2px; border-bottom: 1px solid #1a2533; }
+  .jrow small { color: var(--muted); font-size: 12px; } .jeq { font-size: 14px; }
+  .cjs { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+  .cj { font: 600 11px "IBM Plex Mono", monospace; border-radius: 6px; padding: 3px 6px; background: #0e1620; color: var(--fg); }
+  .cj.ok { background: #13261c; color: var(--verde); } .cj.mal { background: #2a1517; color: #ff8a8a; }
+  .jtot { font-family: "IBM Plex Mono", monospace; }
   .h2 { font-size: 17px; margin: 18px 0 8px; }
   .btn-sec { height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #5a2a2e; background: none; color: #ff8a8a; font: 500 13px Inter, sans-serif; cursor: pointer; }
   .fz { display: grid; grid-template-columns: minmax(0, 1.3fr) 1fr 1fr; gap: 6px; align-items: center; padding: 3px 0; font-size: 13px; }
@@ -501,52 +536,163 @@ function probs(p) {
     conf: pPick >= 0.55 ? "alta" : pPick >= 0.45 ? "media" : "baja" };
 }
 
-// ---- Mis jugadas (se guardan en este navegador) ----
-const JUG_KEY = "prode_jugadas_v1";
+// ---- Mis jugadas (se guardan en este navegador): por partido, una lista de opciones elegidas ----
+const JUG_KEY = "prode_jugadas_v2";
 let memJug = null;
-function jugadas() { if (memJug) return memJug; try { memJug = JSON.parse(localStorage.getItem(JUG_KEY) || "{}"); } catch (e) { memJug = {}; } return memJug; }
+function jugadas() {
+  if (memJug) return memJug;
+  try {
+    memJug = JSON.parse(localStorage.getItem(JUG_KEY) || "null");
+    if (!memJug) {  // pasar las jugadas viejas (solo 1X2/doble) al formato nuevo
+      const viejo = JSON.parse(localStorage.getItem("prode_jugadas_v1") || "{}");
+      memJug = {};
+      for (const [k, x] of Object.entries(viejo)) if (x && x.v) memJug[k] = { ...x, sel: { ["r:" + x.v]: x.v } };
+    }
+  } catch (e) { memJug = {}; }
+  return memJug;
+}
 function grabarJugadas() { try { localStorage.setItem(JUG_KEY, JSON.stringify(memJug || {})); } catch (e) { /* sin almacenamiento: quedan hasta cerrar */ } }
 const claveJ = (p) => `${p.codigo}|${p.local}|${p.visitante}|${isoDia(p.fecha)}`;
-function marcarJugada(p, v) {
+function marcarOpcion(p, op) {
   const j = jugadas(), k = claveJ(p);
-  if (j[k] && j[k].v === v) delete j[k];
-  else j[k] = { v, codigo: p.codigo, local: p.local, visitante: p.visitante, fecha: isoDia(p.fecha), hora: p.hora || "" };
+  j[k] = j[k] || { codigo: p.codigo, local: p.local, visitante: p.visitante, fecha: isoDia(p.fecha), hora: p.hora || "", sel: {} };
+  if (j[k].sel[op.id]) delete j[k].sel[op.id]; else j[k].sel[op.id] = op.lbl;
+  if (!Object.keys(j[k].sel).length) delete j[k];
   grabarJugadas();
 }
 function resultadoDe(j) {
   const PL = L.partidos[j.codigo] ? filas(L.partidos[j.codigo]) : [];
   const r = PL.find((x) => x.local === j.local && x.visitante === j.visitante && Math.abs(difDias(x.fecha, j.fecha)) <= 1);
   if (!r) return null;
-  return { gl: r.goles_local, gv: r.goles_visitante, res: r.goles_local > r.goles_visitante ? "1" : r.goles_local === r.goles_visitante ? "X" : "2" };
+  return { ...r, gl: r.goles_local, gv: r.goles_visitante, res: r.goles_local > r.goles_visitante ? "1" : r.goles_local === r.goles_visitante ? "X" : "2" };
+}
+// Corrige una opción con el resultado real: true / false / "nula" (devuelve) / null (falta el dato)
+const val = (x) => (x == null || Number.isNaN(x) ? null : +x);
+function evaluarOpcion(id, r) {
+  const [k, a, b] = id.split(":"), gl = r.gl, gv = r.gv, tot = gl + gv, res = r.res, lin = parseFloat(b);
+  const par = (cl, cv) => { const x = val(r[cl]), y = val(r[cv]); return x == null || y == null ? null : [x, y]; };
+  const lado = (v, s) => (v == null ? null : s === "1" ? v[0] : v[1]);
+  const tarjetas = () => { const am = par("amarillas_local", "amarillas_visitante"); if (!am) return null; return [am[0] + (val(r.rojas_local) || 0), am[1] + (val(r.rojas_visitante) || 0)]; };
+  const sobre = (v, s) => (v == null ? null : s === "o" ? v > lin : v < lin);
+  const suma = (v) => (v == null ? null : v[0] + v[1]);
+  switch (k) {
+    case "r": return a.includes(res);
+    case "dnb": return res === "X" ? "nula" : res === a;
+    case "hcp": return (a === "1" ? gl - gv : gv - gl) + lin > 0;
+    case "comb": return { "1o15": res === "1" && tot > 1.5, "2o15": res === "2" && tot > 1.5, "1b": res === "1" && gl > 0 && gv > 0,
+      "2b": res === "2" && gl > 0 && gv > 0, "1Xu35": res !== "2" && tot < 3.5, "X2u35": res !== "1" && tot < 3.5 }[a];
+    case "tot": return sobre(tot, a);
+    case "ex": return a === "4" ? tot >= 4 : tot === +a;
+    case "btts": return (gl > 0 && gv > 0) === (a === "s");
+    case "val": return (a === "1" ? gv : gl) === 0;
+    case "eq": return (a === "1" ? gl : gv) >= lin;
+    case "ht": case "htg": case "a2": case "htft": {
+      const h1 = par("ht_goles_local", "ht_goles_visitante"); if (!h1) return null;
+      const rh = h1[0] > h1[1] ? "1" : h1[0] === h1[1] ? "X" : "2";
+      if (k === "ht") return rh === a;
+      if (k === "htg") return (h1[0] + h1[1] > 0) === (a === "s");
+      if (k === "a2") return (h1[0] + h1[1] > 0 && tot - h1[0] - h1[1] > 0) === (a === "s");
+      return rh + res === a;
+    }
+    case "c": return sobre(suma(par("corners_local", "corners_visitante")), a);
+    case "ce": return sobre(lado(par("corners_local", "corners_visitante"), a), "o");
+    case "mc": { const c = par("corners_local", "corners_visitante"); return c == null ? null : a === "1" ? c[0] > c[1] : c[1] > c[0]; }
+    case "hc": { const c = par("corners_local", "corners_visitante"); return c == null ? null : (a === "1" ? c[0] - c[1] : c[1] - c[0]) > lin; }
+    case "t": return sobre(suma(tarjetas()), a);
+    case "te": return sobre(lado(tarjetas(), a), "o");
+    case "f": return sobre(suma(par("faltas_local", "faltas_visitante")), a);
+    case "fe": return sobre(lado(par("faltas_local", "faltas_visitante"), a), "o");
+    case "aa": return sobre(lado(par("al_arco_local", "al_arco_visitante"), a), "o");
+    case "ti": return sobre(lado(par("tiros_local", "tiros_visitante"), a), "o");
+  }
+  return null;
+}
+const CATEG = { r: "Resultado", dnb: "Resultado", hcp: "Resultado", comb: "Resultado", tot: "Goles", ex: "Goles", btts: "Goles", val: "Goles", eq: "Goles",
+  ht: "1er tiempo", htg: "1er tiempo", a2: "1er tiempo", htft: "1er tiempo", c: "Córners", ce: "Córners", mc: "Córners", hc: "Córners",
+  t: "Tarjetas y faltas", te: "Tarjetas y faltas", f: "Tarjetas y faltas", fe: "Tarjetas y faltas", aa: "Remates", ti: "Remates" };
+
+// ---- Mercados del partido, agrupados en pestañas. Cada opción: id (para guardar y corregir), texto, probabilidad ----
+const coma = (x) => String(x).replace(".", ",");
+function mercados(p, pr) {
+  const L_ = p.local, V_ = p.visitante, o = (id, t, v, lbl) => (v == null || Number.isNaN(v) ? null : { id, t, v, lbl: lbl || t });
+  const fila = (t, cols, ops) => ({ t, cols, ops: ops.filter(Boolean) });
+  const eq = (t, lineas, base, esp, prefijo, lblF) => {
+    const k = (lado, x) => p[`p_${base}_${lado}_${String(x).replace(".", "")}`];
+    if (k("local", lineas[0]) == null) return null;
+    return { t, lineas, esp, eqs: [["1", L_, "local"], ["2", V_, "visitante"]].map(([s, n, lado]) =>
+      [n, lineas.map((x) => o(`${prefijo}:${s}:${x}`, "", k(lado, x), lblF(n, x)))]) };
+  };
+  const [p1, px, p2] = pr.p;
+  const tabs = [];
+  tabs.push({ k: "resultado", t: "Resultado", filas: [
+    fila("1X2", 3, [o("r:1", "1", p1), o("r:X", "X", px), o("r:2", "2", p2)]),
+    fila("DOBLE", 3, [o("r:1X", "1X", p1 + px), o("r:12", "12", p1 + p2), o("r:X2", "X2", px + p2)]),
+    fila("SIN EMPATE", 2, [o("dnb:1", L_, p1 / (p1 + p2), `${L_} sin empate`), o("dnb:2", V_, p2 / (p1 + p2), `${V_} sin empate`)]),
+    fila("HÁNDICAP", 2, [o("hcp:1:-1.5", `${L_} −1,5`, p.p_hcp_local_m15), o("hcp:1:1.5", `${L_} +1,5`, p.p_hcp_local_p15),
+      o("hcp:2:-1.5", `${V_} −1,5`, p.p_hcp_visitante_m15), o("hcp:2:1.5", `${V_} +1,5`, p.p_hcp_visitante_p15)]),
+    fila("COMBINADAS", 2, [o("comb:1o15", "1 y +1,5", p.p_1_over15), o("comb:2o15", "2 y +1,5", p.p_2_over15), o("comb:1b", "1 y ambos", p.p_1_ambos),
+      o("comb:2b", "2 y ambos", p.p_2_ambos), o("comb:1Xu35", "1X y −3,5", p.p_1x_under35), o("comb:X2u35", "X2 y −3,5", p.p_x2_under35)])] });
+  const nota = [];
+  if (p.top_marcadores) nota.push(`Marcadores más probables: ${p.top_marcadores}`);
+  tabs.push({ k: "goles", t: "Goles", nota, filas: [
+    fila("TOTAL", 3, [o("tot:o:1.5", "+1,5", p.p_over_15), o("tot:o:2.5", "+2,5", p.p_over_25), o("tot:o:3.5", "+3,5", p.p_over_35),
+      o("tot:u:1.5", "−1,5", 1 - p.p_over_15), o("tot:u:2.5", "−2,5", 1 - p.p_over_25), o("tot:u:3.5", "−3,5", 1 - p.p_over_35)]),
+    fila("EXACTOS", 5, [0, 1, 2, 3].map((i) => o(`ex:${i}`, String(i), p[`p_tot_${i}`], `${i} goles`)).concat([o("ex:4", "4+", p.p_tot_4mas, "4+ goles")])),
+    fila("AMBOS MARCAN", 2, [o("btts:s", "Sí", p.p_ambos_marcan, "Ambos marcan"), o("btts:n", "No", p.p_ambos_marcan == null ? null : 1 - p.p_ambos_marcan, "No marcan ambos")]),
+    fila("VALLA INVICTA", 2, [o("val:1", L_, p.p_valla_local, `Valla ${L_}`), o("val:2", V_, p.p_valla_visitante, `Valla ${V_}`)]),
+    p.p_local_1 != null ? { t: "GOLES POR EQUIPO", lineas: ["1+", "2+", "3+"], esp: [p.goles_esp_local, p.goles_esp_visitante],
+      eqs: [["1", L_, "local"], ["2", V_, "visitante"]].map(([s, n, lado]) => [n, [1, 2, 3].map((x) => o(`eq:${s}:${x}`, "", p[`p_${lado}_${x}`], `${n} ${x}+ goles`))]) } : null] });
+  if (p.p_ht_1 != null) tabs.push({ k: "1t", t: "1T", aviso: "Primer tiempo: aproximado, sale de repartir los goles esperados entre los dos tiempos.", filas: [
+    fila("1ER TIEMPO", 3, [o("ht:1", "1", p.p_ht_1, "1T: 1"), o("ht:X", "X", p.p_ht_X, "1T: X"), o("ht:2", "2", p.p_ht_2, "1T: 2")]),
+    fila("GOL EN 1T", 2, [o("htg:s", "Sí", p.p_ht_over05, "Gol en 1T"), o("htg:n", "No", 1 - p.p_ht_over05, "Sin gol en 1T")]),
+    fila("GOL EN LOS 2", 2, [o("a2:s", "Sí", p.p_gol_ambos_tiempos, "Gol en los 2 tiempos"), o("a2:n", "No", 1 - p.p_gol_ambos_tiempos, "No gol en los 2 tiempos")]),
+    fila("DESCANSO / FINAL", 3, ["11", "1X", "12", "X1", "XX", "X2", "21", "2X", "22"].map((c) => o(`htft:${c}`, `${c[0]}/${c[1]}`, p[`p_htft_${c}`], `Desc/final ${c[0]}/${c[1]}`)))] });
+  if (p.p_corners_85 != null) tabs.push({ k: "corners", t: "Córners", aviso: "Córners: orientativo, son difíciles de predecir.", filas: [
+    fila(`TOTAL · esp. ${num(p.corners_esp, 1)}`, 3, [8.5, 9.5, 10.5].map((x) => o(`c:o:${x}`, `+${coma(x)}`, p[`p_corners_${String(x).replace(".", "")}`], `Córners +${coma(x)}`))),
+    fila("MÁS CÓRNERS", 2, [o("mc:1", L_, p.p_mas_corners_local, `Más córners ${L_}`), o("mc:2", V_, p.p_mas_corners_visitante, `Más córners ${V_}`)]),
+    fila("HÁNDICAP", 2, [o("hc:1:1.5", `${L_} −1,5`, p.p_hcp_corners_local_m15, `Córners ${L_} −1,5`), o("hc:1:2.5", `${L_} −2,5`, p.p_hcp_corners_local_m25, `Córners ${L_} −2,5`),
+      o("hc:2:1.5", `${V_} −1,5`, p.p_hcp_corners_visitante_m15, `Córners ${V_} −1,5`), o("hc:2:2.5", `${V_} −2,5`, p.p_hcp_corners_visitante_m25, `Córners ${V_} −2,5`)]),
+    eq("POR EQUIPO", [2.5, 3.5, 4.5, 5.5], "corners", [p.corners_local_esp, p.corners_visitante_esp], "ce", (n, x) => `Córners ${n} +${coma(x)}`)] });
+  if (p.p_tarjetas_35 != null || p.p_faltas_205 != null) tabs.push({ k: "tarjetas", t: "Tarjetas", aviso: "Tarjetas y faltas: orientativo, dependen mucho del árbitro.", filas: [
+    fila(p.tarjetas_esp != null ? `TARJETAS · esp. ${num(p.tarjetas_esp, 1)}` : "TARJETAS", 3, [3.5, 4.5, 5.5].map((x) => o(`t:o:${x}`, `+${coma(x)}`, p[`p_tarjetas_${String(x).replace(".", "")}`], `Tarjetas +${coma(x)}`))),
+    eq("TARJETAS POR EQUIPO", [0.5, 1.5, 2.5, 3.5], "tarjetas", [p.tarjetas_local_esp, p.tarjetas_visitante_esp], "te", (n, x) => `Tarjetas ${n} +${coma(x)}`),
+    fila(p.faltas_esp != null ? `FALTAS · esp. ${num(p.faltas_esp, 0)}` : "FALTAS", 3, [20.5, 22.5, 24.5].map((x) => o(`f:o:${x}`, `+${coma(x)}`, p[`p_faltas_${String(x).replace(".", "")}`], `Faltas +${coma(x)}`))),
+    eq("FALTAS POR EQUIPO", [9.5, 11.5, 13.5, 15.5], "faltas", [p.faltas_local_esp, p.faltas_visitante_esp], "fe", (n, x) => `Faltas ${n} +${coma(x)}`)] });
+  if (p.p_al_arco_local_25 != null || p.p_tiros_local_85 != null) tabs.push({ k: "remates", t: "Remates", aviso: "Remates: orientativo.", filas: [
+    eq("AL ARCO POR EQUIPO", [2.5, 3.5, 4.5, 5.5], "al_arco", [p.al_arco_local_esp, p.al_arco_visitante_esp], "aa", (n, x) => `Al arco ${n} +${coma(x)}`),
+    eq("REMATES POR EQUIPO", [8.5, 10.5, 12.5, 14.5], "tiros", [p.tiros_local_esp, p.tiros_visitante_esp], "ti", (n, x) => `Remates ${n} +${coma(x)}`)] });
+  for (const t of tabs) t.filas = t.filas.filter((f) => f && (f.ops ? f.ops.length : true));
+  return tabs;
+}
+
+function panelMercados(p, pr) {
+  estado.tabP = estado.tabP || {};
+  const tabs = mercados(p, pr), k = claveP(p);
+  const actual = tabs.find((t) => t.k === estado.tabP[k]) || tabs[0];
+  const sel = (jugadas()[claveJ(p)] || {}).sel || {};
+  const boton = (op) => op ? h("button", { class: "op" + (op.v >= 0.7 ? " alto" : "") + (sel[op.id] ? " sel" : ""), title: op.lbl,
+    onclick: (e) => { e.stopPropagation(); marcarOpcion(p, op); render(); } },
+    op.t ? h("span", {}, op.t) : null, h("b", {}, Math.round(op.v * 100))) : h("span", {});
+  const cuerpo = actual.filas.map((f) => f.ops
+    ? h("div", { class: "mk2" }, h("small", {}, f.t), h("div", { class: "ops", style: { gridTemplateColumns: `repeat(${f.cols}, minmax(0, 1fr))` } }, ...f.ops.map(boton)))
+    : h("div", { class: "mk2 una" }, h("small", {}, f.t),
+      h("div", { class: "peqt", style: { gridTemplateColumns: `minmax(0, 1fr) 32px repeat(${f.lineas.length}, minmax(34px, 42px))` } },
+        h("span", {}), h("small", {}, "esp."), ...f.lineas.map((x) => h("small", {}, typeof x === "number" ? `+${coma(x)}` : x)),
+        ...f.eqs.flatMap(([n, ops], i) => [h("span", { class: "n" }, n), h("span", { class: "e" }, f.esp && f.esp[i] != null ? num(f.esp[i], 1) : "—"), ...ops.map(boton)]))));
+  const elegidas = Object.values(sel);
+  return h("div", { class: "mercados" },
+    h("div", { class: "tabs2" }, tabs.map((t) => h("button", { class: t === actual ? "on" : null,
+      onclick: (e) => { e.stopPropagation(); estado.tabP[k] = t.k; render(); } }, t.aviso ? h("i", { class: "avt", title: "Datos aproximados" }, "⚠") : null, t.t))),
+    actual.aviso ? h("div", { class: "aviso" }, h("i", {}, "⚠"), actual.aviso) : null,
+    ...cuerpo,
+    ...(actual.nota || []).map((t) => h("p", { class: "note", style: { margin: 0 } }, t)),
+    h("div", { class: "jug" }, h("small", {}, `TU JUGADA${elegidas.length ? ` (${elegidas.length})` : ""}`),
+      elegidas.length ? elegidas.map((t) => h("i", {}, t)) : h("span", { class: "vacia" }, "Tocá un porcentaje para sumarlo")));
 }
 
 function cajas(pr) {
   return ["1", "X", "2"].map((k, i) => h("span", { class: "caja" + (k === pr.pick ? " on" : pr.doble.includes(k) ? " doble" : "") }, Math.round(pr.p[i] * 100)));
 }
-// Mercados de cada equipo por separado: una mini tabla por mercado (equipo x línea)
-function porEquipo(p) {
-  const L3 = (nombre, lineas, etiqueta, esp) => {
-    const k = (lado, x) => `p_${nombre}_${lado}_${String(x).replace(".", "")}`;
-    if (p[k("local", lineas[0])] == null) return null;
-    return [etiqueta, lineas.map((x) => "+" + String(x).replace(".", ",")), esp, ["local", "visitante"].map((lado) => lineas.map((x) => p[k(lado, x)]))];
-  };
-  const mercados = [
-    p.p_local_1 != null ? ["GOLES", ["1+", "2+", "3+"], p.goles_esp_local != null ? [p.goles_esp_local, p.goles_esp_visitante] : null,
-      [[p.p_local_1, p.p_local_2, p.p_local_3], [p.p_visitante_1, p.p_visitante_2, p.p_visitante_3]]] : null,
-    L3("corners", [2.5, 3.5, 4.5, 5.5, 6.5], "CÓRNERS", p.corners_local_esp != null ? [p.corners_local_esp, p.corners_visitante_esp] : null),
-    L3("tarjetas", [0.5, 1.5, 2.5, 3.5], "TARJETAS", p.tarjetas_local_esp != null ? [p.tarjetas_local_esp, p.tarjetas_visitante_esp] : null),
-    L3("al_arco", [2.5, 3.5, 4.5, 5.5], "REMATES AL ARCO", p.al_arco_local_esp != null ? [p.al_arco_local_esp, p.al_arco_visitante_esp] : null),
-    L3("tiros", [8.5, 10.5, 12.5, 14.5], "REMATES", p.tiros_local_esp != null ? [p.tiros_local_esp, p.tiros_visitante_esp] : null),
-  ].filter(Boolean);
-  if (!mercados.length) return null;
-  return h("div", { class: "peq" }, h("div", { class: "peq-t" }, "POR EQUIPO"),
-    ...mercados.map(([t, lineas, esp, vals]) => h("div", { class: "peq-m", style: { gridTemplateColumns: `minmax(0, 1fr) 34px repeat(${lineas.length}, minmax(34px, 44px))` } },
-      h("small", { class: "peq-n" }, t), h("small", {}, "esp."), ...lineas.map((l) => h("small", {}, l)),
-      ...[p.local, p.visitante].flatMap((eq, i) => [h("span", { class: "peq-eq" }, eq), h("span", { class: "peq-esp" }, esp ? num(esp[i], 1) : "—"),
-        ...vals[i].map((v) => h("span", { class: "peq-v" + (v >= 0.7 ? " alto" : v < 0.3 ? " bajo" : "") }, Math.round(v * 100)))]))),
-    h("div", { class: "note", style: { margin: 0 } }, "Probabilidad (%) de que cada equipo llegue a esa cantidad." + (mercados.length > 1 ? " Córners, tarjetas y remates: orientativo." : "")));
-}
-
 function filaPartido(p, conLiga) {
   estado.abiertos = estado.abiertos || new Set();
   const k = claveP(p), abierto = estado.abiertos.has(k), pr = probs(p);
@@ -557,13 +703,10 @@ function filaPartido(p, conLiga) {
     const tag = [liga, pr.conf === "baja" ? "parejo" : null].filter(Boolean).join(" · ");
     return h("button", { class: "prow", onclick: toggle, "aria-expanded": "false", title: "Tocá para ver el detalle" },
       h("span", { class: "hora" }, p.hora || "—"),
-      h("span", { class: "eq" }, tag || mia ? h("small", {}, tag, mia ? h("i", { class: "mia" }, `tu jugada: ${mia.v}`) : null) : null,
+      h("span", { class: "eq" }, tag || mia ? h("small", {}, tag, mia ? h("i", { class: "mia" }, `tu jugada: ${Object.keys(mia.sel).length}`) : null) : null,
         h("b", {}, p.local), h("span", { class: "vis" }, p.visitante)), ...cajas(pr));
   }
   const texto = pr.pick === "1" ? `gana ${p.local}` : pr.pick === "2" ? `gana ${p.visitante}` : "empate";
-  const chips = p.p_ambos_marcan != null ? [["Ambos marcan", p.p_ambos_marcan], ["+1,5", p.p_over_15], ["+3,5", p.p_over_35],
-    [`Valla ${p.local}`, p.p_valla_local], [`Valla ${p.visitante}`, p.p_valla_visitante],
-    [`${p.local} por 2+`, p.p_local_por_2], [`${p.visitante} por 2+`, p.p_visitante_por_2]] : [];
   const fila3 = (a, b, c) => [a, b, c].map(([t, v]) => h("span", {}, pct(v)));
   return h("article", { class: "pabierto" },
     h("button", { class: "ptop", onclick: toggle, "aria-expanded": "true", title: "Tocá para cerrar" },
@@ -576,27 +719,9 @@ function filaPartido(p, conLiga) {
       h("div", {}, h("small", {}, pr.conCasas ? "COMBINADO" : "MODELO"), ...fila3(...pr.p.map((v) => ["", v]))),
       pr.conCasas ? h("div", {}, h("small", {}, "MODELO"), ...fila3(...pr.modelo.map((v) => ["", v]))) : null,
       pr.conCasas ? h("div", {}, h("small", {}, "CASAS"), ...fila3(...pr.casas.map((v) => ["", v]))) : null),
-    h("div", { class: "fila3" }, h("div", {}, h("small", {}, "DOBLE"), h("b", { class: "verde" }, `${pr.doble} · ${pct(pr.pDoble)}`)),
+    conLiga ? panelMercados(p, pr) : h("div", { class: "fila3" }, h("div", {}, h("small", {}, "DOBLE"), h("b", { class: "verde" }, `${pr.doble} · ${pct(pr.pDoble)}`)),
       h("div", {}, h("small", {}, "MARCADOR"), h("b", {}, p.marcador_probable)), h("div", {}, h("small", {}, "+2,5 GOLES"), h("b", {}, pct(p.p_over_25)))),
-    chips.length ? h("div", { class: "extras" }, chips.map(([t, v]) => h("span", { class: "chip" + (v >= 0.6 ? " alto" : "") }, `${t} `, h("b", {}, pct(v)))),
-      p.top_marcadores ? h("span", { class: "chip" }, "Marcadores ", h("b", {}, p.top_marcadores)) : null) : null,
-    conLiga ? porEquipo(p) : null,
-    p.corners_esp != null || p.tarjetas_esp != null ? h("div", { class: "mas" },
-      p.corners_esp != null ? h("div", { class: "mas-f" }, h("small", {}, "CÓRNERS · orientativo"),
-        h("span", {}, "Esperados ", h("b", {}, `${num(p.corners_local_esp, 1)} - ${num(p.corners_visitante_esp, 1)}`), ` (total ${num(p.corners_esp, 1)})`),
-        h("div", { class: "extras" }, [["+8,5", p.p_corners_85], ["+9,5", p.p_corners_95], ["+10,5", p.p_corners_105],
-          [`Más ${p.local}`, p.p_mas_corners_local], [`Más ${p.visitante}`, p.p_mas_corners_visitante]].filter(([, v]) => v != null)
-          .map(([t, v]) => h("span", { class: "chip" + (v >= 0.6 ? " alto" : "") }, `${t} `, h("b", {}, pct(v)))))) : null,
-      p.tarjetas_esp != null ? h("div", { class: "mas-f" }, h("small", {}, "TARJETAS · orientativo"),
-        h("span", {}, "Esperadas ", h("b", {}, `${num(p.tarjetas_local_esp, 1)} - ${num(p.tarjetas_visitante_esp, 1)}`), ` (total ${num(p.tarjetas_esp, 1)})`),
-        h("div", { class: "extras" }, [["+2,5", p.p_tarjetas_25], ["+3,5", p.p_tarjetas_35], ["+4,5", p.p_tarjetas_45], ["+5,5", p.p_tarjetas_55]]
-          .filter(([, v]) => v != null).map(([t, v]) => h("span", { class: "chip" + (v >= 0.6 ? " alto" : "") }, `${t} `, h("b", {}, pct(v)))))) : null,
-      p.tiros_local_esp != null ? h("div", { class: "mas-f" }, h("small", {}, "REMATES"),
-        h("span", {}, "Esperados ", h("b", {}, `${num(p.tiros_local_esp, 0)} - ${num(p.tiros_visitante_esp, 0)}`),
-          p.al_arco_local_esp != null ? ` · al arco ${num(p.al_arco_local_esp, 0)} - ${num(p.al_arco_visitante_esp, 0)}` : "")) : null) : null,
-    h("div", { class: "tujugada" }, h("small", {}, "TU JUGADA"),
-      h("div", {}, ["1", "X", "2", "1X", "X2", "12"].map((v) => h("button", { class: mia && mia.v === v ? "on" : null,
-        onclick: () => { marcarJugada(p, v); render(); } }, v)))),
+    conLiga ? null : h("p", { class: "note", style: { margin: 0 } }, "Para ver todos los mercados y armar tu jugada, abrí el partido desde Todas las ligas."),
     p.equipo_nuevo ? h("div", { class: "mk" }, "Un equipo no tiene historial: se usa uno promedio.") : null);
 }
 const claveP = (p) => `${p.codigo}|${p.fecha}|${p.local}|${p.visitante}`;
@@ -668,23 +793,42 @@ function vistaResultados(root, codigos, conLiga) {
 }
 
 function vistaMisJugadas(root) {
-  const j = jugadas(), lista = Object.values(j).map((x) => ({ ...x, r: resultadoDe(x) })).sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
-  if (!lista.length) { root.append(card(null, vacio("Todavía no marcaste jugadas. Abrí un partido en Próximos y elegí 1, X, 2 o una doble en \"Tu jugada\"."))); return; }
-  const resueltas = lista.filter((x) => x.r), ok = resueltas.filter((x) => x.v.includes(x.r.res));
-  root.append(h("div", { class: "kpis" }, kpi("Jugadas", lista.length, `${lista.length - resueltas.length} pendiente${lista.length - resueltas.length === 1 ? "" : "s"}`),
-    kpi("Aciertos", resueltas.length ? `${ok.length} de ${resueltas.length}` : "—", resueltas.length ? pct(ok.length / resueltas.length) : "sin partidos jugados")));
-  const fila = (x) => h("div", { class: "rrow" },
-    h("span", { class: "eq" }, h("small", {}, `${ligaCorta(x.codigo)} · ${diaCorto(x.fecha)}${x.hora ? " " + x.hora : ""}`),
-      h("b", {}, h("span", {}, x.local), x.r ? h("em", { class: "score" }, `${x.r.gl} - ${x.r.gv}`) : h("em", { class: "score vs" }, "vs"), h("span", {}, x.visitante))),
-    h("span", { class: "rr " + (!x.r ? "" : x.v.includes(x.r.res) ? "ok" : "mal") }, h("small", {}, "TU JUGADA"), `${x.v}${x.r ? (x.v.includes(x.r.res) ? " ✓" : " ✗") : ""}`));
-  const pend = lista.filter((x) => !x.r), res = lista.filter((x) => x.r).reverse();
-  if (pend.length) root.append(card("Pendientes", h("div", { class: "plist" }, ...pend.map(fila))));
-  if (res.length) root.append(h("div", { style: { marginTop: "12px" } }, card("Ya jugados", h("div", { class: "plist" }, ...res.map(fila)))));
+  const j = jugadas();
+  const lista = Object.values(j).filter((x) => x.sel && Object.keys(x.sel).length).map((x) => {
+    const r = resultadoDe(x);
+    const ops = Object.entries(x.sel).map(([id, lbl]) => ({ id, lbl, cat: CATEG[id.split(":")[0]] || "Otros", ok: r ? evaluarOpcion(id, r) : null }));
+    return { ...x, r, ops };
+  }).sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+  if (!lista.length) { root.append(card(null, vacio("Todavía no marcaste jugadas. En Próximos abrí un partido y tocá los porcentajes que quieras jugar."))); return; }
+  const todas = lista.flatMap((x) => x.ops), corr = todas.filter((o) => o.ok === true || o.ok === false), ok = corr.filter((o) => o.ok === true);
+  const pend = lista.filter((x) => !x.r);
+  root.append(h("div", { class: "kpis" }, kpi("Acierto total", corr.length ? `${ok.length} de ${corr.length}` : "—", corr.length ? pct(ok.length / corr.length) : "sin partidos jugados"),
+    kpi("Partidos pendientes", pend.length)));
+  if (corr.length) {
+    const cats = uniq(corr.map((o) => o.cat));
+    root.append(h("div", { style: { marginTop: "12px" } }, card("Por mercado", h("div", {}, ...cats.map((c) => {
+      const t = corr.filter((o) => o.cat === c), b = t.filter((o) => o.ok === true).length;
+      return h("div", { class: "mtab" }, h("span", {}, c), h("b", {}, `${b} de ${t.length}`), h("b", { class: "ambar" }, pct(b / t.length)));
+    })))));
+  }
+  const chip = (o) => h("span", { class: "cj " + (o.ok === true ? "ok" : o.ok === false ? "mal" : "") },
+    `${o.lbl}${o.ok === true ? " ✓" : o.ok === false ? " ✗" : o.ok === "nula" ? " (devuelve)" : ""}`);
+  const fila = (x) => {
+    const c = x.ops.filter((o) => o.ok === true || o.ok === false);
+    return h("div", { class: "jrow" },
+      h("div", {}, h("small", {}, `${ligaCorta(x.codigo)} · ${diaCorto(x.fecha)}${x.hora ? " " + x.hora : ""}`),
+        h("div", { class: "jeq" }, h("b", {}, x.local), x.r ? h("em", { class: "score" }, ` ${x.r.gl} - ${x.r.gv} `) : h("em", { class: "score vs" }, " vs "), h("b", {}, x.visitante)),
+        h("div", { class: "cjs" }, ...x.ops.map(chip))),
+      x.r && c.length ? h("b", { class: "jtot" }, `${c.filter((o) => o.ok === true).length}/${c.length}`) : null);
+  };
+  const res = lista.filter((x) => x.r).reverse();
+  if (pend.length) root.append(h("div", { style: { marginTop: "12px" } }, card("Pendientes", h("div", {}, ...pend.map(fila)))));
+  if (res.length) root.append(h("div", { style: { marginTop: "12px" } }, card("Ya jugados", h("div", {}, ...res.map(fila)))));
   const borrar = h("button", { class: "btn-sec", onclick: () => {
     if (!estado.confirmarBorrar) { estado.confirmarBorrar = true; borrar.textContent = "Tocá de nuevo para borrar todo"; return; }
     memJug = {}; grabarJugadas(); estado.confirmarBorrar = false; render(); } }, "Borrar mis jugadas");
   estado.confirmarBorrar = false;
-  root.append(h("p", { class: "note" }, "Las jugadas se guardan solo en este navegador. Si un partido ya se jugó pero figura pendiente, todavía no se cargó el resultado."), borrar);
+  root.append(h("p", { class: "note" }, "Las jugadas se guardan solo en este navegador. Si un partido ya se jugó pero figura pendiente, todavía no se cargó el resultado. Los mercados sin dato (por ejemplo córners en una liga que no los trae) quedan sin marcar."), borrar);
 }
 
 // ===== Ligas y prode =====

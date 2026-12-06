@@ -13,7 +13,7 @@ puede entrenarse mezclando goles y xG, que es más estable que los goles solos.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from io import StringIO
 
@@ -52,7 +52,8 @@ PAIS_A_CODIGO = {"Argentina": "ARG", "Brazil": "BRA", "Mexico": "MEX", "USA": "U
 COLUMNAS = ["codigo", "pais", "liga", "temporada", "fecha", "local", "visitante", "goles_local", "goles_visitante",
             "xg_local", "xg_visitante", "tiros_local", "tiros_visitante", "al_arco_local", "al_arco_visitante",
             "cuota_local", "cuota_empate", "cuota_visitante",
-            "corners_local", "corners_visitante", "amarillas_local", "amarillas_visitante", "rojas_local", "rojas_visitante"]
+            "corners_local", "corners_visitante", "amarillas_local", "amarillas_visitante", "rojas_local", "rojas_visitante",
+            "ht_goles_local", "ht_goles_visitante", "faltas_local", "faltas_visitante"]
 
 
 def temporada_europea(hoy: date | None = None) -> str:
@@ -89,6 +90,8 @@ def normalizar_europa(df: pd.DataFrame, div: str, temporada: str) -> pd.DataFram
         "corners_local": _num(df, "HC"), "corners_visitante": _num(df, "AC"),
         "amarillas_local": _num(df, "HY"), "amarillas_visitante": _num(df, "AY"),
         "rojas_local": _num(df, "HR"), "rojas_visitante": _num(df, "AR"),
+        "ht_goles_local": _num(df, "HTHG"), "ht_goles_visitante": _num(df, "HTAG"),
+        "faltas_local": _num(df, "HF"), "faltas_visitante": _num(df, "AF"),
     })
     return out.dropna(subset=["fecha", "goles_local", "goles_visitante"])
 
@@ -234,6 +237,7 @@ class Prediccion:
     p_visitante_1: float = 0.0
     p_visitante_2: float = 0.0
     p_visitante_3: float = 0.0
+    extra: dict = field(default_factory=dict)  # hándicap, goles exactos, combinadas, primer tiempo
 
 
 class ModeloPoisson:
@@ -244,10 +248,26 @@ class ModeloPoisson:
     - alpha: regularización; evita valores extremos en equipos con pocos partidos.
     """
 
-    def __init__(self, vida_media_dias: float = 120, peso_xg: float = 0.5, alpha: float = 0.01):
+    def __init__(self, vida_media_dias: float = 120, peso_xg: float = 0.5, alpha: float = 0.01,
+                 localia_equipo: float = 0.0, cansancio: bool = False):
         self.vida_media = vida_media_dias
         self.peso_xg = peso_xg
         self.alpha = alpha
+        # localia_equipo > 0: cada equipo tiene su propia ventaja de local (el número achica hacia la ventaja
+        # general: más chico = más prudente). cansancio: pocos días de descanso cambian los goles esperados.
+        self.localia_equipo = localia_equipo
+        self.cansancio = cansancio
+
+    @staticmethod
+    def _descanso(p: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
+        """Días desde el partido anterior de cada equipo (en estos datos; copas no incluidas). Tope 14."""
+        largo = pd.DataFrame({"i": np.r_[np.arange(len(p)), np.arange(len(p))], "lado": np.r_[np.zeros(len(p)), np.ones(len(p))],
+                              "equipo": np.r_[p.local.to_numpy(), p.visitante.to_numpy()], "fecha": np.r_[p.fecha.to_numpy(), p.fecha.to_numpy()]})
+        largo = largo.sort_values(["equipo", "fecha"])
+        largo["dias"] = largo.groupby("equipo").fecha.diff().dt.days.fillna(14).clip(upper=14)
+        largo = largo.sort_values(["lado", "i"])
+        d = largo.dias.to_numpy()
+        return d[:len(p)], d[len(p):]
 
     def fit(self, partidos: pd.DataFrame, hasta: pd.Timestamp | None = None):
         p = partidos if hasta is None else partidos[partidos.fecha < hasta]
@@ -263,7 +283,8 @@ class ModeloPoisson:
             xg = xg.to_numpy(dtype=float)
             return np.where(np.isnan(xg), g, (1 - self.peso_xg) * g + self.peso_xg * xg)
 
-        X = np.zeros((2 * n, 2 * k + 1))
+        extra = (k if self.localia_equipo else 0) + (2 if self.cansancio else 0)
+        X = np.zeros((2 * n, 2 * k + 1 + extra))
         il = p.local.map(idx).to_numpy()
         iv = p.visitante.map(idx).to_numpy()
         filas = np.arange(n)
@@ -272,6 +293,17 @@ class ModeloPoisson:
         X[filas, 2 * k] = 1         # ventaja de local
         X[n + filas, iv] = 1
         X[n + filas, k + il] = -1
+        col = 2 * k + 1
+        if self.localia_equipo:
+            X[filas, col + il] = self.localia_equipo  # escalar la columna = regularizarla más fuerte
+            col += k
+        if self.cansancio:
+            dl, dv = self._descanso(p)
+            cl, cv = (dl <= 4).astype(float), (dv <= 4).astype(float)
+            X[filas, col], X[filas, col + 1] = cl, cv          # el que ataca cansado / el que defiende cansado
+            X[n + filas, col], X[n + filas, col + 1] = cv, cl
+            ult = pd.concat([p[["local", "fecha"]].rename(columns={"local": "e"}), p[["visitante", "fecha"]].rename(columns={"visitante": "e"})])
+            self.ultimo_ = ult.groupby("e").fecha.max()
         y = np.concatenate([objetivo(p.goles_local, p.xg_local), objetivo(p.goles_visitante, p.xg_visitante)])
         self.reg_ = PoissonRegressor(alpha=self.alpha, max_iter=1000).fit(X, y, sample_weight=np.concatenate([w, w]))
         c = self.reg_.coef_
@@ -279,6 +311,19 @@ class ModeloPoisson:
         self.defensa_ = pd.Series(c[k:2 * k], index=self.equipos_)
         self.ventaja_local_ = float(np.exp(c[2 * k]))
         self.intercepto_ = float(self.reg_.intercept_)
+        col = 2 * k + 1
+        self.localia_ = pd.Series(0.0, index=self.equipos_)
+        if self.localia_equipo:
+            self.localia_ = pd.Series(c[col:col + k] * self.localia_equipo, index=self.equipos_)
+            col += k
+        self.cans_ = (float(c[col]), float(c[col + 1])) if self.cansancio else (0.0, 0.0)
+        # Qué parte de los goles cae en el primer tiempo (si la liga trae el resultado al descanso)
+        self.parte_1t_ = 0.45
+        if "ht_goles_local" in p:
+            h = p.dropna(subset=["ht_goles_local", "ht_goles_visitante"])
+            tot = (h.goles_local + h.goles_visitante).sum()
+            if len(h) >= 50 and tot > 0:
+                self.parte_1t_ = float(np.clip((h.ht_goles_local + h.ht_goles_visitante).sum() / tot, 0.38, 0.5))
         # Ajuste de empates: el Poisson simple suele dar menos empates de los que hay
         # (la liga argentina es muy empatadora). Calibramos con la tasa real de la liga.
         self.factor_empate_ = 1.0
@@ -288,22 +333,29 @@ class ModeloPoisson:
             self.factor_empate_ = float(np.clip(np.average(reales, weights=w) / np.average(pred, weights=w), 0.8, 1.5))
         return self
 
-    def _matriz(self, local, visitante, max_goles=10):
-        ll, lv = self.lambdas(local, visitante)
+    def _matriz(self, local, visitante, max_goles=10, fecha=None):
+        ll, lv = self.lambdas(local, visitante, fecha)
         g = np.arange(max_goles + 1)
         m = np.outer(poisson.pmf(g, ll), poisson.pmf(g, lv))
         return m / m.sum(), float(np.trace(m) / m.sum()), ll, lv
 
-    def lambdas(self, local: str, visitante: str) -> tuple[float, float]:
+    def lambdas(self, local: str, visitante: str, fecha=None) -> tuple[float, float]:
         a = self.ataque_.get(local, 0.0)
         d = self.defensa_.get(local, 0.0)
         av = self.ataque_.get(visitante, 0.0)
         dv = self.defensa_.get(visitante, 0.0)
-        h = np.log(self.ventaja_local_)
-        return (float(np.exp(self.intercepto_ + h + a - dv)), float(np.exp(self.intercepto_ + av - d)))
+        h = np.log(self.ventaja_local_) + getattr(self, "localia_", pd.Series(dtype=float)).get(local, 0.0)
+        xl = xv = 0.0
+        if self.cansancio and fecha is not None and hasattr(self, "ultimo_"):
+            f = pd.Timestamp(fecha)
+            tl = float((f - self.ultimo_.get(local, f - pd.Timedelta(days=14))).days <= 4)
+            tv = float((f - self.ultimo_.get(visitante, f - pd.Timedelta(days=14))).days <= 4)
+            ca, cd = self.cans_
+            xl, xv = ca * tl + cd * tv, ca * tv + cd * tl
+        return (float(np.exp(self.intercepto_ + h + a - dv + xl)), float(np.exp(self.intercepto_ + av - d + xv)))
 
-    def predecir(self, local: str, visitante: str, max_goles: int = 10) -> Prediccion:
-        m, _, ll, lv = self._matriz(local, visitante, max_goles)
+    def predecir(self, local: str, visitante: str, max_goles: int = 10, fecha=None) -> Prediccion:
+        m, _, ll, lv = self._matriz(local, visitante, max_goles, fecha)
         m[np.diag_indices_from(m)] *= getattr(self, "factor_empate_", 1.0)
         m /= m.sum()
         g = np.arange(max_goles + 1)
@@ -311,6 +363,7 @@ class ModeloPoisson:
         tot = np.add.outer(g, g)
         dif = np.subtract.outer(g, g)  # goles local - goles visitante
         orden = np.dstack(np.unravel_index(np.argsort(-m, axis=None)[:3], m.shape))[0]
+        extra = self._mercados(m, tot, dif, ll, lv)
         top = " · ".join(f"{a}-{b} {m[a, b]:.0%}" for a, b in orden)
         return Prediccion(float(np.tril(m, -1).sum()), float(np.trace(m)), float(np.triu(m, 1).sum()),
                           ll, lv, float(m[tot > 2.5].sum()), f"{i}-{j}",
@@ -319,7 +372,50 @@ class ModeloPoisson:
                           p_valla_visitante=float(m[0, :].sum()), p_local_por_2=float(m[dif >= 2].sum()),
                           p_visitante_por_2=float(m[dif <= -2].sum()), top_marcadores=top,
                           p_local_1=float(m[1:, :].sum()), p_local_2=float(m[2:, :].sum()), p_local_3=float(m[3:, :].sum()),
-                          p_visitante_1=float(m[:, 1:].sum()), p_visitante_2=float(m[:, 2:].sum()), p_visitante_3=float(m[:, 3:].sum()))
+                          p_visitante_1=float(m[:, 1:].sum()), p_visitante_2=float(m[:, 2:].sum()), p_visitante_3=float(m[:, 3:].sum()),
+                          extra=extra)
+
+    def _mercados(self, m, tot, dif, ll, lv) -> dict:
+        S = lambda mask: round(float(m[mask].sum()), 4)
+        ambos = np.zeros_like(m, dtype=bool); ambos[1:, 1:] = True
+        e = {
+            # Hándicap (diferencia de gol): -1,5 = ganar por 2+; +1,5 = no perder por 2+. Asiático -1: gana por 1 = devuelve
+            "p_dif_1": S(dif == 1), "p_dif_m1": S(dif == -1),
+            "p_hcp_local_m15": S(dif >= 2), "p_hcp_local_p15": S(dif >= -1),
+            "p_hcp_visitante_m15": S(dif <= -2), "p_hcp_visitante_p15": S(dif <= 1),
+            # Goles exactos
+            **{f"p_tot_{k}": S(tot == k) for k in range(4)}, "p_tot_4mas": S(tot >= 4),
+            # Combinadas
+            "p_1_over15": S((dif > 0) & (tot > 1.5)), "p_2_over15": S((dif < 0) & (tot > 1.5)),
+            "p_1_ambos": S((dif > 0) & ambos), "p_2_ambos": S((dif < 0) & ambos),
+            "p_1x_under35": S((dif >= 0) & (tot < 3.5)), "p_x2_under35": S((dif <= 0) & (tot < 3.5)),
+        }
+        # Primer tiempo: cada tiempo es un Poisson con su parte de los goles esperados (independientes)
+        r = getattr(self, "parte_1t_", 0.45)
+        g = np.arange(8)
+        m1 = np.outer(poisson.pmf(g, r * ll), poisson.pmf(g, r * lv)); m1 /= m1.sum()
+        m2 = np.outer(poisson.pmf(g, (1 - r) * ll), poisson.pmf(g, (1 - r) * lv)); m2 /= m2.sum()
+        d1 = np.subtract.outer(g, g)
+        res = lambda d: np.where(d > 0, 0, np.where(d == 0, 1, 2))
+        ht = res(d1)
+        # descanso/final: sumo el segundo tiempo a cada resultado del primero
+        hf = np.zeros((3, 3))
+        dist2 = {}
+        for a in range(-7, 8):
+            dist2[a] = float(m2[d1 == a].sum())
+        for i in range(3):
+            pd1 = {a: float(m1[(d1 == a) & (ht == i)].sum()) for a in range(-7, 8)}
+            for a, pa in pd1.items():
+                if pa == 0:
+                    continue
+                for b, pb in dist2.items():
+                    hf[i, res(np.array(a + b))] += pa * pb
+        nombres = ["1", "X", "2"]
+        e.update({f"p_ht_{nombres[i]}": round(float(m1[ht == i].sum()), 4) for i in range(3)})
+        e.update({f"p_htft_{nombres[i]}{nombres[j]}": round(float(hf[i, j]), 4) for i in range(3) for j in range(3)})
+        e["p_gol_ambos_tiempos"] = round(float((1 - m1[0, 0]) * (1 - m2[0, 0])), 4)
+        e["p_ht_over05"] = round(float(1 - m1[0, 0]), 4)
+        return e
 
     def ranking(self) -> pd.DataFrame:
         """Fuerza de cada equipo: ataque y defensa en goles esperados contra un rival promedio."""
@@ -381,6 +477,7 @@ STATS = {  # nombre: (columna local, columna visitante)
     "tarjetas": (None, None),  # amarillas + rojas
     "tiros": ("tiros_local", "tiros_visitante"),
     "al_arco": ("al_arco_local", "al_arco_visitante"),
+    "faltas": ("faltas_local", "faltas_visitante"),
 }
 
 
@@ -438,6 +535,10 @@ class ModeloEstadisticas:
         f, c = self.f_[nombre], self.c_[nombre]
         return (ml * f.get(local, 1.0) * c.get(visitante, 1.0), mv * f.get(visitante, 1.0) * c.get(local, 1.0))
 
+    def _pmf(self, nombre: str, media: float, k: np.ndarray) -> np.ndarray:
+        r = self.disp_[nombre]
+        return poisson.pmf(k, media) if r <= 1.01 else nbinom.pmf(k, media / (r - 1), 1 / r)
+
     def _p_mas_de(self, nombre: str, media: float, linea: float) -> float:
         r = self.disp_[nombre]
         k = int(np.floor(linea))
@@ -464,12 +565,27 @@ class ModeloEstadisticas:
             out.update({"p_mas_corners_local": round(float(np.tril(m, -1).sum()), 3),
                         "p_mas_corners_visitante": round(float(np.triu(m, 1).sum()), 3)})
             out.update(self._por_equipo("corners", e, (2.5, 3.5, 4.5, 5.5, 6.5)))
+            # Hándicap de córners: diferencia entre los dos equipos (cada uno binomial negativa)
+            k = np.arange(31)
+            pl, pv = self._pmf("corners", e[0], k), self._pmf("corners", e[1], k)
+            d = np.subtract.outer(k, k)
+            mm = np.outer(pl, pv); mm /= mm.sum()
+            for h in (1.5, 2.5):
+                c = str(h).replace(".", "")
+                out[f"p_hcp_corners_local_m{c}"] = round(float(mm[d > h].sum()), 3)
+                out[f"p_hcp_corners_visitante_m{c}"] = round(float(mm[-d > h].sum()), 3)
         e = self.esperado("tarjetas", local, visitante)
         if e:
             t = e[0] + e[1]
             out.update({"tarjetas_local_esp": round(e[0], 2), "tarjetas_visitante_esp": round(e[1], 2), "tarjetas_esp": round(t, 2),
                         **{f"p_tarjetas_{str(x).replace('.', '')}": round(self._p_mas_de("tarjetas", t, x), 3) for x in (2.5, 3.5, 4.5, 5.5)}})
             out.update(self._por_equipo("tarjetas", e, (0.5, 1.5, 2.5, 3.5)))
+        e = self.esperado("faltas", local, visitante)
+        if e:
+            t = e[0] + e[1]
+            out.update({"faltas_local_esp": round(e[0], 1), "faltas_visitante_esp": round(e[1], 1), "faltas_esp": round(t, 1),
+                        **{f"p_faltas_{str(x).replace('.', '')}": round(self._p_mas_de("faltas", t, x), 3) for x in (20.5, 22.5, 24.5, 26.5)}})
+            out.update(self._por_equipo("faltas", e, (9.5, 11.5, 13.5, 15.5)))
         for nombre in ("tiros", "al_arco"):
             e = self.esperado(nombre, local, visitante)
             if e:
@@ -499,7 +615,7 @@ def consejo_prode(p_l: float, p_e: float, p_v: float) -> dict:
 def predecir_partidos(modelo: ModeloPoisson, proximos: pd.DataFrame, stats: ModeloEstadisticas | None = None) -> pd.DataFrame:
     filas = []
     for r in proximos.itertuples():
-        pr = modelo.predecir(r.local, r.visitante)
+        pr = modelo.predecir(r.local, r.visitante, fecha=r.fecha)
         fila = {"fecha": r.fecha, "hora": getattr(r, "hora", ""), "inicio": getattr(r, "inicio", r.fecha),
                 "local": r.local, "visitante": r.visitante,
                 "p_local": pr.p_local, "p_empate": pr.p_empate, "p_visitante": pr.p_visitante,
@@ -515,7 +631,9 @@ def predecir_partidos(modelo: ModeloPoisson, proximos: pd.DataFrame, stats: Mode
         cuotas = [getattr(r, c, np.nan) for c in ("cuota_local", "cuota_empate", "cuota_visitante")]
         if all(pd.notna(cuotas)):
             m = prob_mercado(*cuotas)
-            fila.update({"mercado_local": m[0], "mercado_empate": m[1], "mercado_visitante": m[2]})
+            fila.update({"mercado_local": m[0], "mercado_empate": m[1], "mercado_visitante": m[2],
+                         "cuota_local": cuotas[0], "cuota_empate": cuotas[1], "cuota_visitante": cuotas[2]})
+        fila.update(pr.extra)
         if stats is not None:
             fila.update(stats.predecir(r.local, r.visitante))
         filas.append(fila)

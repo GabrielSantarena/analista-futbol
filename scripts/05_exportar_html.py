@@ -25,7 +25,8 @@ D = RAIZ / "data"
 
 
 EXTRA_PARTIDO = ["corners_local", "corners_visitante", "amarillas_local", "amarillas_visitante", "rojas_local", "rojas_visitante",
-                 "tiros_local", "tiros_visitante", "al_arco_local", "al_arco_visitante"]
+                 "tiros_local", "tiros_visitante", "al_arco_local", "al_arco_visitante", "ht_goles_local", "ht_goles_visitante",
+                 "faltas_local", "faltas_visitante"]
 
 
 def col(df, cols, redondeo=None):
@@ -176,7 +177,9 @@ def ligas():
                                                        "p_over_35", "p_ambos_marcan", "p_valla_local", "p_valla_visitante",
                                                        "p_local_por_2", "p_visitante_por_2"]})
                 extra = [c for c in pc.columns if c.startswith(("p_corners", "p_tarjetas", "p_tiros", "p_al_arco", "p_mas_corners", "corners_", "tarjetas_", "tiros_", "al_arco_",
-                                                               "p_local_1", "p_local_2", "p_local_3", "p_visitante_1", "p_visitante_2", "p_visitante_3", "goles_esp_"))
+                                                               "p_local_1", "p_local_2", "p_local_3", "p_visitante_1", "p_visitante_2", "p_visitante_3", "goles_esp_",
+                                                               "p_dif_", "p_hcp_", "p_tot_", "p_1_", "p_2_", "p_1x_", "p_x2_", "p_ht", "p_gol_ambos",
+                                                               "p_faltas", "faltas_", "cuota_"))
                          and pc[c].notna().any()]
                 if extra:
                     out["pred"][cod].update(col(pc, extra, {c: 3 for c in extra}))
