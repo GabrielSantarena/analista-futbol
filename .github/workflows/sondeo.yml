@@ -1,0 +1,25 @@
+# Temporal: sondeo de fuentes nuevas (se borra al terminar)
+name: Sondeo fuentes
+on:
+  push:
+    branches: [pruebas]
+    paths: [scripts/sondeo2.py, .github/workflows/sondeo.yml]
+permissions:
+  contents: write
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python scripts/sondeo2.py > /tmp/sondeo.json
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan sondeo-tmp && git rm -rq --cached . && git clean -fdq
+          cp /tmp/sondeo.json sondeo.json && git add sondeo.json && git commit -qm "Sondeo" && git push -f origin sondeo-tmp:sondeo
