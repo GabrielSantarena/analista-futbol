@@ -1,11 +1,12 @@
-# Junta todos los días córners, tarjetas y remates de las ligas de América desde API-Football
+# Junta todos los días córners, tarjetas, remates, xG y árbitros: API-Football, ESPN y Highlightly
 # (plan gratis: solo deja pedir ayer/hoy/mañana) y los guarda en la rama "datos-api".
-# Corre a las 8:41 hora argentina, con los partidos de ayer ya terminados.
+# Corre a las 8:41 y 20:47 hora argentina.
 name: Recolectar estadísticas (API-Football)
 
 on:
   schedule:
     - cron: "41 11 * * *"
+    - cron: "47 23 * * *"
   workflow_dispatch:
     inputs:
       fecha:
@@ -13,7 +14,7 @@ on:
         required: false
   push:
     branches: [main]
-    paths: [scripts/06_recolectar_api.py, .github/workflows/recolectar.yml]
+    paths: [scripts/06_recolectar_api.py, scripts/07_espn.py, scripts/08_highlightly.py, .github/workflows/recolectar.yml]
 
 permissions:
   contents: write
@@ -25,6 +26,7 @@ concurrency:
 jobs:
   recolectar:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,19 +36,25 @@ jobs:
       - name: Traer lo ya juntado
         run: |
           mkdir -p data/apifootball
-          if git fetch -q origin datos-api; then git show origin/datos-api:estadisticas.csv > data/apifootball/estadisticas.csv || rm -f data/apifootball/estadisticas.csv; fi
+          if git fetch -q origin datos-api; then git archive origin/datos-api | tar -x -C data/apifootball; fi
       - name: Bajar los partidos del día
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           FECHA: ${{ inputs.fecha }}
-        run: python scripts/06_recolectar_api.py --archivo data/apifootball/estadisticas.csv ${FECHA:+--fecha $FECHA}
+        run: python scripts/06_recolectar_api.py --archivo data/apifootball/estadisticas.csv ${FECHA:+--fecha $FECHA} || echo "API-Football falló; sigo con lo demás"
+      - name: Historial de ESPN (sigue donde quedó)
+        run: python scripts/07_espn.py --dir data/apifootball --minutos 35 || echo "ESPN falló; sigo"
+      - name: Highlightly (xG y árbitro de América)
+        env:
+          HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
+        run: python scripts/08_highlightly.py --dir data/apifootball || echo "Highlightly falló; sigo"
       - name: Guardar en la rama datos-api
         run: |
-          cp data/apifootball/estadisticas.csv /tmp/estadisticas.csv
+          mkdir -p /tmp/datos && cp data/apifootball/* /tmp/datos/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q --orphan datos-api-nueva
           git rm -rq --cached . && git clean -fdq
-          cp /tmp/estadisticas.csv . && git add estadisticas.csv
+          cp /tmp/datos/* . && git add -A .
           git commit -qm "Estadísticas al $(date -u +%F)"
           git push -qf origin datos-api-nueva:datos-api

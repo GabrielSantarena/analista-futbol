@@ -18,10 +18,10 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-ligas.txt
       - run: pip install -r requirements-ligas.txt
-      - name: Traer estadísticas juntadas de API-Football
+      - name: Traer datos juntados (API-Football, ESPN, Highlightly)
         run: |
           mkdir -p data/apifootball
-          if git fetch -q origin datos-api; then git show origin/datos-api:estadisticas.csv > data/apifootball/estadisticas.csv || true; fi
+          if git fetch -q origin datos-api; then git archive origin/datos-api | tar -x -C data/apifootball; fi
       - run: python scripts/04_ligas.py
       - run: python scripts/05_exportar_html.py --salida _site/index.html
       - name: Guardar en la rama snapshot

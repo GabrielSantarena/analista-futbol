@@ -18,6 +18,8 @@ import requests
 
 BASE = "https://v3.football.api-sports.io"
 LIGAS = {128: "ARG", 71: "BRA", 262: "MEX", 265: "CHL", 239: "COL", 253: "USA"}
+# Para el árbitro (jugados y próximos) se miran también las ligas europeas
+TODAS = {**LIGAS, 39: "E0", 40: "E1", 140: "SP1", 135: "I1", 78: "D1", 61: "F1", 88: "N1", 94: "P1"}
 TERMINADO = {"FT", "AET", "PEN"}
 CAMPOS = {"Corner Kicks": "corners", "Yellow Cards": "amarillas", "Red Cards": "rojas", "Total Shots": "tiros",
           "Shots on Goal": "al_arco", "expected_goals": "xg", "Ball Possession": "posesion", "Fouls": "faltas"}
@@ -69,7 +71,7 @@ def main():
     hoy_ar = datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).date()
     # Ayer y hoy (hora argentina): la ventana del plan gratis va por día UTC, así que alguno puede no estar
     # disponible según la hora; se salta sin cortar. De hoy solo entran los partidos ya terminados.
-    fechas = [a.fecha] if a.fecha else [(hoy_ar - timedelta(days=1)).isoformat(), hoy_ar.isoformat()]
+    fechas = [a.fecha] if a.fecha else [(hoy_ar + timedelta(days=d)).isoformat() for d in (-1, 0, 1)]
     previo = pd.read_csv(a.archivo) if os.path.exists(a.archivo) else pd.DataFrame(columns=["id"])
     ya = set(previo["id"].astype(int)) if len(previo) else set()
 
@@ -80,6 +82,16 @@ def main():
             fx += api.get("/fixtures", date=fecha, timezone="America/Argentina/Buenos_Aires")
         except RuntimeError as e:
             print("salteo", fecha, "->", e)
+    # Árbitros de todas nuestras ligas (jugados y próximos): historial por árbitro y árbitro del próximo partido
+    arb = [{"id": f["fixture"]["id"], "codigo": TODAS[f["league"]["id"]], "fecha": f["fixture"]["date"][:10],
+            "local": f["teams"]["home"]["name"], "visitante": f["teams"]["away"]["name"], "arbitro": f["fixture"].get("referee"),
+            "estado": f["fixture"]["status"]["short"], "goles_local": f["goals"]["home"], "goles_visitante": f["goals"]["away"]}
+           for f in fx if f["league"]["id"] in TODAS and f["fixture"].get("referee")]
+    f_arb = os.path.join(os.path.dirname(os.path.abspath(a.archivo)), "arbitros.csv")
+    if arb:
+        viejo = pd.read_csv(f_arb) if os.path.exists(f_arb) else pd.DataFrame()
+        pd.concat([viejo, pd.DataFrame(arb)], ignore_index=True).drop_duplicates("id", keep="last").to_csv(f_arb, index=False)
+        print(f"árbitros: {len(arb)} partidos con árbitro")
     fx = [f for f in fx if f["league"]["id"] in LIGAS and f["fixture"]["status"]["short"] in TERMINADO and f["fixture"]["id"] not in ya]
     print(f"{', '.join(fechas)}: {len(fx)} partidos nuevos para bajar")
     filas = []
