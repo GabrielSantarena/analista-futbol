@@ -152,9 +152,9 @@
   .mas-f { display: grid; gap: 4px; font-size: 13px; } .mas-f small { font-size: 10px; color: var(--muted); letter-spacing: .06em; }
   .plist > *, .pabierto > * { flex-shrink: 0; }
   .mercados { display: flex; flex-direction: column; gap: 0; border-top: 1px solid #1a2533; padding-top: 8px; }
-  .tabs2 { display: flex; flex-wrap: nowrap; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-bottom: 6px; }
+  .tabs2 { display: flex; flex-wrap: wrap; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-bottom: 6px; }
   .tabs2::-webkit-scrollbar { display: none; }
-  .tabs2 button { flex: none; height: 30px; padding: 0 11px; border-radius: 999px; border: 1px solid #2a3a50; background: none; color: var(--muted); font: 600 12px Inter, sans-serif; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+  .tabs2 button { flex: none; height: 30px; padding: 0 9px; border-radius: 999px; border: 1px solid #2a3a50; background: none; color: var(--muted); font: 600 12px Inter, sans-serif; cursor: pointer; display: flex; align-items: center; gap: 4px; }
   .tabs2 button.on { background: #13261c; border-color: var(--verde); color: var(--fg); }
   .avt { font-style: normal; color: var(--ambar); font-size: 11px; }
   .aviso { display: flex; gap: 6px; align-items: flex-start; background: #2a2208; border: 1px solid #5a4510; color: #f3d9a0; border-radius: 8px; padding: 6px 8px; font-size: 12px; margin-bottom: 4px; }
@@ -607,7 +607,7 @@ function evaluarOpcion(id, r) {
   }
   return null;
 }
-const CATEG = { r: "1X2 y doble", dnb: "Resultado", hcp: "Resultado", comb: "Resultado", tot: "Goles", ex: "Goles", btts: "Goles", val: "Goles", eq: "Goles",
+const CATEG = { r: "Resultado", dnb: "Resultado", hcp: "Resultado", comb: "Resultado", tot: "Goles", ex: "Goles", btts: "Goles", val: "Goles", eq: "Goles",
   ht: "1er tiempo", htg: "1er tiempo", a2: "1er tiempo", htft: "1er tiempo", c: "Córners", ce: "Córners", mc: "Córners", hc: "Córners",
   t: "Tarjetas y faltas", te: "Tarjetas y faltas", f: "Tarjetas y faltas", fe: "Tarjetas y faltas", aa: "Remates", ti: "Remates" };
 
