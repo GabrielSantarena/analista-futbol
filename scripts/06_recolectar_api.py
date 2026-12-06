@@ -66,14 +66,22 @@ def main():
     key = os.environ.get("API_FOOTBALL_KEY")
     if not key:
         sys.exit("Falta API_FOOTBALL_KEY")
-    fecha = a.fecha or (datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).date() - timedelta(days=1)).isoformat()
+    hoy_ar = datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).date()
+    # Ayer y hoy (hora argentina): la ventana del plan gratis va por día UTC, así que alguno puede no estar
+    # disponible según la hora; se salta sin cortar. De hoy solo entran los partidos ya terminados.
+    fechas = [a.fecha] if a.fecha else [(hoy_ar - timedelta(days=1)).isoformat(), hoy_ar.isoformat()]
     previo = pd.read_csv(a.archivo) if os.path.exists(a.archivo) else pd.DataFrame(columns=["id"])
     ya = set(previo["id"].astype(int)) if len(previo) else set()
 
     api = Api(key)
-    fx = api.get("/fixtures", date=fecha, timezone="America/Argentina/Buenos_Aires")
+    fx = []
+    for fecha in fechas:
+        try:
+            fx += api.get("/fixtures", date=fecha, timezone="America/Argentina/Buenos_Aires")
+        except RuntimeError as e:
+            print("salteo", fecha, "->", e)
     fx = [f for f in fx if f["league"]["id"] in LIGAS and f["fixture"]["status"]["short"] in TERMINADO and f["fixture"]["id"] not in ya]
-    print(f"{fecha}: {len(fx)} partidos nuevos para bajar")
+    print(f"{', '.join(fechas)}: {len(fx)} partidos nuevos para bajar")
     filas = []
     for f in fx:
         try:
