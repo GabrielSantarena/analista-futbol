@@ -1,0 +1,18 @@
+# Temporal: prueba de fuentes. Se borra después.
+name: Sondeo
+on:
+  push:
+    branches: [pruebas]
+    paths: [scripts/sondeo2.py, .github/workflows/sondeo.yml]
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - env:
+          HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
+        run: python scripts/sondeo2.py
