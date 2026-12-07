@@ -54,7 +54,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q --orphan datos-api-nueva
-          git rm -rq --cached . && git clean -fdq
+          git rm -rq --cached . && git clean -fdxq
           cp /tmp/datos/* . && git add -A .
           git commit -qm "Estadísticas al $(date -u +%F)"
           git push -qf origin datos-api-nueva:datos-api
