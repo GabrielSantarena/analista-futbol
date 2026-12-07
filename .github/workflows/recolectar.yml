@@ -50,7 +50,7 @@ jobs:
         run: python scripts/08_highlightly.py --dir data/apifootball || echo "Highlightly falló; sigo"
       - name: Guardar en la rama datos-api
         run: |
-          mkdir -p /tmp/datos && cp data/apifootball/* /tmp/datos/
+          mkdir -p /tmp/datos && find data/apifootball -maxdepth 1 -type f \( -name '*.csv' -o -name '*.json' \) -exec cp {} /tmp/datos/ \;
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q --orphan datos-api-nueva
