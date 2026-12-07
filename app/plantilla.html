@@ -761,7 +761,10 @@ const vivo = {}, pedidoVivo = {};
 let seguirVivo = null;
 const empezo = (p) => fechaInicio(p) <= new Date();
 const palabras = (n) => sinAcentos(n).replace(/[^a-z0-9 ]/g, " ").split(" ").filter((w) => w && !["fc", "cf", "sc", "ac", "cd", "club", "de", "atletico", "atl", "deportivo"].includes(w)).join(" ");
+// Equipos que ESPN llama muy distinto
+const ALIAS_ESPN = { "los angeles fc": "lafc", "los angeles galaxy": "la galaxy" };
 function parecido(a, b) {
+  a = ALIAS_ESPN[sinAcentos(a)] || a;
   a = palabras(a); b = palabras(b);
   if (!a || !b) return 0;
   if (a === b) return 1;
