@@ -34,6 +34,8 @@ def get(url, **params):
             r = S.get(url, params=params, timeout=30)
             if r.status_code == 200:
                 return r.json()
+            if r.status_code in (400, 404):  # liga o fecha que ESPN no tiene: no tiene sentido reintentar
+                return None
         except requests.RequestException:
             pass
         time.sleep(2 + 3 * intento)
@@ -99,25 +101,38 @@ def main():
             dia = hoy - timedelta(days=d)
             if (cod, dia.isoformat()) not in hechos:
                 pendientes.append((cod, dia, True))
-    pedidos = 0
-    for cod, dia, guardar in pendientes:
+    from concurrent.futures import ThreadPoolExecutor
+
+    def un_dia(item):
+        cod, dia, guardar = item
         if time.time() > limite:
-            print("se terminó el tiempo; sigue en la próxima corrida")
-            break
+            return None
         j = get(f"{B}/{LIGAS[cod]}/scoreboard", dates=dia.strftime("%Y%m%d"))
-        pedidos += 1
-        if j is None:
-            continue
-        for ev in j.get("events", []):
+        out = []
+        for ev in (j or {}).get("events", []):
             try:
                 f = partido(cod, LIGAS[cod], ev)
             except (KeyError, IndexError, ValueError):
                 f = None
             if f:
-                filas.append(f)
-        if guardar:
-            nuevos_dias.append({"codigo": cod, "fecha": dia.isoformat()})
-        time.sleep(0.25)
+                out.append(f)
+        return item, j is not None, out
+
+    pedidos = 0
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for res in ex.map(un_dia, pendientes):
+            if res is None:
+                continue
+            (cod, dia, guardar), ok, out = res
+            pedidos += 1
+            filas += out
+            if guardar and ok:
+                nuevos_dias.append({"codigo": cod, "fecha": dia.isoformat()})
+            elif guardar and not ok:  # ESPN no tiene esa liga/fecha: se marca igual para no repetir
+                nuevos_dias.append({"codigo": cod, "fecha": dia.isoformat()})
+    if time.time() > limite:
+        print("se terminó el tiempo; sigue en la próxima corrida")
+
     # Próximos 10 días (fixture): sirve para las ligas que football-data no tiene (Chile, Colombia)
     prox = []
     for d in range(0, 11):
