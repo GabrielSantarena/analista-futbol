@@ -74,7 +74,7 @@ def partido(cod, liga, ev):
     for lado, nombre in (("home", "local"), ("away", "visitante")):
         for k, v in st.get(lado, {}).items():
             fila[f"{k}_{nombre}"] = v
-    return fila if fila.get("corners_local") is not None else None
+    return fila  # aunque no traiga estadísticas: el resultado sirve para las ligas que solo están en ESPN
 
 
 def main():
@@ -83,7 +83,7 @@ def main():
     ap.add_argument("--minutos", type=float, default=40)
     a = ap.parse_args()
     os.makedirs(a.dir, exist_ok=True)
-    f_part, f_dias = os.path.join(a.dir, "espn.csv"), os.path.join(a.dir, "espn_dias.csv")
+    f_part, f_dias = os.path.join(a.dir, "espn.csv"), os.path.join(a.dir, "espn_dias_v2.csv")
     previo = pd.read_csv(f_part) if os.path.exists(f_part) else pd.DataFrame(columns=["id"])
     dias = pd.read_csv(f_dias) if os.path.exists(f_dias) else pd.DataFrame(columns=["codigo", "fecha"])
     hechos = set(zip(dias.codigo, dias.fecha))
