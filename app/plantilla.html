@@ -658,7 +658,8 @@ function mercados(p, pr) {
   if (p.arbitro) {
     const f = p.arbitro_tarjetas_factor, n = p.arbitro_tarjetas_partidos;
     arb = `Árbitro: ${p.arbitro}` + (n ? ` · en ${n} partidos sacó ${Math.abs(Math.round((f - 1) * 100))}% ${f >= 1 ? "más" : "menos"} tarjetas de lo esperado` +
-      (p.arbitro_en_uso ? " (ya está en los porcentajes)" : " (todavía no se usa: no mejoró las predicciones)") : " · todavía sin historial");
+      (p.arbitro_en_uso || p.arbitro_faltas_en_uso ? ` (ya está en los porcentajes de ${[p.arbitro_en_uso ? "tarjetas" : null, p.arbitro_faltas_en_uso ? "faltas" : null].filter(Boolean).join(" y ")})`
+        : " (todavía no se usa: en esta liga no mejoró las predicciones)") : " · todavía sin historial");
   }
   if (p.p_tarjetas_35 != null || p.p_faltas_205 != null) tabs.push({ k: "tarjetas", t: "Tarjetas", cabecera: arb, aviso: "Tarjetas y faltas: orientativo, dependen mucho del árbitro.", filas: [
     fila(p.tarjetas_esp != null ? `TARJETAS · esp. ${num(p.tarjetas_esp, 1)}` : "TARJETAS", 3, [3.5, 4.5, 5.5].map((x) => o(`t:o:${x}`, `+${coma(x)}`, p[`p_tarjetas_${String(x).replace(".", "")}`], `Tarjetas +${coma(x)}`))),
@@ -851,7 +852,7 @@ seccion("prode", "Prode", (root) => {
   const sel = h("select", { class: "pr-sel", "aria-label": "Liga", onchange: (e) => { estado.liga = e.target.value; estado.busca = ""; render(); } },
     [[TODAS, "Todas las ligas"], ...codigos.map((c) => [c, L.nombres[c]])].map(([v, t]) => h("option", { value: v, selected: v === estado.liga }, t)));
   root.append(h("div", { class: "pr-head" }, h("h1", { class: "pr-brand" }, "Prode"), sel));
-  const nota = h("p", { class: "note" }, `Horarios en hora argentina · datos de football-data.co.uk actualizados al ${fecha(L.actualizado)}.`);
+  const nota = h("p", { class: "note" }, `Horarios en hora argentina · datos de football-data.co.uk, ESPN, API-Football y Highlightly actualizados al ${fecha(L.actualizado)}.`);
 
   if (esTodas) {
     const modos = [["proximos", "Próximos"], ["resultados", "Resultados"], ["mias", "Mis jugadas"]];
@@ -1156,7 +1157,7 @@ function render() {
   const root = h("section", { "data-sec": true, id: "sec-" + sec.id });
   const y = scrollY;
   try { sec.render(root, render); } catch (e) { console.error(e); root.append(card(null, vacio("Error al dibujar esta sección: " + e.message))); }
-  main.replaceChildren(root, h("footer", {}, `Datos: ${[HAY_TORNEOS ? "StatsBomb Open Data" : null, L ? "football-data.co.uk" : null].filter(Boolean).join(" y ")} · generado el ${fecha(DATA.generado)} · Proyecto de Gabriel Santarena`));
+  main.replaceChildren(root, h("footer", {}, `Datos: ${[HAY_TORNEOS ? "StatsBomb Open Data" : null, L ? "football-data.co.uk, ESPN, API-Football y Highlightly" : null].filter(Boolean).join(" · ")} · generado el ${fecha(DATA.generado)} · Proyecto de Gabriel Santarena`));
   try { scrollTo({ top: y }); } catch (e) { /* visor sin scroll */ }
 }
 addEventListener("hashchange", () => { const id = location.hash.slice(1); if (id && id !== actual) ir(id); });

@@ -116,14 +116,15 @@ def main():
                 log.info("%s backtest: %s", c, metricas[c])
         # El árbitro solo cambia las predicciones si en el backtest de esta liga mejoró las tarjetas
         m = metricas.get(c, {})
-        stats.usar_arbitro = m.get("arbitro_tarjetas_brier_con", 9) < m.get("arbitro_tarjetas_brier_sin", 0)
+        stats.usar_arbitro = {n for n in ("tarjetas", "faltas") if m.get(f"arbitro_{n}_brier_con", 9) < m.get(f"arbitro_{n}_brier_sin", 0)}
         if c in metricas:
-            metricas[c]["arbitro_en_uso"] = bool(stats.usar_arbitro)
+            metricas[c]["arbitro_en_uso"] = sorted(stats.usar_arbitro)
         px = proximos[proximos.codigo == c]
         if len(px):
             pr = L.predecir_partidos(modelo, px, stats)
             pr.insert(0, "codigo", c)
-            pr["arbitro_en_uso"] = bool(stats.usar_arbitro)
+            pr["arbitro_en_uso"] = "tarjetas" in stats.usar_arbitro
+            pr["arbitro_faltas_en_uso"] = "faltas" in stats.usar_arbitro
             predicciones.append(pr)
 
     pd.concat(rankings).to_parquet(SALIDA / "ranking.parquet", index=False)

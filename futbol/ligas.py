@@ -609,7 +609,8 @@ class ModeloEstadisticas:
             return None
         ml, mv = self.media_[nombre]
         f, c = self.f_[nombre], self.c_[nombre]
-        fa = self.factor_arbitro(nombre, arbitro)[0] if self.usar_arbitro else 1.0
+        usar = self.usar_arbitro if isinstance(self.usar_arbitro, bool) else nombre in self.usar_arbitro
+        fa = self.factor_arbitro(nombre, arbitro)[0] if usar else 1.0
         return (ml * f.get(local, 1.0) * c.get(visitante, 1.0) * fa, mv * f.get(visitante, 1.0) * c.get(local, 1.0) * fa)
 
     def _pmf(self, nombre: str, media: float, k: np.ndarray) -> np.ndarray:
@@ -720,7 +721,7 @@ def predecir_partidos(modelo: ModeloPoisson, proximos: pd.DataFrame, stats: Mode
         if stats is not None:
             arb = getattr(r, "arbitro", None)
             fila.update(stats.predecir(r.local, r.visitante, arb))
-            if arb is not None and getattr(stats, "arb_", None) and stats.usar_arbitro:  # para medir si el árbitro ayuda
+            if arb is not None and getattr(stats, "arb_", None) and stats.usar_arbitro is True:  # para medir si el árbitro ayuda
                 stats.usar_arbitro = False
                 sin = stats.predecir(r.local, r.visitante)
                 stats.usar_arbitro = True
@@ -771,7 +772,7 @@ def evaluar_backtest(bt: pd.DataFrame) -> dict:
            "acierto_1x2": round(float((bt["1x2"] == bt.resultado).mean()), 3),
            "acierto_doble": round(float(bt.apply(lambda r: r.resultado in r.doble, axis=1).mean()), 3),
            "brier_modelo": round(float(((pm - y) ** 2).sum(axis=1).mean()), 4)}
-    if "mercado_local" in bt:
+    if "mercado_local" in bt and bt.mercado_local.notna().any():
         ok = bt.mercado_local.notna()
         pk = bt.loc[ok, ["mercado_local", "mercado_empate", "mercado_visitante"]].to_numpy()
         favorito = np.array(["1", "X", "2"])[pk.argmax(axis=1)]
