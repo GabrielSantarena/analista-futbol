@@ -525,6 +525,53 @@ def agregar_estadisticas_api(partidos: pd.DataFrame, api: pd.DataFrame, fuente: 
     return p
 
 
+def completar_resultados(partidos: pd.DataFrame, espn: pd.DataFrame) -> pd.DataFrame:
+    """Suma desde ESPN los resultados que football-data todavía no publicó.
+
+    Los nombres de equipos se traducen con lo aprendido de los partidos que están en las dos fuentes.
+    Solo agrega partidos recientes cuyos dos equipos ya se conocen; ante la duda, no agrega.
+    """
+    if espn is None or not len(espn):
+        return partidos
+    e = espn.copy()
+    e["fecha"] = pd.to_datetime(e.fecha)
+    for c in ("goles_local", "goles_visitante"):
+        e[c] = pd.to_numeric(e[c], errors="coerce")
+    e = e.dropna(subset=["fecha", "goles_local", "goles_visitante"])
+    nuevos = []
+    for cod, p in partidos[~partidos.codigo.isin(list(SOLO_ESPN))].groupby("codigo"):
+        ec = e[e.codigo == cod]
+        votos: dict = {}
+        for _, r in ec[ec.fecha >= p.fecha.min() - pd.Timedelta(days=1)].iterrows():
+            i = _emparejar(p, r)
+            if i is None:
+                continue
+            for lado in ("local", "visitante"):
+                v = votos.setdefault(r[lado], {})
+                v[p.at[i, lado]] = v.get(p.at[i, lado], 0) + 1
+        nombres = {}
+        for n, v in votos.items():
+            mejor = max(v, key=v.get)
+            if v[mejor] >= 3 and v[mejor] >= 0.8 * sum(v.values()):
+                nombres[n] = mejor
+        ultimo = p.loc[p.fecha.idxmax()]
+        anual = str(ultimo.temporada) == str(ultimo.fecha.year)  # temporada de año calendario
+        ya = [(x.local, x.visitante, x.fecha) for x in p[p.fecha >= ultimo.fecha - pd.Timedelta(days=10)].itertuples()]
+        for _, r in ec[ec.fecha >= ultimo.fecha - pd.Timedelta(days=3)].sort_values("fecha").iterrows():
+            l, v = nombres.get(r.local), nombres.get(r.visitante)
+            if l is None or v is None or any(a == l and b == v and abs((f - r.fecha).days) <= 3 for a, b, f in ya):
+                continue
+            fila = {c: r[c] for c in COLUMNAS if c in r.index and pd.notna(r[c])}
+            fila.update(codigo=cod, pais=ultimo.pais, liga=ultimo.liga, local=l, visitante=v,
+                        temporada=str(r.fecha.year) if anual else ultimo.temporada)
+            nuevos.append(fila)
+            ya.append((l, v, r.fecha))
+    if not nuevos:
+        return partidos
+    logging.getLogger(__name__).info("ESPN: %d resultados que faltaban", len(nuevos))
+    return pd.concat([partidos, pd.DataFrame(nuevos)], ignore_index=True)
+
+
 def asignar_arbitro(proximos: pd.DataFrame, arbitros: pd.DataFrame) -> pd.DataFrame:
     """Pone el árbitro designado a los próximos partidos (sin marcador: por liga, fecha y nombres)."""
     px = proximos.copy()

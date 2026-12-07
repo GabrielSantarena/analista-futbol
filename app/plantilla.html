@@ -56,6 +56,10 @@
   th.s::after { content: " ↓"; } th.s.asc::after { content: " ↑"; }
   tr.click { cursor: pointer; } tr.click:hover td { background: var(--panel2); } tr.sel td { background: #16263c; }
   .scroll { max-height: 460px; overflow: auto; }
+  .card.compacta { padding: 8px 6px; }
+  .compacta th, .compacta td { padding: 8px 3px; font-size: 13px; }
+  .compacta td.l { max-width: 128px; overflow: hidden; text-overflow: ellipsis; }
+  .compacta th.s::after { content: ""; }
   svg { display: block; width: 100%; height: auto; }
   svg text { font-family: inherit; }
   .tip { position: fixed; z-index: 50; pointer-events: none; background: #0f1824; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.4); max-width: 260px; }
@@ -920,7 +924,15 @@ seccion("prode", "Prode", (root) => {
       { k: "dg", t: "DG", f: (v) => signo(v, 0) }, { k: "g", t: "G" }, { k: "e", t: "E" }, { k: "p", t: "P" }, { k: "gf", t: "GF" }, { k: "gc", t: "GC" },
       ...(hayXG ? [{ k: "xgf", t: "xG a favor", f: (v) => num(v, 1) }, { k: "xgc", t: "xG en contra", f: (v) => num(v, 1) }, { k: "xgdif", t: "Dif. xG/p", f: (v) => signo(v) }] : []),
       { k: "forma", t: "Últimos 5", sinOrden: true, f: (v) => h("span", { class: "forma" }, v.map((r) => h("span", { class: "f" + r }, r))) }];
-    root.append(card(null, tabla(cols, t, { orden: "pos", asc: true })));
+    // En el celular entran las columnas principales; el resto se ve con "Todas las columnas"
+    const angosto = innerWidth < 600, corta = angosto && !estado.tablaCompleta;
+    const claves = ["pos", "equipo", "pj", "g", "e", "p", "dg", "pts"];
+    const vista = corta ? claves.map((k) => cols.find((c) => c.k === k)) : cols;
+    const caja = card(null, tabla(vista, t, { orden: "pos", asc: true }));
+    if (corta) caja.classList.add("compacta");
+    root.append(caja);
+    if (angosto) root.append(h("div", { class: "filtros" }, h("button", { onclick: () => { estado.tablaCompleta = !estado.tablaCompleta; render(); } },
+      corta ? "Ver todas las columnas" : "Ver tabla corta")));
     if (aviso) root.append(h("p", { class: "note" }, aviso));
   } else if (estado.subLiga === "fuerza") {
     const r = filas(L.ranking[cod]).sort((a, b) => b.balance - a.balance);

@@ -79,6 +79,8 @@ def main():
     # (API-Football, ESPN, Highlightly), xG y árbitro. Cada fuente completa lo que falta, sin pisar.
     extra = Path("data/apifootball")
     partidos = partidos.reindex(columns=list(dict.fromkeys([*partidos.columns, *L.COLUMNAS])))
+    if (extra / "espn.csv").exists():  # resultados que football-data todavía no publicó
+        partidos = L.completar_resultados(partidos, pd.read_csv(extra / "espn.csv"))
     for archivo, fuente in (("estadisticas.csv", "API-Football"), ("highlightly.csv", "Highlightly"), ("espn.csv", "ESPN")):
         if (extra / archivo).exists():
             partidos = L.agregar_estadisticas_api(partidos, pd.read_csv(extra / archivo), fuente)
