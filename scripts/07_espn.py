@@ -84,7 +84,7 @@ def main():
     dias = pd.read_csv(f_dias) if os.path.exists(f_dias) else pd.DataFrame(columns=["codigo", "fecha"])
     hechos = set(zip(dias.codigo, dias.fecha))
     hoy = datetime.now(AR).date()
-    limite = time.time() + a.minutos * 60
+    limite = time.time() + max(1.0, a.minutos - 3) * 60
     filas, nuevos_dias = [], []
     # Primero lo reciente (todas las ligas), después el historial hacia atrás
     pendientes = []
@@ -116,6 +116,27 @@ def main():
         if guardar:
             nuevos_dias.append({"codigo": cod, "fecha": dia.isoformat()})
         time.sleep(0.25)
+    # Próximos 10 días (fixture): sirve para las ligas que football-data no tiene (Chile, Colombia)
+    prox = []
+    for d in range(0, 11):
+        dia = hoy + timedelta(days=d)
+        for cod, liga in LIGAS.items():
+            j = get(f"{B}/{liga}/scoreboard", dates=dia.strftime("%Y%m%d"))
+            for ev in (j or {}).get("events", []):
+                try:
+                    comp = ev["competitions"][0]
+                    if comp.get("status", ev.get("status", {})).get("type", {}).get("state") != "pre":
+                        continue
+                    lados = {c["homeAway"]: c for c in comp["competitors"]}
+                    ini = datetime.fromisoformat(ev["date"].replace("Z", "+00:00")).astimezone(AR)
+                    prox.append({"codigo": cod, "fecha": ini.date().isoformat(), "hora": ini.strftime("%H:%M"),
+                                 "inicio": ini.strftime("%Y-%m-%d %H:%M"), "local": lados["home"]["team"]["displayName"],
+                                 "visitante": lados["away"]["team"]["displayName"]})
+                except (KeyError, IndexError, ValueError):
+                    pass
+            time.sleep(0.2)
+    pd.DataFrame(prox, columns=["codigo", "fecha", "hora", "inicio", "local", "visitante"]).to_csv(os.path.join(a.dir, "espn_proximos.csv"), index=False)
+    print(f"ESPN próximos: {len(prox)} partidos")
     nuevo = pd.concat([previo, pd.DataFrame(filas)], ignore_index=True) if filas else previo
     if len(nuevo):
         nuevo = nuevo.drop_duplicates("id", keep="last").sort_values(["fecha", "codigo"])

@@ -43,6 +43,8 @@ NUEVAS = {
     "FIN": "Finlandia", "IRL": "Irlanda", "NOR": "Noruega", "POL": "Polonia", "ROU": "Rumania",
     "RUS": "Rusia", "SWE": "Suecia", "SWZ": "Suiza",
 }
+# Ligas que football-data.co.uk NO tiene (sus archivos devuelven otra liga): se arman desde ESPN
+SOLO_ESPN = {"CHL": "Primera División", "COL": "Primera A"}
 # Nombre del país en los CSV de fixtures de ligas nuevas → código
 PAIS_A_CODIGO = {"Argentina": "ARG", "Brazil": "BRA", "Mexico": "MEX", "USA": "USA", "Chile": "CHL",
                  "Colombia": "COL", "Japan": "JPN", "China": "CHN", "Austria": "AUT", "Denmark": "DNK",
@@ -119,6 +121,14 @@ def descargar_europa(div: str, temporada: str | None = None, cliente: ClienteHTT
     actual = temporada == temporada_europea()
     texto = cli.get_texto(f"{BASE}/mmz4281/{temporada}/{div}.csv", usar_cache=not actual)
     return normalizar_europa(_leer_csv(texto), div, temporada)[COLUMNAS]
+
+
+def desde_espn(espn: pd.DataFrame, codigo: str) -> pd.DataFrame:
+    """Partidos de una liga a partir de lo bajado de ESPN (scripts/07_espn.py)."""
+    e = espn[espn.codigo == codigo].copy()
+    e["fecha"] = pd.to_datetime(e.fecha)
+    e["pais"], e["liga"], e["temporada"] = NUEVAS.get(codigo, codigo), SOLO_ESPN.get(codigo, codigo), e.fecha.dt.year.astype(str)
+    return e.reindex(columns=COLUMNAS).dropna(subset=["fecha", "goles_local", "goles_visitante"])
 
 
 def descargar_nueva(codigo: str, desde: date | str = "2025-01-01", cliente: ClienteHTTP | None = None) -> pd.DataFrame:
@@ -436,6 +446,22 @@ def _norm_equipo(t: str) -> str:
     return " ".join(t.split())
 
 
+def clave_arbitro(nombre) -> str | None:
+    """Misma clave para el mismo árbitro en todas las fuentes: 'M Oliver', 'Michael Oliver' y 'Oliver, Michael' → 'm oliver'."""
+    import unicodedata
+    if nombre is None or (isinstance(nombre, float) and np.isnan(nombre)):
+        return None
+    t = unicodedata.normalize("NFD", str(nombre)).encode("ascii", "ignore").decode().lower().strip()
+    t = t.split("(")[0].strip()
+    if "," in t:
+        ap, no = t.split(",", 1)
+        t = f"{no.strip()} {ap.strip()}"
+    partes = [x for x in t.replace(".", " ").split() if x]
+    if not partes:
+        return None
+    return partes[-1] if len(partes) == 1 else f"{partes[0][0]} {partes[-1]}"
+
+
 def _emparejar(p: pd.DataFrame, r, con_marcador: bool = True):
     """Índice del partido de `p` que corresponde a la fila `r` de otra fuente (o None)."""
     from difflib import SequenceMatcher
@@ -561,7 +587,7 @@ class ModeloEstadisticas:
             self.disp_[nombre] = float(np.clip(np.average((tot - esp) ** 2, weights=w) / np.average(esp, weights=w), 1.0, 3.0))
             # Árbitro: cuánto se aparta lo que pasó en sus partidos de lo esperado por los equipos
             if nombre in ("tarjetas", "faltas") and self.usar_arbitro and "arbitro" in q:
-                d = pd.DataFrame({"arb": q.arbitro.to_numpy(), "obs": tot * w, "esp": esp * w, "n": w}).dropna(subset=["arb"])
+                d = pd.DataFrame({"arb": q.arbitro.map(clave_arbitro).to_numpy(), "obs": tot * w, "esp": esp * w, "n": w}).dropna(subset=["arb"])
                 d = d[d.arb.astype(str).str.strip().ne("")]
                 if len(d):
                     g2 = d.groupby("arb")[["obs", "esp", "n"]].sum()
@@ -573,9 +599,10 @@ class ModeloEstadisticas:
 
     def factor_arbitro(self, nombre: str, arbitro) -> tuple[float, int]:
         t = getattr(self, "arb_", {}).get(nombre)
-        if t is None or arbitro is None or (isinstance(arbitro, float) and np.isnan(arbitro)) or arbitro not in t.index:
+        k = clave_arbitro(arbitro)
+        if t is None or k is None or k not in t.index:
             return 1.0, 0
-        return float(t.at[arbitro, "factor"]), int(t.at[arbitro, "partidos"])
+        return float(t.at[k, "factor"]), int(t.at[k, "partidos"])
 
     def esperado(self, nombre: str, local: str, visitante: str, arbitro=None) -> tuple[float, float] | None:
         if nombre not in self.media_:

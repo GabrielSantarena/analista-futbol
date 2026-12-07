@@ -49,6 +49,13 @@ def main():
             if c in L.EUROPA:
                 # Temporada actual + anterior (la anterior pesa poco por el decaimiento, pero ayuda al arranque)
                 df = pd.concat([L.descargar_europa(c, temporada_anterior(temp)), L.descargar_europa(c, temp)])
+            elif c in L.SOLO_ESPN:
+                f = Path("data/apifootball/espn.csv")
+                if not f.exists():
+                    log.warning("%s: todavía no hay datos de ESPN", c)
+                    continue
+                df = L.desde_espn(pd.read_csv(f), c)
+                df = df[df.fecha >= pd.Timestamp(date.today() - timedelta(days=550))]
             elif c in L.NUEVAS:
                 df = L.descargar_nueva(c, desde=date.today() - timedelta(days=550))
             else:
@@ -76,6 +83,11 @@ def main():
     partidos.to_parquet(SALIDA / "partidos.parquet", index=False)
 
     proximos = L.descargar_proximos()
+    fpx = Path("data/apifootball/espn_proximos.csv")
+    if fpx.exists():  # próximos de las ligas que solo están en ESPN (sin cuotas)
+        ep = pd.read_csv(fpx, parse_dates=["fecha", "inicio"])
+        ep = ep[ep.codigo.isin(list(L.SOLO_ESPN))]
+        proximos = pd.concat([proximos, ep], ignore_index=True).sort_values("inicio").reset_index(drop=True)
     # Solo los que todavía no empezaron (hora argentina), con 3 h de margen por si la fuente se atrasa
     ahora_ar = pd.Timestamp.now(tz="America/Argentina/Buenos_Aires").tz_localize(None)
     proximos = proximos[proximos.codigo.isin(codigos) & (proximos.inicio >= ahora_ar - pd.Timedelta(hours=3))]
