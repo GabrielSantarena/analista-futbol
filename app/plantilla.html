@@ -518,6 +518,12 @@ function tarjetaPartido(p, liga) {
 }
 
 const TODAS = "__todas";
+// Confederaciones para ordenar el selector de ligas
+const CONFS = [["CONMEBOL (Sudamérica)", ["ARG", "BRA", "CHL", "COL", "BOL", "PER", "ECU", "URU", "PAR", "VEN"]],
+  ["CONCACAF (Norte y Centroamérica)", ["MEX", "USA", "CRC"]],
+  ["UEFA (Europa)", ["E0", "E1", "E2", "E3", "EC", "SC0", "SC1", "SC2", "SC3", "SP1", "SP2", "I1", "I2", "D1", "D2", "F1", "F2", "N1", "P1", "B1", "T1", "G1",
+    "AUT", "SWZ", "NOR", "SWE", "DNK", "FIN", "POL", "ROU", "IRL", "RUS"]],
+  ["AFC (Asia y Oceanía)", ["JPN", "CHN", "KSA", "AUS"]]];
 const ligaCorta = (c) => c && L && L.nombres[c] ? L.nombres[c].split(" (")[0] : "";
 const sinAcentos = (t) => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const isoDia = (f) => String(f).slice(0, 10);
@@ -850,7 +856,13 @@ seccion("prode", "Prode", (root) => {
   estado.modo = estado.modo || "proximos";
   if (!estado.subLiga) estado.subLiga = "proximos";
   const sel = h("select", { class: "pr-sel", "aria-label": "Liga", onchange: (e) => { estado.liga = e.target.value; estado.busca = ""; render(); } },
-    [[TODAS, "Todas las ligas"], ...codigos.map((c) => [c, L.nombres[c]])].map(([v, t]) => h("option", { value: v, selected: v === estado.liga }, t)));
+    h("option", { value: TODAS, selected: estado.liga === TODAS }, "Todas las ligas"),
+    ...CONFS.map(([conf, cods]) => {
+      const cs = codigos.filter((c) => cods.includes(c)).sort((a, b) => L.nombres[a].replace("🔹 ", "").localeCompare(L.nombres[b].replace("🔹 ", "")));
+      return cs.length ? h("optgroup", { label: conf }, cs.map((c) => h("option", { value: c, selected: c === estado.liga }, L.nombres[c]))) : null;
+    }),
+    (() => { const resto = codigos.filter((c) => !CONFS.some(([, cods]) => cods.includes(c)));
+      return resto.length ? h("optgroup", { label: "Otras" }, resto.map((c) => h("option", { value: c, selected: c === estado.liga }, L.nombres[c]))) : null; })());
   root.append(h("div", { class: "pr-head" }, h("h1", { class: "pr-brand" }, "Prode"), sel));
   const nota = h("p", { class: "note" }, `Horarios en hora argentina · datos de football-data.co.uk, ESPN, API-Football y Highlightly actualizados al ${fecha(L.actualizado)}.`);
 
