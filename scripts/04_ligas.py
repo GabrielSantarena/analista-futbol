@@ -23,7 +23,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from futbol import ligas as L  # noqa: E402
 from futbol.extraccion import configurar_logging  # noqa: E402
 
-POR_DEFECTO = ["ARG", "BRA", "CHL", "COL", "MEX", "USA", "E0", "E1", "SP1", "I1", "D1", "F1", "N1", "P1"]
+POR_DEFECTO = ["ARG", "BRA", "CHL", "COL", "BOL", "PER", "ECU", "URU", "PAR", "VEN", "MEX", "USA", "CRC",
+               "E0", "E1", "E2", "E3", "EC", "SC0", "SC1", "SC2", "SC3", "SP1", "SP2", "I1", "I2", "D1", "D2", "F1", "F2",
+               "N1", "P1", "B1", "T1", "G1", "AUT", "SWZ", "NOR", "SWE", "DNK", "FIN", "POL", "ROU", "IRL", "RUS", "CZE",
+               "JPN", "CHN", "KOR", "KSA", "AUS"]
 SALIDA = Path("data/ligas")
 
 
@@ -56,6 +59,9 @@ def main():
                     continue
                 df = L.desde_espn(pd.read_csv(f), c)
                 df = df[df.fecha >= pd.Timestamp(date.today() - timedelta(days=550))]
+                if len(df) < 30:
+                    log.warning("%s: todavía pocos partidos de ESPN (%d); se agrega cuando haya más", c, len(df))
+                    continue
             elif c in L.NUEVAS:
                 df = L.descargar_nueva(c, desde=date.today() - timedelta(days=550))
             else:

@@ -16,7 +16,9 @@ import pandas as pd
 import requests
 
 B = "https://site.api.espn.com/apis/site/v2/sports/soccer"
-LIGAS = {"ARG": "arg.1", "BRA": "bra.1", "MEX": "mex.1", "CHL": "chi.1", "COL": "col.1", "USA": "usa.1"}
+LIGAS = {"ARG": "arg.1", "BRA": "bra.1", "MEX": "mex.1", "CHL": "chi.1", "COL": "col.1", "USA": "usa.1",
+         "BOL": "bol.1", "PER": "per.1", "ECU": "ecu.1", "URU": "uru.1", "PAR": "par.1", "VEN": "ven.1", "CRC": "crc.1",
+         "CZE": "cze.1", "KOR": "kor.1", "KSA": "ksa.1", "AUS": "aus.1"}
 DESDE = date(2025, 1, 1)
 REVISAR_DIAS = 4  # los últimos días se vuelven a mirar (partidos que terminaron después)
 CAMPOS = {"wonCorners": "corners", "foulsCommitted": "faltas", "totalShots": "tiros", "shotsOnTarget": "al_arco",

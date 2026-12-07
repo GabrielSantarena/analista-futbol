@@ -769,7 +769,7 @@ function vistaProximos(root, todosConJugados, conLiga) {
       h("div", { class: "prow phead", "aria-hidden": "true" }, h("span", {}, "HORA"), h("span", {}, "PARTIDO"), h("span", {}, "1"), h("span", {}, "X"), h("span", {}, "2")),
       ...lista.map((p) => filaPartido(p, conLiga))) : vacio(q ? "Ningún partido con ese equipo." : "No hay partidos de confianza alta este día."));
     kids.push(h("div", { class: "leyenda" }, h("span", {}, h("i", { class: "sw on" }), "Consejo"), h("span", {}, h("i", { class: "sw doble" }), "Doble oportunidad"),
-      h("span", {}, "Porcentajes: modelo + casas promediados")));
+      h("span", {}, "Porcentajes: modelo + casas promediados"), h("span", {}, "🔹 Liga sin cuotas de casas: solo el modelo, más precaución")));
     zona.replaceChildren(...kids);
   };
   buscador.addEventListener("input", (e) => { estado.busca = e.target.value; pintar(); });

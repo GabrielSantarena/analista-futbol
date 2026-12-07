@@ -29,7 +29,9 @@ BASE = "https://www.football-data.co.uk"
 
 EUROPA = {
     "E0": ("Inglaterra", "Premier League"), "E1": ("Inglaterra", "Championship"),
-    "E2": ("Inglaterra", "League One"), "SC0": ("Escocia", "Premiership"),
+    "E2": ("Inglaterra", "League One"), "E3": ("Inglaterra", "League Two"), "EC": ("Inglaterra", "National League"),
+    "SC0": ("Escocia", "Premiership"), "SC1": ("Escocia", "Championship"), "SC2": ("Escocia", "League One"),
+    "SC3": ("Escocia", "League Two"),
     "SP1": ("España", "La Liga"), "SP2": ("España", "Segunda División"),
     "I1": ("Italia", "Serie A"), "I2": ("Italia", "Serie B"),
     "D1": ("Alemania", "Bundesliga"), "D2": ("Alemania", "2. Bundesliga"),
@@ -44,7 +46,16 @@ NUEVAS = {
     "RUS": "Rusia", "SWE": "Suecia", "SWZ": "Suiza",
 }
 # Ligas que football-data.co.uk NO tiene (sus archivos devuelven otra liga): se arman desde ESPN
-SOLO_ESPN = {"CHL": "Primera División", "COL": "Primera A"}
+SOLO_ESPN = {"CHL": "Primera División", "COL": "Primera A", "BOL": "División Profesional", "PER": "Liga 1",
+             "ECU": "LigaPro", "URU": "Primera División", "PAR": "Primera División", "VEN": "Liga FUTVE",
+             "CRC": "Primera División", "CZE": "Chance Liga", "KOR": "K League 1", "KSA": "Saudi Pro League",
+             "AUS": "A-League"}
+NUEVAS.update({"BOL": "Bolivia", "PER": "Perú", "ECU": "Ecuador", "URU": "Uruguay", "PAR": "Paraguay", "VEN": "Venezuela",
+               "CRC": "Costa Rica", "CZE": "República Checa", "KOR": "Corea del Sur", "KSA": "Arabia Saudita", "AUS": "Australia"})
+# País que tiene que venir en cada archivo "new/" de football-data (si no coincide, se descarta)
+PAIS_ESPERADO = {"ARG": "Argentina", "BRA": "Brazil", "MEX": "Mexico", "USA": "USA", "JPN": "Japan", "CHN": "China",
+                 "AUT": "Austria", "DNK": "Denmark", "FIN": "Finland", "IRL": "Ireland", "NOR": "Norway", "POL": "Poland",
+                 "ROU": "Romania", "RUS": "Russia", "SWE": "Sweden", "SWZ": "Switzerland"}
 # Nombre del país en los CSV de fixtures de ligas nuevas → código
 PAIS_A_CODIGO = {"Argentina": "ARG", "Brazil": "BRA", "Mexico": "MEX", "USA": "USA", "Chile": "CHL",
                  "Colombia": "COL", "Japan": "JPN", "China": "CHN", "Austria": "AUT", "Denmark": "DNK",
@@ -135,7 +146,10 @@ def descargar_nueva(codigo: str, desde: date | str = "2025-01-01", cliente: Clie
     """Partidos de una liga 'nueva' (todas sus temporadas en un archivo), desde una fecha."""
     cli = cliente or _cliente()
     texto = cli.get_texto(f"{BASE}/new/{codigo}.csv", usar_cache=False)
-    df = normalizar_nueva(_leer_csv(texto), codigo)
+    crudo = _leer_csv(texto)
+    if codigo in PAIS_ESPERADO and "Country" in crudo and len(crudo) and not crudo["Country"].astype(str).str.strip().eq(PAIS_ESPERADO[codigo]).all():
+        raise ValueError(f"{codigo}: el archivo trae otro país ({crudo['Country'].iloc[0]})")
+    df = normalizar_nueva(crudo, codigo)
     return df[df.fecha >= pd.Timestamp(desde)]
 
 

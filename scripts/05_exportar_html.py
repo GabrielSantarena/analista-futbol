@@ -151,6 +151,8 @@ def ligas():
     for cod, g in p.groupby("codigo"):
         actual = g[g.temporada == g.temporada.max()].sort_values("fecha")
         out["nombres"][cod] = f"{L.EUROPA[cod][1]} ({L.EUROPA[cod][0]})" if cod in L.EUROPA else L.NUEVAS.get(cod, cod)
+        if cod in L.SOLO_ESPN:  # sin cuotas de casas: solo el modelo, más precaución
+            out["nombres"][cod] = f"🔹 {out['nombres'][cod]}"
         out["partidos"][cod] = {"temporada": str(actual.temporada.iat[0]), **col(
             actual, ["fecha", "local", "visitante", "goles_local", "goles_visitante", "xg_local", "xg_visitante"]
             + [c for c in EXTRA_PARTIDO if c in actual and actual[c].notna().any()],
