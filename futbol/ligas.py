@@ -48,10 +48,10 @@ NUEVAS = {
 # Ligas que football-data.co.uk NO tiene (sus archivos devuelven otra liga): se arman desde ESPN
 SOLO_ESPN = {"CHL": "Primera División", "COL": "Primera A", "BOL": "División Profesional", "PER": "Liga 1",
              "ECU": "LigaPro", "URU": "Primera División", "PAR": "Primera División", "VEN": "Liga FUTVE",
-             "CRC": "Primera División", "CZE": "Chance Liga", "KOR": "K League 1", "KSA": "Saudi Pro League",
+             "CRC": "Primera División", "KSA": "Saudi Pro League",
              "AUS": "A-League"}
 NUEVAS.update({"BOL": "Bolivia", "PER": "Perú", "ECU": "Ecuador", "URU": "Uruguay", "PAR": "Paraguay", "VEN": "Venezuela",
-               "CRC": "Costa Rica", "CZE": "República Checa", "KOR": "Corea del Sur", "KSA": "Arabia Saudita", "AUS": "Australia"})
+               "CRC": "Costa Rica", "KSA": "Arabia Saudita", "AUS": "Australia"})
 # País que tiene que venir en cada archivo "new/" de football-data (si no coincide, se descarta)
 PAIS_ESPERADO = {"ARG": "Argentina", "BRA": "Brazil", "MEX": "Mexico", "USA": "USA", "JPN": "Japan", "CHN": "China",
                  "AUT": "Austria", "DNK": "Denmark", "FIN": "Finland", "IRL": "Ireland", "NOR": "Norway", "POL": "Poland",

@@ -25,8 +25,8 @@ from futbol.extraccion import configurar_logging  # noqa: E402
 
 POR_DEFECTO = ["ARG", "BRA", "CHL", "COL", "BOL", "PER", "ECU", "URU", "PAR", "VEN", "MEX", "USA", "CRC",
                "E0", "E1", "E2", "E3", "EC", "SC0", "SC1", "SC2", "SC3", "SP1", "SP2", "I1", "I2", "D1", "D2", "F1", "F2",
-               "N1", "P1", "B1", "T1", "G1", "AUT", "SWZ", "NOR", "SWE", "DNK", "FIN", "POL", "ROU", "IRL", "RUS", "CZE",
-               "JPN", "CHN", "KOR", "KSA", "AUS"]
+               "N1", "P1", "B1", "T1", "G1", "AUT", "SWZ", "NOR", "SWE", "DNK", "FIN", "POL", "ROU", "IRL", "RUS",
+               "JPN", "CHN", "KSA", "AUS"]
 SALIDA = Path("data/ligas")
 
 
