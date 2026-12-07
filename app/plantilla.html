@@ -173,6 +173,7 @@
   .peqt small { font-size: 9px; color: var(--muted); text-align: center; }
   .peqt .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .peqt .e { color: var(--muted); text-align: center; font: 11px "IBM Plex Mono", monospace; }
   .peqt .op { min-height: 30px; }
+  .arb { font-size: 12px; color: var(--fg); background: #0e1620; border: 1px solid #223146; border-radius: 8px; padding: 6px 8px; margin-bottom: 4px; }
   .jug { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; border-top: 1px solid #1a2533; padding-top: 8px; margin-top: 4px; }
   .jug small { font: 600 10px Inter, sans-serif; color: var(--muted); letter-spacing: .05em; }
   .jug i { font-style: normal; font: 600 12px "IBM Plex Mono", monospace; background: #2a2208; color: var(--ambar); border-radius: 6px; padding: 4px 7px; }
@@ -653,7 +654,14 @@ function mercados(p, pr) {
     fila("HÁNDICAP", 2, [o("hc:1:1.5", `${L_} −1,5`, p.p_hcp_corners_local_m15, `Córners ${L_} −1,5`), o("hc:1:2.5", `${L_} −2,5`, p.p_hcp_corners_local_m25, `Córners ${L_} −2,5`),
       o("hc:2:1.5", `${V_} −1,5`, p.p_hcp_corners_visitante_m15, `Córners ${V_} −1,5`), o("hc:2:2.5", `${V_} −2,5`, p.p_hcp_corners_visitante_m25, `Córners ${V_} −2,5`)]),
     eq("POR EQUIPO", [2.5, 3.5, 4.5, 5.5], "corners", [p.corners_local_esp, p.corners_visitante_esp], "ce", (n, x) => `Córners ${n} +${coma(x)}`)] });
-  if (p.p_tarjetas_35 != null || p.p_faltas_205 != null) tabs.push({ k: "tarjetas", t: "Tarjetas", aviso: "Tarjetas y faltas: orientativo, dependen mucho del árbitro.", filas: [
+  let arb = null;
+  if (p.arbitro) {
+    const f = p.arbitro_tarjetas_factor, n = p.arbitro_tarjetas_partidos;
+    arb = `Árbitro: ${p.arbitro}` + (n ? ` · en ${n} partidos sacó ${Math.abs(Math.round((f - 1) * 100))}% ${f >= 1 ? "más" : "menos"} tarjetas de lo esperado` +
+      (p.arbitro_en_uso || p.arbitro_faltas_en_uso ? ` (ya está en los porcentajes de ${[p.arbitro_en_uso ? "tarjetas" : null, p.arbitro_faltas_en_uso ? "faltas" : null].filter(Boolean).join(" y ")})`
+        : " (todavía no se usa: en esta liga no mejoró las predicciones)") : " · todavía sin historial");
+  }
+  if (p.p_tarjetas_35 != null || p.p_faltas_205 != null) tabs.push({ k: "tarjetas", t: "Tarjetas", cabecera: arb, aviso: "Tarjetas y faltas: orientativo, dependen mucho del árbitro.", filas: [
     fila(p.tarjetas_esp != null ? `TARJETAS · esp. ${num(p.tarjetas_esp, 1)}` : "TARJETAS", 3, [3.5, 4.5, 5.5].map((x) => o(`t:o:${x}`, `+${coma(x)}`, p[`p_tarjetas_${String(x).replace(".", "")}`], `Tarjetas +${coma(x)}`))),
     eq("TARJETAS POR EQUIPO", [0.5, 1.5, 2.5, 3.5], "tarjetas", [p.tarjetas_local_esp, p.tarjetas_visitante_esp], "te", (n, x) => `Tarjetas ${n} +${coma(x)}`),
     fila(p.faltas_esp != null ? `FALTAS · esp. ${num(p.faltas_esp, 0)}` : "FALTAS", 3, [20.5, 22.5, 24.5].map((x) => o(`f:o:${x}`, `+${coma(x)}`, p[`p_faltas_${String(x).replace(".", "")}`], `Faltas +${coma(x)}`))),
@@ -684,6 +692,7 @@ function panelMercados(p, pr) {
     h("div", { class: "tabs2" }, tabs.map((t) => h("button", { class: t === actual ? "on" : null,
       onclick: (e) => { e.stopPropagation(); estado.tabP[k] = t.k; render(); } }, t.aviso ? h("i", { class: "avt", title: "Datos aproximados" }, "⚠") : null, t.t))),
     actual.aviso ? h("div", { class: "aviso" }, h("i", {}, "⚠"), actual.aviso) : null,
+    actual.cabecera ? h("div", { class: "arb" }, "🟨 ", actual.cabecera) : null,
     ...cuerpo,
     ...(actual.nota || []).map((t) => h("p", { class: "note", style: { margin: 0 } }, t)),
     h("div", { class: "jug" }, h("small", {}, `TU JUGADA${elegidas.length ? ` (${elegidas.length})` : ""}`),
@@ -843,7 +852,7 @@ seccion("prode", "Prode", (root) => {
   const sel = h("select", { class: "pr-sel", "aria-label": "Liga", onchange: (e) => { estado.liga = e.target.value; estado.busca = ""; render(); } },
     [[TODAS, "Todas las ligas"], ...codigos.map((c) => [c, L.nombres[c]])].map(([v, t]) => h("option", { value: v, selected: v === estado.liga }, t)));
   root.append(h("div", { class: "pr-head" }, h("h1", { class: "pr-brand" }, "Prode"), sel));
-  const nota = h("p", { class: "note" }, `Horarios en hora argentina · datos de football-data.co.uk actualizados al ${fecha(L.actualizado)}.`);
+  const nota = h("p", { class: "note" }, `Horarios en hora argentina · datos de football-data.co.uk, ESPN, API-Football y Highlightly actualizados al ${fecha(L.actualizado)}.`);
 
   if (esTodas) {
     const modos = [["proximos", "Próximos"], ["resultados", "Resultados"], ["mias", "Mis jugadas"]];
@@ -1148,7 +1157,7 @@ function render() {
   const root = h("section", { "data-sec": true, id: "sec-" + sec.id });
   const y = scrollY;
   try { sec.render(root, render); } catch (e) { console.error(e); root.append(card(null, vacio("Error al dibujar esta sección: " + e.message))); }
-  main.replaceChildren(root, h("footer", {}, `Datos: ${[HAY_TORNEOS ? "StatsBomb Open Data" : null, L ? "football-data.co.uk" : null].filter(Boolean).join(" y ")} · generado el ${fecha(DATA.generado)} · Proyecto de Gabriel Santarena`));
+  main.replaceChildren(root, h("footer", {}, `Datos: ${[HAY_TORNEOS ? "StatsBomb Open Data" : null, L ? "football-data.co.uk, ESPN, API-Football y Highlightly" : null].filter(Boolean).join(" · ")} · generado el ${fecha(DATA.generado)} · Proyecto de Gabriel Santarena`));
   try { scrollTo({ top: y }); } catch (e) { /* visor sin scroll */ }
 }
 addEventListener("hashchange", () => { const id = location.hash.slice(1); if (id && id !== actual) ir(id); });

@@ -43,6 +43,8 @@ NUEVAS = {
     "FIN": "Finlandia", "IRL": "Irlanda", "NOR": "Noruega", "POL": "Polonia", "ROU": "Rumania",
     "RUS": "Rusia", "SWE": "Suecia", "SWZ": "Suiza",
 }
+# Ligas que football-data.co.uk NO tiene (sus archivos devuelven otra liga): se arman desde ESPN
+SOLO_ESPN = {"CHL": "Primera División", "COL": "Primera A"}
 # Nombre del país en los CSV de fixtures de ligas nuevas → código
 PAIS_A_CODIGO = {"Argentina": "ARG", "Brazil": "BRA", "Mexico": "MEX", "USA": "USA", "Chile": "CHL",
                  "Colombia": "COL", "Japan": "JPN", "China": "CHN", "Austria": "AUT", "Denmark": "DNK",
@@ -53,7 +55,7 @@ COLUMNAS = ["codigo", "pais", "liga", "temporada", "fecha", "local", "visitante"
             "xg_local", "xg_visitante", "tiros_local", "tiros_visitante", "al_arco_local", "al_arco_visitante",
             "cuota_local", "cuota_empate", "cuota_visitante",
             "corners_local", "corners_visitante", "amarillas_local", "amarillas_visitante", "rojas_local", "rojas_visitante",
-            "ht_goles_local", "ht_goles_visitante", "faltas_local", "faltas_visitante"]
+            "ht_goles_local", "ht_goles_visitante", "faltas_local", "faltas_visitante", "arbitro"]
 
 
 def temporada_europea(hoy: date | None = None) -> str:
@@ -92,6 +94,7 @@ def normalizar_europa(df: pd.DataFrame, div: str, temporada: str) -> pd.DataFram
         "rojas_local": _num(df, "HR"), "rojas_visitante": _num(df, "AR"),
         "ht_goles_local": _num(df, "HTHG"), "ht_goles_visitante": _num(df, "HTAG"),
         "faltas_local": _num(df, "HF"), "faltas_visitante": _num(df, "AF"),
+        "arbitro": df["Referee"].astype(str).str.strip().replace({"nan": None, "": None}) if "Referee" in df else None,
     })
     return out.dropna(subset=["fecha", "goles_local", "goles_visitante"])
 
@@ -118,6 +121,14 @@ def descargar_europa(div: str, temporada: str | None = None, cliente: ClienteHTT
     actual = temporada == temporada_europea()
     texto = cli.get_texto(f"{BASE}/mmz4281/{temporada}/{div}.csv", usar_cache=not actual)
     return normalizar_europa(_leer_csv(texto), div, temporada)[COLUMNAS]
+
+
+def desde_espn(espn: pd.DataFrame, codigo: str) -> pd.DataFrame:
+    """Partidos de una liga a partir de lo bajado de ESPN (scripts/07_espn.py)."""
+    e = espn[espn.codigo == codigo].copy()
+    e["fecha"] = pd.to_datetime(e.fecha)
+    e["pais"], e["liga"], e["temporada"] = NUEVAS.get(codigo, codigo), SOLO_ESPN.get(codigo, codigo), e.fecha.dt.year.astype(str)
+    return e.reindex(columns=COLUMNAS).dropna(subset=["fecha", "goles_local", "goles_visitante"])
 
 
 def descargar_nueva(codigo: str, desde: date | str = "2025-01-01", cliente: ClienteHTTP | None = None) -> pd.DataFrame:
@@ -435,38 +446,84 @@ def _norm_equipo(t: str) -> str:
     return " ".join(t.split())
 
 
-def agregar_estadisticas_api(partidos: pd.DataFrame, api: pd.DataFrame) -> pd.DataFrame:
-    """Completa córners/tarjetas/remates de los partidos que no los traen, con lo recolectado de API-Football.
+def clave_arbitro(nombre) -> str | None:
+    """Misma clave para el mismo árbitro en todas las fuentes: 'M Oliver', 'Michael Oliver' y 'Oliver, Michael' → 'm oliver'."""
+    import unicodedata
+    if nombre is None or (isinstance(nombre, float) and np.isnan(nombre)):
+        return None
+    t = unicodedata.normalize("NFD", str(nombre)).encode("ascii", "ignore").decode().lower().strip()
+    t = t.split("(")[0].strip()
+    if "," in t:
+        ap, no = t.split(",", 1)
+        t = f"{no.strip()} {ap.strip()}"
+    partes = [x for x in t.replace(".", " ").split() if x]
+    if not partes:
+        return None
+    return partes[-1] if len(partes) == 1 else f"{partes[0][0]} {partes[-1]}"
+
+
+def _emparejar(p: pd.DataFrame, r, con_marcador: bool = True):
+    """Índice del partido de `p` que corresponde a la fila `r` de otra fuente (o None)."""
+    from difflib import SequenceMatcher
+    c = p[(p.codigo == r.codigo) & ((p.fecha - r.fecha).abs() <= pd.Timedelta(days=1))]
+    if con_marcador:
+        c = c[(c.goles_local == r.goles_local) & (c.goles_visitante == r.goles_visitante)]
+    if not len(c):
+        return None
+    nl, nv = _norm_equipo(r.local), _norm_equipo(r.visitante)
+    puntaje = c.apply(lambda x: SequenceMatcher(None, _norm_equipo(x.local), nl).ratio()
+                      + SequenceMatcher(None, _norm_equipo(x.visitante), nv).ratio(), axis=1)
+    if puntaje.max() < (1.0 if con_marcador else 1.3):  # muy distintos: mejor no adivinar
+        return None
+    return puntaje.idxmax()
+
+
+def agregar_estadisticas_api(partidos: pd.DataFrame, api: pd.DataFrame, fuente: str = "API-Football") -> pd.DataFrame:
+    """Completa lo que les falta a los partidos (córners, tarjetas, faltas, remates, xG, árbitro) con otra fuente.
 
     Los nombres de equipos no coinciden entre fuentes, así que se emparejan por liga, fecha (±1 día) y
-    marcador, eligiendo el par de nombres más parecido.
+    marcador, eligiendo el par de nombres más parecido. Nunca pisa un dato que ya está.
     """
-    from difflib import SequenceMatcher
     if api is None or not len(api):
         return partidos
     p = partidos.copy()
     api = api.copy()
     api["fecha"] = pd.to_datetime(api.fecha)
-    sim = lambda a, b: SequenceMatcher(None, _norm_equipo(a), _norm_equipo(b)).ratio()
-    cols = [c for c in api.columns if c.endswith(("_local", "_visitante")) and not c.startswith("goles")]
+    for c in ("goles_local", "goles_visitante"):
+        api[c] = pd.to_numeric(api[c], errors="coerce")
+    api = api.dropna(subset=["goles_local", "goles_visitante"])
+    cols = [c for c in api.columns if (c.endswith(("_local", "_visitante")) and not c.startswith("goles")) or c == "arbitro"]
+    for c in cols:
+        if c not in p.columns:
+            p[c] = None if c == "arbitro" else np.nan
+    if "arbitro" in p.columns:
+        p["arbitro"] = p["arbitro"].astype(object)
     usados = 0
-    for cod, g in api.groupby("codigo"):
-        cand = p[(p.codigo == cod)]
-        for _, r in g.iterrows():
-            c = cand[(cand.fecha - r.fecha).abs() <= pd.Timedelta(days=1)]
-            c = c[(c.goles_local == r.goles_local) & (c.goles_visitante == r.goles_visitante)]
-            if not len(c):
-                continue
-            puntaje = c.apply(lambda x: sim(x.local, r.local) + sim(x.visitante, r.visitante), axis=1)
-            if puntaje.max() < 1.0:  # muy distintos: mejor no adivinar
-                continue
-            i = puntaje.idxmax()
-            for col in cols:
-                if col in p.columns and pd.isna(p.at[i, col]) and pd.notna(r[col]):
-                    p.at[i, col] = r[col]
-            usados += 1
-    logging.getLogger(__name__).info("Estadísticas de API-Football agregadas a %d partidos", usados)
+    for _, r in api[api.codigo.isin(p.codigo.unique())].iterrows():
+        i = _emparejar(p, r)
+        if i is None:
+            continue
+        for col in cols:
+            if pd.isna(p.at[i, col]) and pd.notna(r[col]):
+                p.at[i, col] = r[col] if col == "arbitro" else float(r[col])
+        usados += 1
+    logging.getLogger(__name__).info("%s: datos agregados a %d partidos", fuente, usados)
     return p
+
+
+def asignar_arbitro(proximos: pd.DataFrame, arbitros: pd.DataFrame) -> pd.DataFrame:
+    """Pone el árbitro designado a los próximos partidos (sin marcador: por liga, fecha y nombres)."""
+    px = proximos.copy()
+    px["arbitro"] = px.get("arbitro", pd.Series(None, index=px.index, dtype=object))
+    if arbitros is None or not len(arbitros):
+        return px
+    a = arbitros.dropna(subset=["arbitro"]).copy()
+    a["fecha"] = pd.to_datetime(a.fecha)
+    for _, r in a.iterrows():
+        i = _emparejar(px, r, con_marcador=False)
+        if i is not None and pd.isna(px.at[i, "arbitro"]):
+            px.at[i, "arbitro"] = r.arbitro
+    return px
 
 
 # ----------------------------------------------------------------------------------------------
@@ -497,9 +554,11 @@ class ModeloEstadisticas:
     tarjetas varían más que los goles.
     """
 
-    def __init__(self, vida_media_dias: float = 120, previa: float = 6):
+    def __init__(self, vida_media_dias: float = 120, previa: float = 6, usar_arbitro: bool = True, previa_arbitro: float = 10):
         self.vida_media = vida_media_dias
         self.previa = previa
+        self.usar_arbitro = usar_arbitro
+        self.previa_arbitro = previa_arbitro  # partidos "neutros" que se suman a cada árbitro (prudencia)
 
     def fit(self, partidos: pd.DataFrame, hasta: pd.Timestamp | None = None):
         p = partidos.reindex(columns=list(dict.fromkeys([*partidos.columns, *COLUMNAS])))
@@ -526,14 +585,33 @@ class ModeloEstadisticas:
             ev = mv * self.f_[nombre].reindex(q.visitante).to_numpy() * self.c_[nombre].reindex(q.local).to_numpy()
             tot, esp = sl + sv, el + ev
             self.disp_[nombre] = float(np.clip(np.average((tot - esp) ** 2, weights=w) / np.average(esp, weights=w), 1.0, 3.0))
+            # Árbitro: cuánto se aparta lo que pasó en sus partidos de lo esperado por los equipos
+            if nombre in ("tarjetas", "faltas") and self.usar_arbitro and "arbitro" in q:
+                d = pd.DataFrame({"arb": q.arbitro.map(clave_arbitro).to_numpy(), "obs": tot * w, "esp": esp * w, "n": w}).dropna(subset=["arb"])
+                d = d[d.arb.astype(str).str.strip().ne("")]
+                if len(d):
+                    g2 = d.groupby("arb")[["obs", "esp", "n"]].sum()
+                    m = float(np.average(esp, weights=w))
+                    k = self.previa_arbitro * w.mean()
+                    self.arb_ = getattr(self, "arb_", {})
+                    self.arb_[nombre] = pd.DataFrame({"factor": (g2.obs + k * m) / (g2.esp + k * m), "partidos": d.groupby("arb").size()})
         return self
 
-    def esperado(self, nombre: str, local: str, visitante: str) -> tuple[float, float] | None:
+    def factor_arbitro(self, nombre: str, arbitro) -> tuple[float, int]:
+        t = getattr(self, "arb_", {}).get(nombre)
+        k = clave_arbitro(arbitro)
+        if t is None or k is None or k not in t.index:
+            return 1.0, 0
+        return float(t.at[k, "factor"]), int(t.at[k, "partidos"])
+
+    def esperado(self, nombre: str, local: str, visitante: str, arbitro=None) -> tuple[float, float] | None:
         if nombre not in self.media_:
             return None
         ml, mv = self.media_[nombre]
         f, c = self.f_[nombre], self.c_[nombre]
-        return (ml * f.get(local, 1.0) * c.get(visitante, 1.0), mv * f.get(visitante, 1.0) * c.get(local, 1.0))
+        usar = self.usar_arbitro if isinstance(self.usar_arbitro, bool) else nombre in self.usar_arbitro
+        fa = self.factor_arbitro(nombre, arbitro)[0] if usar else 1.0
+        return (ml * f.get(local, 1.0) * c.get(visitante, 1.0) * fa, mv * f.get(visitante, 1.0) * c.get(local, 1.0) * fa)
 
     def _pmf(self, nombre: str, media: float, k: np.ndarray) -> np.ndarray:
         r = self.disp_[nombre]
@@ -552,8 +630,14 @@ class ModeloEstadisticas:
         return {f"p_{nombre}_{lado}_{str(x).replace('.', '')}": round(self._p_mas_de(nombre, media, x), 3)
                 for lado, media in (("local", e[0]), ("visitante", e[1])) for x in lineas}
 
-    def predecir(self, local: str, visitante: str) -> dict:
+    def predecir(self, local: str, visitante: str, arbitro=None) -> dict:
         out = {}
+        if arbitro is not None and not (isinstance(arbitro, float) and np.isnan(arbitro)):
+            out["arbitro"] = arbitro
+            for n in ("tarjetas", "faltas"):
+                fa, np_ = self.factor_arbitro(n, arbitro)
+                if np_:
+                    out[f"arbitro_{n}_factor"], out[f"arbitro_{n}_partidos"] = round(fa, 3), np_
         e = self.esperado("corners", local, visitante)
         if e:
             t = e[0] + e[1]
@@ -574,13 +658,13 @@ class ModeloEstadisticas:
                 c = str(h).replace(".", "")
                 out[f"p_hcp_corners_local_m{c}"] = round(float(mm[d > h].sum()), 3)
                 out[f"p_hcp_corners_visitante_m{c}"] = round(float(mm[-d > h].sum()), 3)
-        e = self.esperado("tarjetas", local, visitante)
+        e = self.esperado("tarjetas", local, visitante, arbitro)
         if e:
             t = e[0] + e[1]
             out.update({"tarjetas_local_esp": round(e[0], 2), "tarjetas_visitante_esp": round(e[1], 2), "tarjetas_esp": round(t, 2),
                         **{f"p_tarjetas_{str(x).replace('.', '')}": round(self._p_mas_de("tarjetas", t, x), 3) for x in (2.5, 3.5, 4.5, 5.5)}})
             out.update(self._por_equipo("tarjetas", e, (0.5, 1.5, 2.5, 3.5)))
-        e = self.esperado("faltas", local, visitante)
+        e = self.esperado("faltas", local, visitante, arbitro)
         if e:
             t = e[0] + e[1]
             out.update({"faltas_local_esp": round(e[0], 1), "faltas_visitante_esp": round(e[1], 1), "faltas_esp": round(t, 1),
@@ -635,7 +719,15 @@ def predecir_partidos(modelo: ModeloPoisson, proximos: pd.DataFrame, stats: Mode
                          "cuota_local": cuotas[0], "cuota_empate": cuotas[1], "cuota_visitante": cuotas[2]})
         fila.update(pr.extra)
         if stats is not None:
-            fila.update(stats.predecir(r.local, r.visitante))
+            arb = getattr(r, "arbitro", None)
+            fila.update(stats.predecir(r.local, r.visitante, arb))
+            if arb is not None and getattr(stats, "arb_", None) and stats.usar_arbitro is True:  # para medir si el árbitro ayuda
+                stats.usar_arbitro = False
+                sin = stats.predecir(r.local, r.visitante)
+                stats.usar_arbitro = True
+                for k in ("p_tarjetas_45", "p_faltas_225"):
+                    if k in sin:
+                        fila[k + "_sinarb"] = sin[k]
         filas.append(fila)
     return pd.DataFrame(filas)
 
@@ -657,7 +749,7 @@ def backtest(partidos: pd.DataFrame, desde: pd.Timestamp | None = None, cada_dia
             m = ModeloPoisson(**kw).fit(historia, hasta=corte)
             st = ModeloEstadisticas().fit(historia, hasta=corte)
             pr = predecir_partidos(m, semana, st)
-            for c in ("corners", "tarjetas"):
+            for c in ("corners", "tarjetas", "faltas"):
                 if f"{c}_esp" in pr:
                     a, b = _stat(semana.reindex(columns=list(dict.fromkeys([*semana.columns, *COLUMNAS]))), c)
                     pr[f"{c}_real"] = (a + b).values
@@ -680,7 +772,7 @@ def evaluar_backtest(bt: pd.DataFrame) -> dict:
            "acierto_1x2": round(float((bt["1x2"] == bt.resultado).mean()), 3),
            "acierto_doble": round(float(bt.apply(lambda r: r.resultado in r.doble, axis=1).mean()), 3),
            "brier_modelo": round(float(((pm - y) ** 2).sum(axis=1).mean()), 4)}
-    if "mercado_local" in bt:
+    if "mercado_local" in bt and bt.mercado_local.notna().any():
         ok = bt.mercado_local.notna()
         pk = bt.loc[ok, ["mercado_local", "mercado_empate", "mercado_visitante"]].to_numpy()
         favorito = np.array(["1", "X", "2"])[pk.argmax(axis=1)]
@@ -695,6 +787,14 @@ def evaluar_backtest(bt: pd.DataFrame) -> dict:
                     "acierto_doble_combinado": round(float(np.mean([r in d for r, d in zip(res, dobles)])), 3),
                     "brier_combinado": round(float(((pc - y[ok.to_numpy()]) ** 2).sum(axis=1).mean()), 4)})
     # Córners (+9,5) y tarjetas (+4,5): acierto eligiendo el lado más probable
+    for c, col, linea in (("tarjetas", "p_tarjetas_45", 4.5), ("faltas", "p_faltas_225", 22.5)):
+        if f"{col}_sinarb" in bt and f"{c}_real" in bt:
+            d = bt[[col, f"{col}_sinarb", f"{c}_real"]].dropna()
+            if len(d) >= 20:
+                real = (d[f"{c}_real"] > linea).to_numpy()
+                out.update({f"arbitro_{c}_partidos": int(len(d)),
+                            f"arbitro_{c}_brier_con": round(float(((d[col].to_numpy() - real) ** 2).mean()), 4),
+                            f"arbitro_{c}_brier_sin": round(float(((d[f"{col}_sinarb"].to_numpy() - real) ** 2).mean()), 4)})
     for c, col in (("corners", "p_corners_95"), ("tarjetas", "p_tarjetas_45")):
         if col in bt and f"{c}_real" in bt:
             d = bt[[col, f"{c}_real"]].dropna()

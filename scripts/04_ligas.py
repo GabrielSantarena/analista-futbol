@@ -49,6 +49,13 @@ def main():
             if c in L.EUROPA:
                 # Temporada actual + anterior (la anterior pesa poco por el decaimiento, pero ayuda al arranque)
                 df = pd.concat([L.descargar_europa(c, temporada_anterior(temp)), L.descargar_europa(c, temp)])
+            elif c in L.SOLO_ESPN:
+                f = Path("data/apifootball/espn.csv")
+                if not f.exists():
+                    log.warning("%s: todavía no hay datos de ESPN", c)
+                    continue
+                df = L.desde_espn(pd.read_csv(f), c)
+                df = df[df.fecha >= pd.Timestamp(date.today() - timedelta(days=550))]
             elif c in L.NUEVAS:
                 df = L.descargar_nueva(c, desde=date.today() - timedelta(days=550))
             else:
@@ -62,16 +69,30 @@ def main():
         sys.exit("No se bajó ninguna liga. Revisá la conexión o data/errores_extraccion.log")
     partidos = pd.concat(partidos, ignore_index=True)
     # Córners, tarjetas y remates de las ligas de América (los junta scripts/06_recolectar_api.py día a día)
-    api = Path("data/apifootball/estadisticas.csv")
-    if api.exists():
-        partidos = L.agregar_estadisticas_api(partidos.reindex(columns=list(dict.fromkeys([*partidos.columns, *L.COLUMNAS]))),
-                                              pd.read_csv(api))
+    # Datos extra que se juntan día a día (ver .github/workflows/recolectar.yml): estadísticas de América
+    # (API-Football, ESPN, Highlightly), xG y árbitro. Cada fuente completa lo que falta, sin pisar.
+    extra = Path("data/apifootball")
+    partidos = partidos.reindex(columns=list(dict.fromkeys([*partidos.columns, *L.COLUMNAS])))
+    for archivo, fuente in (("estadisticas.csv", "API-Football"), ("highlightly.csv", "Highlightly"), ("espn.csv", "ESPN")):
+        if (extra / archivo).exists():
+            partidos = L.agregar_estadisticas_api(partidos, pd.read_csv(extra / archivo), fuente)
+    arbitros = pd.read_csv(extra / "arbitros.csv") if (extra / "arbitros.csv").exists() else pd.DataFrame()
+    if len(arbitros):
+        jugados = arbitros[arbitros.estado.isin(["FT", "AET", "PEN"])][["codigo", "fecha", "local", "visitante", "goles_local", "goles_visitante", "arbitro"]]
+        partidos = L.agregar_estadisticas_api(partidos, jugados, "Árbitros")
     partidos.to_parquet(SALIDA / "partidos.parquet", index=False)
 
     proximos = L.descargar_proximos()
+    fpx = Path("data/apifootball/espn_proximos.csv")
+    if fpx.exists():  # próximos de las ligas que solo están en ESPN (sin cuotas)
+        ep = pd.read_csv(fpx, parse_dates=["fecha", "inicio"])
+        ep = ep[ep.codigo.isin(list(L.SOLO_ESPN))]
+        proximos = pd.concat([proximos, ep], ignore_index=True).sort_values("inicio").reset_index(drop=True)
     # Solo los que todavía no empezaron (hora argentina), con 3 h de margen por si la fuente se atrasa
     ahora_ar = pd.Timestamp.now(tz="America/Argentina/Buenos_Aires").tz_localize(None)
     proximos = proximos[proximos.codigo.isin(codigos) & (proximos.inicio >= ahora_ar - pd.Timedelta(hours=3))]
+    if len(arbitros) and len(proximos):
+        proximos = L.asignar_arbitro(proximos.reset_index(drop=True), arbitros)
 
     predicciones, rankings, metricas, backtests = [], [], {}, []
     for c, p in partidos.groupby("codigo"):
@@ -84,11 +105,6 @@ def main():
             r = r.merge(rs, on="equipo", how="left")
         r.insert(0, "codigo", c)
         rankings.append(r)
-        px = proximos[proximos.codigo == c]
-        if len(px):
-            pr = L.predecir_partidos(modelo, px, stats)
-            pr.insert(0, "codigo", c)
-            predicciones.append(pr)
         if not args.sin_backtest:
             ultima = p[p.temporada == p.temporada.max()]
             desde = ultima.fecha.min() + pd.Timedelta(days=21)
@@ -98,6 +114,18 @@ def main():
                 backtests.append(bt)
                 metricas[c] = L.evaluar_backtest(bt)
                 log.info("%s backtest: %s", c, metricas[c])
+        # El árbitro solo cambia las predicciones si en el backtest de esta liga mejoró las tarjetas
+        m = metricas.get(c, {})
+        stats.usar_arbitro = {n for n in ("tarjetas", "faltas") if m.get(f"arbitro_{n}_brier_con", 9) < m.get(f"arbitro_{n}_brier_sin", 0)}
+        if c in metricas:
+            metricas[c]["arbitro_en_uso"] = sorted(stats.usar_arbitro)
+        px = proximos[proximos.codigo == c]
+        if len(px):
+            pr = L.predecir_partidos(modelo, px, stats)
+            pr.insert(0, "codigo", c)
+            pr["arbitro_en_uso"] = "tarjetas" in stats.usar_arbitro
+            pr["arbitro_faltas_en_uso"] = "faltas" in stats.usar_arbitro
+            predicciones.append(pr)
 
     pd.concat(rankings).to_parquet(SALIDA / "ranking.parquet", index=False)
     (pd.concat(predicciones) if predicciones else pd.DataFrame()).to_parquet(SALIDA / "predicciones.parquet", index=False)
