@@ -179,10 +179,11 @@ def ligas():
                 extra = [c for c in pc.columns if c.startswith(("p_corners", "p_tarjetas", "p_tiros", "p_al_arco", "p_mas_corners", "corners_", "tarjetas_", "tiros_", "al_arco_",
                                                                "p_local_1", "p_local_2", "p_local_3", "p_visitante_1", "p_visitante_2", "p_visitante_3", "goles_esp_",
                                                                "p_dif_", "p_hcp_", "p_tot_", "p_1_", "p_2_", "p_1x_", "p_x2_", "p_ht", "p_gol_ambos",
-                                                               "p_faltas", "faltas_", "cuota_"))
+                                                               "p_faltas", "faltas_", "cuota_", "arbitro"))
+                         and not c.endswith("_sinarb")
                          and pc[c].notna().any()]
                 if extra:
-                    out["pred"][cod].update(col(pc, extra, {c: 3 for c in extra}))
+                    out["pred"][cod].update(col(pc, extra, {c: 3 for c in extra if c != "arbitro"}))
         r = rk[(rk.codigo == cod) & rk.equipo.isin(set(actual.local) | set(actual.visitante))]
         extra = [c for c in r.columns if c.endswith(("_favor", "_contra")) and r[c].notna().any()]
         out["ranking"][cod] = col(r, ["equipo", "ataque", "defensa", "balance", *extra], {"ataque": 2, "defensa": 2, "balance": 2, **{c: 2 for c in extra}})
