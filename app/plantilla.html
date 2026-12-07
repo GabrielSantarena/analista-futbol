@@ -141,6 +141,9 @@
   .tujugada button.on { background: var(--ambar); color: #1a1200; border-color: var(--ambar); }
   .rrow { display: grid; grid-template-columns: minmax(0, 1fr) 64px 64px; gap: 8px; align-items: center; padding: 8px 4px; border-bottom: 1px solid #1a2533; }
   .rrow .eq b { display: flex; gap: 6px; align-items: baseline; white-space: normal; flex-wrap: wrap; font-size: 14px; }
+  .hora .est { display: block; font-size: 10px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .hora .est.vivo { color: #ff6b6b; }
+  .hora .marc { display: block; font-style: normal; color: var(--ambar); }
   .score { font: 600 14px "IBM Plex Mono", monospace; color: var(--ambar); font-style: normal; } .score.vs { color: var(--muted); }
   .rr { text-align: center; border-radius: 8px; padding: 4px 0; background: var(--panel); font: 600 13px "IBM Plex Mono", monospace; }
   .rr small { display: block; font: 500 9px Inter, sans-serif; color: var(--muted); letter-spacing: .06em; }
@@ -689,7 +692,7 @@ function panelMercados(p, pr) {
   const actual = tabs.find((t) => t.k === estado.tabP[k]) || tabs[0];
   const sel = (jugadas()[claveJ(p)] || {}).sel || {};
   const boton = (op) => op ? h("button", { class: "op" + (op.v >= 0.7 ? " alto" : "") + (sel[op.id] ? " sel" : ""), title: op.lbl,
-    onclick: (e) => { e.stopPropagation(); marcarOpcion(p, op); render(); } },
+    onclick: (e) => { e.stopPropagation(); if (empezo(p)) return; marcarOpcion(p, op); render(); } },
     op.t ? h("span", {}, op.t) : null, h("b", {}, Math.round(op.v * 100))) : h("span", {});
   const cuerpo = actual.filas.map((f) => f.ops
     ? h("div", { class: "mk2" }, h("small", {}, f.t), h("div", { class: "ops", style: { gridTemplateColumns: `repeat(${f.cols}, minmax(0, 1fr))` } }, ...f.ops.map(boton)))
@@ -706,7 +709,8 @@ function panelMercados(p, pr) {
     ...cuerpo,
     ...(actual.nota || []).map((t) => h("p", { class: "note", style: { margin: 0 } }, t)),
     h("div", { class: "jug" }, h("small", {}, `TU JUGADA${elegidas.length ? ` (${elegidas.length})` : ""}`),
-      elegidas.length ? elegidas.map((t) => h("i", {}, t)) : h("span", { class: "vacia" }, "Tocá un porcentaje para sumarlo")));
+      elegidas.length ? elegidas.map((t) => h("i", {}, t)) : h("span", { class: "vacia" }, empezo(p) ? "Ya empezó: no se puede sumar" : "Tocá un porcentaje para sumarlo")),
+    empezo(p) ? h("p", { class: "note", style: { margin: 0 } }, "Los porcentajes son de antes del partido: no cambian con el marcador.") : null);
 }
 
 function cajas(pr) {
@@ -721,7 +725,7 @@ function filaPartido(p, conLiga) {
   if (!abierto) {
     const tag = [liga, pr.conf === "baja" ? "parejo" : null].filter(Boolean).join(" · ");
     return h("button", { class: "prow", onclick: toggle, "aria-expanded": "false", title: "Tocá para ver el detalle" },
-      h("span", { class: "hora" }, p.hora || "—"),
+      celdaHora(p),
       h("span", { class: "eq" }, tag || mia ? h("small", {}, tag, mia ? h("i", { class: "mia" }, `tu jugada: ${Object.keys(mia.sel).length}`) : null) : null,
         h("b", {}, p.local), h("span", { class: "vis" }, p.visitante)), ...cajas(pr));
   }
@@ -729,7 +733,7 @@ function filaPartido(p, conLiga) {
   const fila3 = (a, b, c) => [a, b, c].map(([t, v]) => h("span", {}, pct(v)));
   return h("article", { class: "pabierto" },
     h("button", { class: "ptop", onclick: toggle, "aria-expanded": "true", title: "Tocá para cerrar" },
-      h("span", { class: "hora" }, p.hora || "—"),
+      celdaHora(p),
       h("span", { class: "eq" }, h("small", {}, [liga, `confianza ${pr.conf}`].filter(Boolean).join(" · ")), h("b", {}, p.local), h("span", {}, p.visitante)),
       h("span", { class: "big" }, h("strong", {}, pct(pr.pPick)), h("small", {}, texto))),
     h("div", { class: "barra" }, h("i", { style: { width: pct(pr.p[0]), background: "var(--verde)" } }),
@@ -747,11 +751,68 @@ const claveP = (p) => `${p.codigo}|${p.fecha}|${p.local}|${p.visitante}`;
 const fechaInicio = (p) => { const t = String(p.inicio || p.fecha); const [d, hm = "23:59"] = t.split("T"); const [y, m, dd] = d.split("-").map(Number);
   const [H, M] = hm.split(":").map(Number); return new Date(y, m - 1, dd, H || 0, M || 0); };
 
+// ---- Marcadores en vivo (ESPN, se piden desde el navegador) ----
+const ESPN_LIGA = { ARG: "arg.1", BRA: "bra.1", MEX: "mex.1", CHL: "chi.1", COL: "col.1", USA: "usa.1", BOL: "bol.1", PER: "per.1", ECU: "ecu.1",
+  URU: "uru.1", PAR: "par.1", VEN: "ven.1", CRC: "crc.1", KSA: "ksa.1", AUS: "aus.1", E0: "eng.1", E1: "eng.2", E2: "eng.3", E3: "eng.4", EC: "eng.5",
+  SC0: "sco.1", SC1: "sco.2", SC2: "sco.3", SC3: "sco.4", SP1: "esp.1", SP2: "esp.2", I1: "ita.1", I2: "ita.2", D1: "ger.1", D2: "ger.2", F1: "fra.1",
+  F2: "fra.2", N1: "ned.1", P1: "por.1", B1: "bel.1", T1: "tur.1", G1: "gre.1", AUT: "aut.1", SWZ: "sui.1", NOR: "nor.1", SWE: "swe.1", DNK: "den.1",
+  FIN: "fin.1", ROU: "rou.1", IRL: "irl.1", RUS: "rus.1", JPN: "jpn.1", CHN: "chn.1" };
+const vivo = {}, pedidoVivo = {};
+let seguirVivo = null;
+const empezo = (p) => fechaInicio(p) <= new Date();
+const palabras = (n) => sinAcentos(n).replace(/[^a-z0-9 ]/g, " ").split(" ").filter((w) => w && !["fc", "cf", "sc", "ac", "cd", "club", "de", "atletico", "atl", "deportivo"].includes(w)).join(" ");
+function parecido(a, b) {
+  a = palabras(a); b = palabras(b);
+  if (!a || !b) return 0;
+  if (a === b) return 1;
+  if (a.includes(b) || b.includes(a)) return 0.85;
+  const pares = (t) => Array.from({ length: t.length - 1 }, (_, i) => t.slice(i, i + 2));
+  const x = pares(a), y = pares(b); let n = 0;
+  for (const q of x) { const i = y.indexOf(q); if (i >= 0) { n++; y.splice(i, 1); } }
+  return 2 * n / (x.length + pares(b).length || 1);
+}
+// ESPN agrupa los partidos por el día de la costa este de EE.UU.
+const diaEspn = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(d).replace(/-/g, "");
+async function pedirVivo(partidos) {
+  const grupos = {};
+  for (const p of partidos) if (ESPN_LIGA[p.codigo] && vivo[claveP(p)]?.estado !== "post") (grupos[`${ESPN_LIGA[p.codigo]}|${diaEspn(fechaInicio(p))}`] ||= []).push(p);
+  let cambio = false;
+  await Promise.all(Object.entries(grupos).map(async ([k, ps]) => {
+    if (Date.now() - (pedidoVivo[k] || 0) < 45000) return;
+    pedidoVivo[k] = Date.now();
+    const [liga, dia] = k.split("|");
+    try {
+      const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${liga}/scoreboard?dates=${dia}`);
+      if (!r.ok) return;
+      const eventos = (await r.json()).events || [];
+      for (const p of ps) {
+        let mejor = null, puntos = 1.0;
+        for (const ev of eventos) {
+          if (Math.abs(new Date(ev.date) - fechaInicio(p)) > 100 * 60000) continue;
+          const c = ev.competitions[0].competitors, l = c.find((x) => x.homeAway === "home"), v = c.find((x) => x.homeAway === "away");
+          const s_ = parecido(p.local, l.team.displayName) + parecido(p.visitante, v.team.displayName);
+          if (s_ >= puntos) { puntos = s_; mejor = { estado: ev.status.type.state, reloj: ev.status.type.shortDetail === "HT" ? "ET" : ev.status.displayClock, gl: l.score, gv: v.score }; }
+        }
+        if (mejor && mejor.estado !== "pre" && JSON.stringify(vivo[claveP(p)]) !== JSON.stringify(mejor)) { vivo[claveP(p)] = mejor; cambio = true; }
+      }
+    } catch (e) { /* sin conexión: se muestra solo la hora */ }
+  }));
+  if (cambio && seguirVivo) seguirVivo.repintar();
+}
+setInterval(() => { if (!document.hidden && seguirVivo) pedirVivo(seguirVivo.partidos.filter(empezo)); }, 60000);
+// Columna de la hora: si ya empezó, minuto y marcador
+function celdaHora(p) {
+  if (!empezo(p)) return h("span", { class: "hora" }, p.hora || "—");
+  const v = vivo[claveP(p)];
+  if (!v) return h("span", { class: "hora" }, p.hora || "—", h("small", { class: "est" }, "empezó"));
+  return h("span", { class: "hora" }, h("em", { class: "marc" }, `${v.gl}-${v.gv}`),
+    h("small", { class: "est" + (v.estado === "in" ? " vivo" : "") }, v.estado === "post" ? "final" : v.reloj === "ET" ? "● entret." : `● ${v.reloj}`));
+}
+
 function vistaProximos(root, todosConJugados, conLiga) {
-  // Los partidos que ya empezaron no sirven para el prode: se ocultan (la página se genera unas horas antes)
+  // Se muestran los que vienen y los que ya empezaron hoy (o hace menos de 3 horas), para seguirlos en vivo
   const ahora = new Date();
-  const todos = todosConJugados.filter((p) => fechaInicio(p) > ahora);
-  const yaEmpezaron = todosConJugados.length - todos.length;
+  const todos = todosConJugados.filter((p) => fechaInicio(p) > ahora || isoDia(p.fecha) === hoyISO() || ahora - fechaInicio(p) < 3 * 36e5);
   if (!todos.length) { root.append(card(null, vacio("No hay próximos partidos publicados todavía."))); return; }
   const dias = uniq(todos.map((p) => isoDia(p.fecha))), hoy = hoyISO();
   if (!estado.dia || !dias.includes(estado.dia)) estado.dia = dias.find((d) => d >= hoy) || dias[0];
@@ -766,7 +827,7 @@ function vistaProximos(root, todosConJugados, conLiga) {
     if (!q) {
       kids.push(h("div", { class: "dias" }, dias.map((d) => h("button", { class: d === estado.dia ? "on" : null, onclick: () => { estado.dia = d; render(); } },
         nombreDia(d), h("span", {}, ` (${todos.filter((p) => isoDia(p.fecha) === d).length})`)))));
-      const delDia = todos.filter((p) => isoDia(p.fecha) === estado.dia).map((p) => ({ p, pr: probs(p) })).filter((x) => x.pr.conf !== "baja")
+      const delDia = todos.filter((p) => isoDia(p.fecha) === estado.dia && !empezo(p)).map((p) => ({ p, pr: probs(p) })).filter((x) => x.pr.conf !== "baja")
         .sort((a, b) => b.pr.pPick - a.pr.pPick).slice(0, 5);
       if (delDia.length) kids.push(h("div", { class: "boleta" }, h("div", { class: "boleta-t" }, "Boleta del día", h("small", {}, " · los más seguros")),
         ...delDia.map(({ p, pr }, i) => h("div", { class: "boleta-f" }, h("span", { class: "n" }, i + 1), h("span", { class: "hora" }, p.hora || ""),
@@ -784,9 +845,10 @@ function vistaProximos(root, todosConJugados, conLiga) {
   };
   buscador.addEventListener("input", (e) => { estado.busca = e.target.value; pintar(); });
   root.append(buscador);
-  if (yaEmpezaron) root.append(h("p", { class: "note", style: { margin: "6px 0" } }, `${yaEmpezaron} partido${yaEmpezaron > 1 ? "s" : ""} ya empezaron o terminaron y no se muestran.`));
   root.append(zona);
   pintar();
+  seguirVivo = { partidos: todos, repintar: () => { if (zona.isConnected) pintar(); } };
+  pedirVivo(todos.filter(empezo));
 }
 
 function vistaResultados(root, codigos, conLiga) {

@@ -96,9 +96,13 @@ def main():
         ep = pd.read_csv(fpx, parse_dates=["fecha", "inicio"])
         ep = ep[ep.codigo.isin(list(L.SOLO_ESPN))]
         proximos = pd.concat([proximos, ep], ignore_index=True).sort_values("inicio").reset_index(drop=True)
-    # Solo los que todavía no empezaron (hora argentina), con 3 h de margen por si la fuente se atrasa
+    # Los que vienen y los de hoy que ya empezaron (hora argentina), para seguirlos en vivo
     ahora_ar = pd.Timestamp.now(tz="America/Argentina/Buenos_Aires").tz_localize(None)
-    proximos = proximos[proximos.codigo.isin(codigos) & (proximos.inicio >= ahora_ar - pd.Timedelta(hours=3))]
+    proximos = proximos[proximos.codigo.isin(codigos) & (proximos.inicio >= min(ahora_ar - pd.Timedelta(hours=3), ahora_ar.normalize()))]
+    # Los que ya tienen resultado cargado salen de la lista: van a "Resultados" (y así no se predicen sabiendo el final)
+    proximos = proximos.reset_index(drop=True)
+    jugados = [i for i, r in proximos[proximos.inicio < ahora_ar].iterrows() if L._emparejar(partidos, r, con_marcador=False) is not None]
+    proximos = proximos.drop(index=jugados)
     if len(arbitros) and len(proximos):
         proximos = L.asignar_arbitro(proximos.reset_index(drop=True), arbitros)
 
