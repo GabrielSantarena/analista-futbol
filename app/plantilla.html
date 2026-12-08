@@ -192,6 +192,11 @@
   .cjs { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
   .cj { font: 600 11px "IBM Plex Mono", monospace; border-radius: 6px; padding: 3px 6px; background: #0e1620; color: var(--fg); }
   .cj.ok { background: #13261c; color: var(--verde); } .cj.mal { background: #2a1517; color: #ff8a8a; }
+  .cj.va { background: #0e1620; color: var(--verde); border: 1px dashed var(--verde); } .cj.nova { background: #0e1620; color: #ff8a8a; border: 1px dashed #e85d5d; }
+  .cjs .tit { width: 100%; font: 600 10px Inter, sans-serif; color: var(--muted); letter-spacing: .05em; }
+  .envivo { border: 1px solid #e85d5d; border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .envivo-t { display: flex; justify-content: space-between; font: 600 13px "IBM Plex Mono", monospace; } .envivo-t b { color: #ff6b6b; } .envivo-t span { color: var(--ambar); }
+  .envivo .op:disabled { opacity: .35; cursor: default; }
   .jtot { font-family: "IBM Plex Mono", monospace; }
   .h2 { font-size: 17px; margin: 18px 0 8px; }
   .btn-sec { height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #5a2a2e; background: none; color: #ff8a8a; font: 500 13px Inter, sans-serif; cursor: pointer; }
@@ -713,6 +718,11 @@ function panelMercados(p, pr) {
     empezo(p) ? h("p", { class: "note", style: { margin: 0 } }, "Los porcentajes son de antes del partido: no cambian con el marcador.") : null);
 }
 
+function resumenJugada(p, mia) {
+  const v = empezo(p) ? vivo[claveJ(p)] : null, ids = Object.keys(mia.sel);
+  const est = v ? ids.map((id) => estadoOpcion(id, v).c).filter(Boolean) : [];
+  return est.length ? `tu jugada: ${est.filter((c) => c === "ok" || c === "va").length} de ${est.length} bien` : `tu jugada: ${ids.length}`;
+}
 function cajas(pr) {
   return ["1", "X", "2"].map((k, i) => h("span", { class: "caja" + (k === pr.pick ? " on" : pr.doble.includes(k) ? " doble" : "") }, Math.round(pr.p[i] * 100)));
 }
@@ -726,7 +736,7 @@ function filaPartido(p, conLiga) {
     const tag = [liga, pr.conf === "baja" ? "parejo" : null].filter(Boolean).join(" · ");
     return h("button", { class: "prow", onclick: toggle, "aria-expanded": "false", title: "Tocá para ver el detalle" },
       celdaHora(p),
-      h("span", { class: "eq" }, tag || mia ? h("small", {}, tag, mia ? h("i", { class: "mia" }, `tu jugada: ${Object.keys(mia.sel).length}`) : null) : null,
+      h("span", { class: "eq" }, tag || mia ? h("small", {}, tag, mia ? h("i", { class: "mia" }, resumenJugada(p, mia)) : null) : null,
         h("b", {}, p.local), h("span", { class: "vis" }, p.visitante)), ...cajas(pr));
   }
   const texto = pr.pick === "1" ? `gana ${p.local}` : pr.pick === "2" ? `gana ${p.visitante}` : "empate";
@@ -742,6 +752,7 @@ function filaPartido(p, conLiga) {
       h("div", {}, h("small", {}, pr.conCasas ? "COMBINADO" : "MODELO"), ...fila3(...pr.p.map((v) => ["", v]))),
       pr.conCasas ? h("div", {}, h("small", {}, "MODELO"), ...fila3(...pr.modelo.map((v) => ["", v]))) : null,
       pr.conCasas ? h("div", {}, h("small", {}, "CASAS"), ...fila3(...pr.casas.map((v) => ["", v]))) : null),
+    empezo(p) ? panelVivo(p) : null,
     conLiga ? panelMercados(p, pr) : h("div", { class: "fila3" }, h("div", {}, h("small", {}, "DOBLE"), h("b", { class: "verde" }, `${pr.doble} · ${pct(pr.pDoble)}`)),
       h("div", {}, h("small", {}, "MARCADOR"), h("b", {}, p.marcador_probable)), h("div", {}, h("small", {}, "+2,5 GOLES"), h("b", {}, pct(p.p_over_25)))),
     conLiga ? null : h("p", { class: "note", style: { margin: 0 } }, "Para ver todos los mercados y armar tu jugada, abrí el partido desde Todas las ligas."),
@@ -778,7 +789,7 @@ function parecido(a, b) {
 const diaEspn = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(d).replace(/-/g, "");
 async function pedirVivo(partidos) {
   const grupos = {};
-  for (const p of partidos) if (ESPN_LIGA[p.codigo] && vivo[claveP(p)]?.estado !== "post") (grupos[`${ESPN_LIGA[p.codigo]}|${diaEspn(fechaInicio(p))}`] ||= []).push(p);
+  for (const p of partidos) if (ESPN_LIGA[p.codigo] && vivo[claveJ(p)]?.estado !== "post") (grupos[`${ESPN_LIGA[p.codigo]}|${diaEspn(fechaInicio(p))}`] ||= []).push(p);
   let cambio = false;
   await Promise.all(Object.entries(grupos).map(async ([k, ps]) => {
     if (Date.now() - (pedidoVivo[k] || 0) < 45000) return;
@@ -794,9 +805,9 @@ async function pedirVivo(partidos) {
           if (Math.abs(new Date(ev.date) - fechaInicio(p)) > 100 * 60000) continue;
           const c = ev.competitions[0].competitors, l = c.find((x) => x.homeAway === "home"), v = c.find((x) => x.homeAway === "away");
           const s_ = parecido(p.local, l.team.displayName) + parecido(p.visitante, v.team.displayName);
-          if (s_ >= puntos) { puntos = s_; mejor = { estado: ev.status.type.state, reloj: ev.status.type.shortDetail === "HT" ? "ET" : ev.status.displayClock, gl: l.score, gv: v.score }; }
+          if (s_ >= puntos) { puntos = s_; mejor = { estado: ev.status.type.state, reloj: ev.status.type.shortDetail === "HT" ? "ET" : ev.status.displayClock, gl: +l.score, gv: +v.score, periodo: ev.status.period || null }; }
         }
-        if (mejor && mejor.estado !== "pre" && JSON.stringify(vivo[claveP(p)]) !== JSON.stringify(mejor)) { vivo[claveP(p)] = mejor; cambio = true; }
+        if (mejor && mejor.estado !== "pre" && JSON.stringify(vivo[claveJ(p)]) !== JSON.stringify(mejor)) { vivo[claveJ(p)] = mejor; cambio = true; }
       }
     } catch (e) { /* sin conexión: se muestra solo la hora */ }
   }));
@@ -806,10 +817,105 @@ setInterval(() => { if (!document.hidden && seguirVivo) pedirVivo(seguirVivo.par
 // Columna de la hora: si ya empezó, minuto y marcador
 function celdaHora(p) {
   if (!empezo(p)) return h("span", { class: "hora" }, p.hora || "—");
-  const v = vivo[claveP(p)];
+  const v = vivo[claveJ(p)];
   if (!v) return h("span", { class: "hora" }, p.hora || "—", h("small", { class: "est" }, "empezó"));
   return h("span", { class: "hora" }, h("em", { class: "marc" }, `${v.gl}-${v.gv}`),
     h("small", { class: "est" + (v.estado === "in" ? " vivo" : "") }, v.estado === "post" ? "final" : v.reloj === "ET" ? "● entret." : `● ${v.reloj}`));
+}
+
+// ---- Probabilidades en vivo: goles que faltan según el tiempo que queda (cada tiempo: 45% y 55% de los goles) ----
+const poisson = (l) => { const o = [Math.exp(-l)]; for (let k = 1; k <= 9; k++) o.push(o[k - 1] * l / k); const t = o.reduce((a, b) => a + b); return o.map((x) => x / t); };
+function matriz(ll, lv) { const a = poisson(ll), b = poisson(lv); return a.map((x) => b.map((y) => x * y)); }
+const memoGoles = {};
+// Goles esperados de cada equipo, corregidos para que coincidan con la probabilidad principal (modelo + casas)
+function golesEsperados(p) {
+  const k = claveJ(p);
+  if (memoGoles[k]) return memoGoles[k];
+  const pr = probs(p), l0 = p.goles_esp_local, v0 = p.goles_esp_visitante;
+  if (!(l0 > 0 && v0 > 0)) return null;
+  const error = (a, b) => { const m = matriz(l0 * Math.exp(a), v0 * Math.exp(b)); let g = 0, q = 0;
+    m.forEach((f, i) => f.forEach((x, j) => { if (i > j) g += x; else if (i < j) q += x; })); return (g - pr.p[0]) ** 2 + (q - pr.p[2]) ** 2; };
+  let a = 0, b = 0, e = error(0, 0);
+  for (const paso of [0.4, 0.2, 0.1, 0.05, 0.02, 0.01]) for (let n = 0, mejora = true; mejora && n < 8; n++) {
+    mejora = false;
+    for (const [da, db] of [[paso, 0], [-paso, 0], [0, paso], [0, -paso], [paso, paso], [-paso, -paso], [paso, -paso], [-paso, paso]]) {
+      const x = error(a + da, b + db); if (x < e) { e = x; a += da; b += db; mejora = true; } }
+  }
+  return (memoGoles[k] = [l0 * Math.exp(a), v0 * Math.exp(b)]);
+}
+// Parte de los goles del partido que todavía falta jugarse (null = no se puede saber)
+function resta(v) {
+  if (!v || v.estado !== "in" || !v.periodo || v.periodo > 2) return null;
+  if (v.reloj === "ET") return 0.55;
+  const m = parseInt(v.reloj, 10);
+  if (Number.isNaN(m)) return null;
+  return v.periodo === 1 ? 0.55 + 0.45 * Math.max(45 - m, 0) / 45 : 0.55 * Math.max(90 - m, 4) / 45;
+}
+const marcadorDe = (gl, gv) => ({ gl, gv, res: gl > gv ? "1" : gl === gv ? "X" : "2" });
+function probVivo(p, v) {
+  const f = resta(v), g = f == null ? null : golesEsperados(p);
+  if (!g) return null;
+  const m = matriz(g[0] * f, g[1] * f);
+  return (id) => { let t = 0; m.forEach((fila, i) => fila.forEach((x, j) => { if (evaluarOpcion(id, marcadorDe(v.gl + i, v.gv + j)) === true) t += x; })); return Math.min(1, t); };
+}
+// Cómo va una opción con el marcador actual
+const SOLO_GOLES = ["r", "dnb", "hcp", "comb", "tot", "ex", "btts", "val", "eq"];
+function estadoOpcion(id, v) {
+  if (!v) return null;
+  if (!SOLO_GOLES.includes(id.split(":")[0])) return { c: "", t: "sin dato en vivo" };
+  const ahora = evaluarOpcion(id, marcadorDe(v.gl, v.gv));
+  if (v.estado === "post") return ahora === "nula" ? { c: "", t: "devuelve" } : { c: ahora ? "ok" : "mal", t: ahora ? "✓" : "✗" };
+  const posibles = new Set();
+  for (let i = 0; i <= 8; i++) for (let j = 0; j <= 8; j++) posibles.add(evaluarOpcion(id, marcadorDe(v.gl + i, v.gv + j)));
+  if (posibles.size === 1) return ahora === true ? { c: "ok", t: "✓ ya está" } : ahora === false ? { c: "mal", t: "✗ perdida" } : { c: "", t: "devuelve" };
+  return ahora === "nula" ? { c: "", t: "devolvería" } : ahora ? { c: "va", t: "va bien" } : { c: "nova", t: "va mal" };
+}
+function chipVivo(lbl, id, v, extra) {
+  const e = estadoOpcion(id, v);
+  return h("span", { class: "cj " + (e ? e.c : "") }, `${lbl}${extra || ""}${e ? " · " + e.t : ""}`);
+}
+
+// ---- Jugadas en vivo: se guardan aparte de las de antes del partido ----
+const VIVO_KEY = "prode_vivo_v1";
+let memVivo = null;
+function jugadasVivo() {
+  if (!memVivo) { try { memVivo = JSON.parse(localStorage.getItem(VIVO_KEY) || "{}"); } catch (e) { memVivo = {}; } }
+  return memVivo;
+}
+function grabarVivo() { try { localStorage.setItem(VIVO_KEY, JSON.stringify(memVivo || {})); } catch (e) { /* sin almacenamiento */ } }
+function marcarVivo(p, id, lbl, prob, v) {
+  const j = jugadasVivo(), k = claveJ(p);
+  j[k] = j[k] || { codigo: p.codigo, local: p.local, visitante: p.visitante, fecha: isoDia(p.fecha), hora: p.hora || "", sel: {} };
+  const ya = j[k].sel[id];
+  // Se puede deshacer durante un minuto; después queda (si no, el acierto no valdría)
+  if (ya) { if (Date.now() - ya.t < 60000) delete j[k].sel[id]; }
+  else j[k].sel[id] = { lbl, p: prob, marcador: `${v.gl}-${v.gv}`, minuto: v.reloj === "ET" ? "entretiempo" : v.reloj, t: Date.now() };
+  if (!Object.keys(j[k].sel).length) delete j[k];
+  grabarVivo();
+}
+function panelVivo(p) {
+  const v = vivo[claveJ(p)], pv = v && probVivo(p, v), mias = (jugadasVivo()[claveJ(p)] || {}).sel || {};
+  const previas = (jugadas()[claveJ(p)] || {}).sel || {};
+  const seguimiento = Object.keys(previas).length && v ? h("div", { class: "cjs" }, h("small", { class: "tit" }, "TU JUGADA"),
+    ...Object.entries(previas).map(([id, lbl]) => chipVivo(lbl, id, v))) : null;
+  const anotadas = Object.keys(mias).length ? h("div", { class: "cjs" }, h("small", { class: "tit" }, "EN VIVO"),
+    ...Object.entries(mias).map(([id, x]) => chipVivo(x.lbl, id, v, ` (${x.minuto}, ${x.marcador})`))) : null;
+  if (!pv) return seguimiento || anotadas ? h("div", { class: "envivo" }, seguimiento, anotadas) : null;
+  const boton = ([id, t, lbl]) => {
+    const x = pv(id), decidido = x < 0.005 || x > 0.995;
+    return h("button", { class: "op" + (x >= 0.7 ? " alto" : "") + (mias[id] ? " sel" : ""), disabled: decidido && !mias[id],
+      onclick: (e) => { e.stopPropagation(); marcarVivo(p, id, lbl, x, v); render(); } }, h("span", {}, t), h("b", {}, Math.round(x * 100)));
+  };
+  const fila = (t, ops) => h("div", { class: "mk2" }, h("small", {}, t), h("div", { class: "ops", style: { gridTemplateColumns: `repeat(${ops.length}, minmax(0, 1fr))` } }, ...ops.map(boton)));
+  return h("div", { class: "envivo" },
+    h("div", { class: "envivo-t" }, h("b", {}, "● EN VIVO"), h("span", {}, `${v.gl}-${v.gv} · ${v.reloj === "ET" ? "entretiempo" : v.reloj}`)),
+    fila("1X2", [["r:1", "1", "Gana " + p.local], ["r:X", "X", "Empate"], ["r:2", "2", "Gana " + p.visitante]]),
+    fila("DOBLE", [["r:1X", "1X", "Doble 1X"], ["r:12", "12", "Doble 12"], ["r:X2", "X2", "Doble X2"]]),
+    fila("MÁS DE", [1.5, 2.5, 3.5].map((x) => [`tot:o:${x}`, `+${coma(x)}`, `Goles +${coma(x)}`])),
+    fila("MENOS DE", [1.5, 2.5, 3.5].map((x) => [`tot:u:${x}`, `−${coma(x)}`, `Goles −${coma(x)}`])),
+    fila("AMBOS", [["btts:s", "Sí", "Ambos marcan: sí"], ["btts:n", "No", "Ambos marcan: no"]]),
+    seguimiento, anotadas,
+    h("p", { class: "note", style: { margin: 0 } }, "Tocá un porcentaje para anotarlo aparte. Calculado con el marcador y el tiempo (no ve expulsiones). El marcador puede llegar atrasado respecto de tu casa de apuestas."));
 }
 
 function vistaProximos(root, todosConJugados, conLiga) {
@@ -883,7 +989,15 @@ function vistaMisJugadas(root) {
     const ops = Object.entries(x.sel).map(([id, lbl]) => ({ id, lbl, cat: CATEG[id.split(":")[0]] || "Otros", ok: r ? evaluarOpcion(id, r) : null }));
     return { ...x, r, ops };
   }).sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
-  if (!lista.length) { root.append(card(null, vacio("Todavía no marcaste jugadas. En Próximos abrí un partido y tocá los porcentajes que quieras jugar."))); return; }
+  const enVivo = Object.values(jugadasVivo()).map((x) => ({ ...x, r: resultadoDe(x) })).sort((a, b) => (b.fecha + b.hora).localeCompare(a.fecha + a.hora));
+  // Seguir en vivo lo que todavía no tiene resultado cargado
+  const conInicio = (x) => ({ ...x, inicio: `${x.fecha}T${x.hora || "23:59"}` });
+  const abiertas = [...lista, ...enVivo].filter((x) => !x.r).map(conInicio);
+  seguirVivo = { partidos: abiertas, repintar: () => { if (root.isConnected) render(); } };
+  pedirVivo(abiertas.filter(empezo));
+  const marcador = (x) => { const v = vivo[claveJ(x)]; return v ? h("em", { class: "score" }, ` ${v.gl} - ${v.gv} `) : h("em", { class: "score vs" }, " vs "); };
+  const minuto = (x) => { const v = vivo[claveJ(x)]; return !v ? "" : v.estado === "post" ? " · final" : ` · ● ${v.reloj === "ET" ? "entretiempo" : v.reloj}`; };
+  if (!lista.length && !enVivo.length) { root.append(card(null, vacio("Todavía no marcaste jugadas. En Próximos abrí un partido y tocá los porcentajes que quieras jugar."))); return; }
   const todas = lista.flatMap((x) => x.ops), corr = todas.filter((o) => o.ok === true || o.ok === false), ok = corr.filter((o) => o.ok === true);
   const pend = lista.filter((x) => !x.r);
   root.append(h("div", { class: "kpis" }, kpi("Acierto total", corr.length ? `${ok.length} de ${corr.length}` : "—", corr.length ? pct(ok.length / corr.length) : "sin partidos jugados"),
@@ -895,22 +1009,38 @@ function vistaMisJugadas(root) {
       return h("div", { class: "mtab" }, h("span", {}, c), h("b", {}, `${b} de ${t.length}`), h("b", { class: "ambar" }, pct(b / t.length)));
     })))));
   }
-  const chip = (o) => h("span", { class: "cj " + (o.ok === true ? "ok" : o.ok === false ? "mal" : "") },
+  const chip = (o, x) => !x.r && vivo[claveJ(x)] ? chipVivo(o.lbl, o.id, vivo[claveJ(x)]) : h("span", { class: "cj " + (o.ok === true ? "ok" : o.ok === false ? "mal" : "") },
     `${o.lbl}${o.ok === true ? " ✓" : o.ok === false ? " ✗" : o.ok === "nula" ? " (devuelve)" : ""}`);
   const fila = (x) => {
     const c = x.ops.filter((o) => o.ok === true || o.ok === false);
     return h("div", { class: "jrow" },
-      h("div", {}, h("small", {}, `${ligaCorta(x.codigo)} · ${diaCorto(x.fecha)}${x.hora ? " " + x.hora : ""}`),
-        h("div", { class: "jeq" }, h("b", {}, x.local), x.r ? h("em", { class: "score" }, ` ${x.r.gl} - ${x.r.gv} `) : h("em", { class: "score vs" }, " vs "), h("b", {}, x.visitante)),
-        h("div", { class: "cjs" }, ...x.ops.map(chip))),
+      h("div", {}, h("small", {}, `${ligaCorta(x.codigo)} · ${diaCorto(x.fecha)}${x.hora ? " " + x.hora : ""}${x.r ? "" : minuto(x)}`),
+        h("div", { class: "jeq" }, h("b", {}, x.local), x.r ? h("em", { class: "score" }, ` ${x.r.gl} - ${x.r.gv} `) : marcador(x), h("b", {}, x.visitante)),
+        h("div", { class: "cjs" }, ...x.ops.map((o) => chip(o, x)))),
       x.r && c.length ? h("b", { class: "jtot" }, `${c.filter((o) => o.ok === true).length}/${c.length}`) : null);
   };
   const res = lista.filter((x) => x.r).reverse();
   if (pend.length) root.append(h("div", { style: { marginTop: "12px" } }, card("Pendientes", h("div", {}, ...pend.map(fila)))));
   if (res.length) root.append(h("div", { style: { marginTop: "12px" } }, card("Ya jugados", h("div", {}, ...res.map(fila)))));
+  if (enVivo.length) {
+    const ops = enVivo.flatMap((x) => Object.entries(x.sel).map(([id, s_]) => ({ ...s_, ok: x.r ? evaluarOpcion(id, x.r) : null })));
+    const c = ops.filter((o) => o.ok === true || o.ok === false), bien = c.filter((o) => o.ok).length;
+    root.append(h("h2", { class: "h2" }, "Jugadas en vivo (aparte)"),
+      h("div", { class: "kpis" }, kpi("Acierto en vivo", c.length ? `${bien} de ${c.length}` : "—", c.length ? pct(bien / c.length) : "sin partidos jugados"),
+        kpi("Lo que se esperaba", c.length ? pct(sum(c, (o) => o.p) / c.length) : "—", "promedio de los % al anotar")),
+      card(null, h("div", {}, ...enVivo.map((x) => h("div", { class: "jrow" }, h("div", {},
+        h("small", {}, `${ligaCorta(x.codigo)} · ${diaCorto(x.fecha)}${x.r ? "" : minuto(x)}`),
+        h("div", { class: "jeq" }, h("b", {}, x.local), x.r ? h("em", { class: "score" }, ` ${x.r.gl} - ${x.r.gv} `) : marcador(x), h("b", {}, x.visitante)),
+        h("div", { class: "cjs" }, ...Object.entries(x.sel).map(([id, s_]) => {
+          const extra = ` (${s_.minuto}, ${s_.marcador}, ${Math.round(s_.p * 100)}%)`;
+          if (!x.r) return chipVivo(s_.lbl, id, vivo[claveJ(x)], extra);
+          const ok = evaluarOpcion(id, x.r);
+          return h("span", { class: "cj " + (ok === true ? "ok" : ok === false ? "mal" : "") }, `${s_.lbl}${extra}${ok === true ? " ✓" : ok === false ? " ✗" : ""}`);
+        }))))))));
+  }
   const borrar = h("button", { class: "btn-sec", onclick: () => {
     if (!estado.confirmarBorrar) { estado.confirmarBorrar = true; borrar.textContent = "Tocá de nuevo para borrar todo"; return; }
-    memJug = {}; grabarJugadas(); estado.confirmarBorrar = false; render(); } }, "Borrar mis jugadas");
+    memJug = {}; grabarJugadas(); memVivo = {}; grabarVivo(); estado.confirmarBorrar = false; render(); } }, "Borrar mis jugadas");
   estado.confirmarBorrar = false;
   root.append(h("p", { class: "note" }, "Las jugadas se guardan solo en este navegador. Si un partido ya se jugó pero figura pendiente, todavía no se cargó el resultado. Los mercados sin dato (por ejemplo córners en una liga que no los trae) quedan sin marcar."), borrar);
 }
