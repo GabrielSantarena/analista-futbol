@@ -98,5 +98,23 @@ def test_proximos_y_prediccion():
     print(pr[["local", "visitante", "p_local", "p_empate", "p_visitante", "1x2", "doble", "confianza"]].round(2).to_string())
 
 
+def test_completar_resultados():
+    base = []
+    for i in range(4):
+        a, b = ("Rosario Central", "Boca Juniors") if i % 2 else ("Boca Juniors", "Rosario Central")
+        base.append({"codigo": "ARG", "pais": "Argentina", "liga": "LPF", "temporada": "2026",
+                     "fecha": pd.Timestamp("2026-11-01") + pd.Timedelta(days=7 * i), "local": a, "visitante": b,
+                     "goles_local": i, "goles_visitante": 0})
+    p = pd.DataFrame(base).reindex(columns=L.COLUMNAS)
+    espn = p[["codigo", "fecha", "local", "visitante", "goles_local", "goles_visitante"]].copy()
+    nuevo = {"codigo": "ARG", "fecha": pd.Timestamp("2026-11-29"), "local": "Boca Juniors", "visitante": "Rosario Central",
+             "goles_local": 2, "goles_visitante": 1}
+    desconocido = {**nuevo, "local": "Equipo Nuevo"}
+    espn = pd.concat([espn, pd.DataFrame([nuevo, desconocido])], ignore_index=True)
+    q = L.completar_resultados(p, espn)
+    assert len(q) == len(p) + 1 and q.iloc[-1].temporada == "2026" and q.iloc[-1].goles_local == 2
+    assert len(L.completar_resultados(q, espn)) == len(q)  # no duplica
+
+
 if __name__ == "__main__":
-    test_formatos_reales(); test_modelo_recupera_fuerzas(); test_backtest_y_tabla(); test_proximos_y_prediccion(); print("todo OK")
+    test_formatos_reales(); test_modelo_recupera_fuerzas(); test_backtest_y_tabla(); test_proximos_y_prediccion(); test_completar_resultados(); print("todo OK")

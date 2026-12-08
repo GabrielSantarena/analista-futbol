@@ -142,7 +142,7 @@ def main():
             for ev in (j or {}).get("events", []):
                 try:
                     comp = ev["competitions"][0]
-                    if comp.get("status", ev.get("status", {})).get("type", {}).get("state") != "pre":
+                    if comp.get("status", ev.get("status", {})).get("type", {}).get("state") != "pre" and d > 0:  # los de hoy van todos, para seguirlos en vivo
                         continue
                     lados = {c["homeAway"]: c for c in comp["competitors"]}
                     ini = datetime.fromisoformat(ev["date"].replace("Z", "+00:00")).astimezone(AR)
