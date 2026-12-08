@@ -220,7 +220,8 @@ def main():
     ap.add_argument("--salida", default=str(RAIZ / "dashboard.html"))
     ap.add_argument("--con-torneos", action="store_true", help="agrega los torneos terminados y el modelo de xG")
     args = ap.parse_args()
-    datos = {"generado": str(datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).date()), "ligas": ligas()}
+    ahora = datetime.now(ZoneInfo("America/Argentina/Buenos_Aires"))
+    datos = {"generado": str(ahora.date()), "hecho": ahora.strftime("%Y-%m-%dT%H:%M"), "ligas": ligas()}
     if args.con_torneos:
         datos.update({**torneos(), "calc": calculadora(), "modelo": json.loads((D / "metricas.json").read_text(encoding="utf-8"))})
     elif datos["ligas"] is None:
