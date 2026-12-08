@@ -1,11 +1,13 @@
 # Baja las ligas, entrena el modelo y publica el dashboard en GitHub Pages.
-# Corre solo cada 2 horas de 7:43 a 21:43 (hora argentina; GitHub puede atrasarlo o saltearlo), al subir cambios
+# Corre solo varias veces por día (hora argentina), con intentos seguidos antes de las 14:00 (partidos de la
+# siesta) y cerca de las 23:00 (partidos de la mañana siguiente). GitHub puede atrasarlo o saltearlo. También al subir cambios
 # y cuando lo lanzás a mano desde la pestaña Actions ("Run workflow").
 name: Actualizar prode
 
 on:
   schedule:
-    - cron: "43 0,10,12,14,16,18,20,22 * * *"
+    - cron: "43 0,1,10,12,13,14,15,18,20,22 * * *"
+    - cron: "13 2,16 * * *"
   workflow_dispatch:
   push:
     branches: [main]
