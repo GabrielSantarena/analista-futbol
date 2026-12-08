@@ -198,6 +198,23 @@
   .envivo-t { display: flex; justify-content: space-between; font: 600 13px "IBM Plex Mono", monospace; } .envivo-t b { color: #ff6b6b; } .envivo-t span { color: var(--ambar); }
   .envivo .op:disabled { opacity: .35; cursor: default; }
   .jtot { font-family: "IBM Plex Mono", monospace; }
+  .actu { border: 1px solid #223146; border-radius: 12px; padding: 10px 12px; margin: 0 0 8px; background: #121b26; font-size: 13px; max-width: 760px; box-sizing: border-box; }
+  .actu.tarde { border-color: var(--ambar); }
+  .actu div { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; } .actu span { color: var(--muted); }
+  .actu b { font: 600 13px "IBM Plex Mono", monospace; text-align: right; } .actu b.verde { color: var(--verde); } .actu.tarde b.prox { color: var(--ambar); }
+  .actu p { margin: 6px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.4; }
+  .mlink { background: none; border: 0; padding: 4px 0; color: var(--muted); font: 500 12px Inter, sans-serif; text-decoration: underline; cursor: pointer; text-align: left; }
+  .mbtn { height: 40px; border-radius: 8px; border: 1px solid var(--ambar); background: #2a2208; color: var(--ambar); font: 600 13px Inter, sans-serif; cursor: pointer; padding: 0 12px; }
+  .mbtn.sec { border-color: #2a3a50; background: none; color: var(--muted); }
+  .mform { display: grid; gap: 8px; }
+  .mgol { display: grid; grid-template-columns: minmax(0, 1fr) 40px 32px 40px; gap: 6px; align-items: center; font-size: 14px; }
+  .mgol span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mgol b { text-align: center; font: 600 18px "IBM Plex Mono", monospace; color: var(--ambar); }
+  .mgol button, .mseg button { height: 40px; border-radius: 8px; border: 1px solid #2a3a50; background: #0e1620; color: var(--fg); font: 600 16px Inter, sans-serif; cursor: pointer; }
+  .mseg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; } .mseg button { font-size: 12px; }
+  .mseg button.on { border-color: var(--verde); background: #13261c; }
+  .mmin { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .mmin input { width: 72px; height: 40px; border-radius: 8px; border: 1px solid #2a3a50; background: #0e1620; color: var(--fg); font: 600 16px "IBM Plex Mono", monospace; text-align: center; }
+  .mfin { display: flex; gap: 8px; } .mfin button { flex: 1; }
   .h2 { font-size: 17px; margin: 18px 0 8px; }
   .btn-sec { height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #5a2a2e; background: none; color: #ff8a8a; font: 500 13px Inter, sans-serif; cursor: pointer; }
   .fz { display: grid; grid-template-columns: minmax(0, 1.3fr) 1fr 1fr; gap: 6px; align-items: center; padding: 3px 0; font-size: 13px; }
@@ -719,7 +736,7 @@ function panelMercados(p, pr) {
 }
 
 function resumenJugada(p, mia) {
-  const v = empezo(p) ? vivo[claveJ(p)] : null, ids = Object.keys(mia.sel);
+  const v = empezo(p) ? verVivo(p) : null, ids = Object.keys(mia.sel);
   const est = v ? ids.map((id) => estadoOpcion(id, v).c).filter(Boolean) : [];
   return est.length ? `tu jugada: ${est.filter((c) => c === "ok" || c === "va").length} de ${est.length} bien` : `tu jugada: ${ids.length}`;
 }
@@ -813,14 +830,91 @@ async function pedirVivo(partidos) {
   }));
   if (cambio && seguirVivo) seguirVivo.repintar();
 }
-setInterval(() => { if (!document.hidden && seguirVivo) pedirVivo(seguirVivo.partidos.filter(empezo)); }, 60000);
+setInterval(() => {
+  if (document.hidden || !seguirVivo) return;
+  pedirVivo(seguirVivo.partidos.filter(empezo));
+  if (seguirVivo.partidos.some((p) => verVivo(p)?.manual)) seguirVivo.repintar(); // el reloj cargado a mano avanza solo
+}, 60000);
+
+// ---- Marcador cargado a mano (por si el automático falta o está mal): manda sobre el de ESPN ----
+const MANUAL_KEY = "prode_marcador_v1";
+let memManual = null;
+function manuales() {
+  if (!memManual) { try { memManual = JSON.parse(localStorage.getItem(MANUAL_KEY) || "{}"); } catch (e) { memManual = {}; } }
+  return memManual;
+}
+function grabarManual() { try { localStorage.setItem(MANUAL_KEY, JSON.stringify(memManual || {})); } catch (e) { /* sin almacenamiento */ } }
+// El minuto avanza desde que se cargó, sin pasar el final de ese tiempo
+function verVivo(p) {
+  const k = claveJ(p), m = manuales()[k];
+  if (!m) return vivo[k];
+  const base = { gl: m.gl, gv: m.gv, manual: true };
+  if (m.tiempo === "final") return { ...base, estado: "post", periodo: 2, reloj: "final" };
+  if (m.tiempo === "ET") return { ...base, estado: "in", periodo: 1, reloj: "ET" };
+  const tope = m.tiempo === "1" ? 45 : 90;
+  return { ...base, estado: "in", periodo: +m.tiempo, reloj: `${Math.min(tope, m.min + Math.floor((Date.now() - m.t) / 60000))}'` };
+}
+function abrirManual(p) {
+  const v = verVivo(p), pasados = Math.max(1, Math.floor((new Date() - fechaInicio(p)) / 60000));
+  let tiempo = pasados <= 47 ? "1" : pasados <= 62 ? "ET" : "2";
+  let min = tiempo === "1" ? Math.min(45, pasados) : Math.min(90, Math.max(46, pasados - 17));
+  if (v) { tiempo = v.estado === "post" ? "final" : v.reloj === "ET" ? "ET" : String(v.periodo || 1); min = parseInt(v.reloj, 10) || min; }
+  estado.editar = { k: claveJ(p), gl: v ? v.gl : 0, gv: v ? v.gv : 0, tiempo, min };
+}
+function formManual(p) {
+  const d = estado.editar, toca = (f) => (e) => { e.stopPropagation(); f(); render(); };
+  const goles = (nombre, k) => h("div", { class: "mgol" }, h("span", {}, nombre),
+    h("button", { "aria-label": "Un gol menos de " + nombre, onclick: toca(() => { d[k] = Math.max(0, d[k] - 1); }) }, "−"), h("b", {}, d[k]),
+    h("button", { "aria-label": "Un gol más de " + nombre, onclick: toca(() => { d[k] = Math.min(20, d[k] + 1); }) }, "+"));
+  const entrada = h("input", { type: "number", inputmode: "numeric", min: 1, max: 90, value: d.min, "aria-label": "Minuto" });
+  entrada.addEventListener("input", () => { d.min = parseInt(entrada.value, 10) || d.min; });
+  return h("div", { class: "mform" }, goles(p.local, "gl"), goles(p.visitante, "gv"),
+    h("div", { class: "mseg" }, [["1", "1er T"], ["ET", "Entret."], ["2", "2do T"], ["final", "Final"]].map(([k, t]) => h("button", { class: d.tiempo === k ? "on" : null,
+      onclick: toca(() => { d.tiempo = k; if (k === "1") d.min = Math.min(d.min, 45); if (k === "2") d.min = Math.max(d.min, 46); }) }, t))),
+    d.tiempo === "1" || d.tiempo === "2" ? h("label", { class: "mmin" }, "Minuto", entrada) : null,
+    h("div", { class: "mfin" },
+      h("button", { class: "mbtn", onclick: toca(() => {
+        const [desde, hasta] = d.tiempo === "1" ? [1, 45] : [46, 90];
+        manuales()[d.k] = { gl: d.gl, gv: d.gv, tiempo: d.tiempo, min: Math.min(hasta, Math.max(desde, d.min)), t: Date.now() };
+        grabarManual(); estado.editar = null; }) }, "Guardar"),
+      h("button", { class: "mbtn sec", onclick: toca(() => { estado.editar = null; }) }, "Cancelar")));
+}
+// Botones para cargar, corregir o quitar el marcador a mano
+function controlManual(p, v) {
+  if (estado.editar?.k === claveJ(p)) return formManual(p);
+  const toca = (f) => (e) => { e.stopPropagation(); f(); render(); };
+  if (!v) return h("button", { class: "mbtn", onclick: toca(() => abrirManual(p)) }, "Cargar marcador a mano");
+  if (!v.manual) return h("button", { class: "mlink", onclick: toca(() => abrirManual(p)) }, "¿Marcador mal o atrasado? Cargarlo a mano");
+  const a = vivo[claveJ(p)];
+  return h("div", { class: "mfin" },
+    h("button", { class: "mlink", onclick: toca(() => abrirManual(p)) }, "Cambiar marcador"),
+    h("button", { class: "mlink", onclick: toca(() => { delete manuales()[claveJ(p)]; grabarManual(); }) },
+      a ? `Volver al automático (${a.gl}-${a.gv})` : "Borrar lo cargado"));
+}
+
+// ---- Cuándo se actualizó la página y cuándo toca la próxima (mismos horarios que actualizar.yml) ----
+const TURNOS = [[7, 43], [9, 43], [10, 43], [11, 43], [12, 43], [13, 13], [15, 43], [17, 43], [19, 43], [21, 43], [22, 43], [23, 13]];
+function cuadroActualizacion() {
+  if (!DATA.hecho) return null;
+  const hecho = fechaInicio({ inicio: DATA.hecho });
+  let prox = null;
+  for (let d = 0; !prox; d++) prox = TURNOS.map(([H, M]) => new Date(hecho.getFullYear(), hecho.getMonth(), hecho.getDate() + d, H, M)).find((t) => t > hecho);
+  const dos = (n) => String(n).padStart(2, "0");
+  const dia = (t) => diaCorto(`${t.getFullYear()}-${dos(t.getMonth() + 1)}-${dos(t.getDate())}`), hora = (t) => `${dos(t.getHours())}:${dos(t.getMinutes())}`;
+  const tarde = new Date() - prox > 15 * 60000;
+  return h("div", { class: "actu" + (tarde ? " tarde" : "") },
+    h("div", {}, h("span", {}, "Actualizado"), h("b", { class: "verde" }, `${dia(hecho)} · ${hora(hecho)}`)),
+    h("div", {}, h("span", {}, "Próxima actualización"), h("b", { class: "prox" }, tarde ? `atrasada (era ${hora(prox)})` : `${dia(prox)} · ${hora(prox)} aprox.`)),
+    h("p", {}, tarde ? "GitHub todavía no corrió la actualización. Recargá la página más tarde."
+      : "Pueden faltar partidos: Europa entre semana se publica los martes y el fin de semana los viernes."));
+}
 // Columna de la hora: si ya empezó, minuto y marcador
 function celdaHora(p) {
   if (!empezo(p)) return h("span", { class: "hora" }, p.hora || "—");
-  const v = vivo[claveJ(p)];
+  const v = verVivo(p);
   if (!v) return h("span", { class: "hora" }, p.hora || "—", h("small", { class: "est" }, "empezó"));
   return h("span", { class: "hora" }, h("em", { class: "marc" }, `${v.gl}-${v.gv}`),
-    h("small", { class: "est" + (v.estado === "in" ? " vivo" : "") }, v.estado === "post" ? "final" : v.reloj === "ET" ? "● entret." : `● ${v.reloj}`));
+    h("small", { class: "est" + (v.estado === "in" ? " vivo" : "") }, (v.manual ? "✎ " : v.estado === "post" ? "" : "● ") + (v.estado === "post" ? "final" : v.reloj === "ET" ? "entret." : v.reloj)));
 }
 
 // ---- Probabilidades en vivo: goles que faltan según el tiempo que queda (cada tiempo: 45% y 55% de los goles) ----
@@ -889,18 +983,20 @@ function marcarVivo(p, id, lbl, prob, v) {
   const ya = j[k].sel[id];
   // Se puede deshacer durante un minuto; después queda (si no, el acierto no valdría)
   if (ya) { if (Date.now() - ya.t < 60000) delete j[k].sel[id]; }
-  else j[k].sel[id] = { lbl, p: prob, marcador: `${v.gl}-${v.gv}`, minuto: v.reloj === "ET" ? "entretiempo" : v.reloj, t: Date.now() };
+  else j[k].sel[id] = { lbl, p: prob, marcador: `${v.gl}-${v.gv}`, minuto: (v.reloj === "ET" ? "entretiempo" : v.reloj) + (v.manual ? " a mano" : ""), t: Date.now() };
   if (!Object.keys(j[k].sel).length) delete j[k];
   grabarVivo();
 }
 function panelVivo(p) {
-  const v = vivo[claveJ(p)], pv = v && probVivo(p, v), mias = (jugadasVivo()[claveJ(p)] || {}).sel || {};
+  const v = verVivo(p), pv = v && probVivo(p, v), mias = (jugadasVivo()[claveJ(p)] || {}).sel || {};
   const previas = (jugadas()[claveJ(p)] || {}).sel || {};
   const seguimiento = Object.keys(previas).length && v ? h("div", { class: "cjs" }, h("small", { class: "tit" }, "TU JUGADA"),
     ...Object.entries(previas).map(([id, lbl]) => chipVivo(lbl, id, v))) : null;
   const anotadas = Object.keys(mias).length ? h("div", { class: "cjs" }, h("small", { class: "tit" }, "EN VIVO"),
     ...Object.entries(mias).map(([id, x]) => chipVivo(x.lbl, id, v, ` (${x.minuto}, ${x.marcador})`))) : null;
-  if (!pv) return seguimiento || anotadas ? h("div", { class: "envivo" }, seguimiento, anotadas) : null;
+  if (!pv) return h("div", { class: "envivo" },
+    h("div", { class: "envivo-t" }, h("b", {}, v ? (v.estado === "post" ? "FINAL" : "● EN VIVO") : "SIN MARCADOR EN VIVO"), v ? h("span", {}, `${v.gl}-${v.gv}${v.manual ? " · a mano" : ""}`) : null),
+    controlManual(p, v), seguimiento, anotadas);
   const boton = ([id, t, lbl]) => {
     const x = pv(id), decidido = x < 0.005 || x > 0.995;
     return h("button", { class: "op" + (x >= 0.7 ? " alto" : "") + (mias[id] ? " sel" : ""), disabled: decidido && !mias[id],
@@ -908,12 +1004,14 @@ function panelVivo(p) {
   };
   const fila = (t, ops) => h("div", { class: "mk2" }, h("small", {}, t), h("div", { class: "ops", style: { gridTemplateColumns: `repeat(${ops.length}, minmax(0, 1fr))` } }, ...ops.map(boton)));
   return h("div", { class: "envivo" },
-    h("div", { class: "envivo-t" }, h("b", {}, "● EN VIVO"), h("span", {}, `${v.gl}-${v.gv} · ${v.reloj === "ET" ? "entretiempo" : v.reloj}`)),
+    h("div", { class: "envivo-t" }, h("b", {}, "● EN VIVO"), h("span", {}, `${v.gl}-${v.gv} · ${v.reloj === "ET" ? "entretiempo" : v.reloj}${v.manual ? " · a mano" : ""}`)),
+    controlManual(p, v),
+    estado.editar?.k === claveJ(p) ? null : h("div", {},
     fila("1X2", [["r:1", "1", "Gana " + p.local], ["r:X", "X", "Empate"], ["r:2", "2", "Gana " + p.visitante]]),
     fila("DOBLE", [["r:1X", "1X", "Doble 1X"], ["r:12", "12", "Doble 12"], ["r:X2", "X2", "Doble X2"]]),
     fila("MÁS DE", [1.5, 2.5, 3.5].map((x) => [`tot:o:${x}`, `+${coma(x)}`, `Goles +${coma(x)}`])),
     fila("MENOS DE", [1.5, 2.5, 3.5].map((x) => [`tot:u:${x}`, `−${coma(x)}`, `Goles −${coma(x)}`])),
-    fila("AMBOS", [["btts:s", "Sí", "Ambos marcan: sí"], ["btts:n", "No", "Ambos marcan: no"]]),
+    fila("AMBOS", [["btts:s", "Sí", "Ambos marcan: sí"], ["btts:n", "No", "Ambos marcan: no"]])),
     seguimiento, anotadas,
     h("p", { class: "note", style: { margin: 0 } }, "Tocá un porcentaje para anotarlo aparte. Calculado con el marcador y el tiempo (no ve expulsiones). El marcador puede llegar atrasado respecto de tu casa de apuestas."));
 }
@@ -953,10 +1051,12 @@ function vistaProximos(root, todosConJugados, conLiga) {
     zona.replaceChildren(...kids);
   };
   buscador.addEventListener("input", (e) => { estado.busca = e.target.value; pintar(); });
+  const cuadro = cuadroActualizacion();
+  if (cuadro) root.append(cuadro);
   root.append(buscador);
   root.append(zona);
   pintar();
-  seguirVivo = { partidos: todos, repintar: () => { if (zona.isConnected) pintar(); } };
+  seguirVivo = { partidos: todos, repintar: () => { if (zona.isConnected && !zona.querySelector(".mform")) pintar(); } };
   pedirVivo(todos.filter(empezo));
 }
 
@@ -995,8 +1095,8 @@ function vistaMisJugadas(root) {
   const abiertas = [...lista, ...enVivo].filter((x) => !x.r).map(conInicio);
   seguirVivo = { partidos: abiertas, repintar: () => { if (root.isConnected) render(); } };
   pedirVivo(abiertas.filter(empezo));
-  const marcador = (x) => { const v = vivo[claveJ(x)]; return v ? h("em", { class: "score" }, ` ${v.gl} - ${v.gv} `) : h("em", { class: "score vs" }, " vs "); };
-  const minuto = (x) => { const v = vivo[claveJ(x)]; return !v ? "" : v.estado === "post" ? " · final" : ` · ● ${v.reloj === "ET" ? "entretiempo" : v.reloj}`; };
+  const marcador = (x) => { const v = verVivo(x); return v ? h("em", { class: "score" }, ` ${v.gl} - ${v.gv} `) : h("em", { class: "score vs" }, " vs "); };
+  const minuto = (x) => { const v = verVivo(x); return !v ? "" : (v.estado === "post" ? " · final" : ` · ● ${v.reloj === "ET" ? "entretiempo" : v.reloj}`) + (v.manual ? " (a mano)" : ""); };
   if (!lista.length && !enVivo.length) { root.append(card(null, vacio("Todavía no marcaste jugadas. En Próximos abrí un partido y tocá los porcentajes que quieras jugar."))); return; }
   const todas = lista.flatMap((x) => x.ops), corr = todas.filter((o) => o.ok === true || o.ok === false), ok = corr.filter((o) => o.ok === true);
   const pend = lista.filter((x) => !x.r);
@@ -1009,7 +1109,7 @@ function vistaMisJugadas(root) {
       return h("div", { class: "mtab" }, h("span", {}, c), h("b", {}, `${b} de ${t.length}`), h("b", { class: "ambar" }, pct(b / t.length)));
     })))));
   }
-  const chip = (o, x) => !x.r && vivo[claveJ(x)] ? chipVivo(o.lbl, o.id, vivo[claveJ(x)]) : h("span", { class: "cj " + (o.ok === true ? "ok" : o.ok === false ? "mal" : "") },
+  const chip = (o, x) => !x.r && verVivo(x) ? chipVivo(o.lbl, o.id, verVivo(x)) : h("span", { class: "cj " + (o.ok === true ? "ok" : o.ok === false ? "mal" : "") },
     `${o.lbl}${o.ok === true ? " ✓" : o.ok === false ? " ✗" : o.ok === "nula" ? " (devuelve)" : ""}`);
   const fila = (x) => {
     const c = x.ops.filter((o) => o.ok === true || o.ok === false);
@@ -1033,14 +1133,14 @@ function vistaMisJugadas(root) {
         h("div", { class: "jeq" }, h("b", {}, x.local), x.r ? h("em", { class: "score" }, ` ${x.r.gl} - ${x.r.gv} `) : marcador(x), h("b", {}, x.visitante)),
         h("div", { class: "cjs" }, ...Object.entries(x.sel).map(([id, s_]) => {
           const extra = ` (${s_.minuto}, ${s_.marcador}, ${Math.round(s_.p * 100)}%)`;
-          if (!x.r) return chipVivo(s_.lbl, id, vivo[claveJ(x)], extra);
+          if (!x.r) return chipVivo(s_.lbl, id, verVivo(x), extra);
           const ok = evaluarOpcion(id, x.r);
           return h("span", { class: "cj " + (ok === true ? "ok" : ok === false ? "mal" : "") }, `${s_.lbl}${extra}${ok === true ? " ✓" : ok === false ? " ✗" : ""}`);
         }))))))));
   }
   const borrar = h("button", { class: "btn-sec", onclick: () => {
     if (!estado.confirmarBorrar) { estado.confirmarBorrar = true; borrar.textContent = "Tocá de nuevo para borrar todo"; return; }
-    memJug = {}; grabarJugadas(); memVivo = {}; grabarVivo(); estado.confirmarBorrar = false; render(); } }, "Borrar mis jugadas");
+    memJug = {}; grabarJugadas(); memVivo = {}; grabarVivo(); memManual = {}; grabarManual(); estado.confirmarBorrar = false; render(); } }, "Borrar mis jugadas");
   estado.confirmarBorrar = false;
   root.append(h("p", { class: "note" }, "Las jugadas se guardan solo en este navegador. Si un partido ya se jugó pero figura pendiente, todavía no se cargó el resultado. Los mercados sin dato (por ejemplo córners en una liga que no los trae) quedan sin marcar."), borrar);
 }
