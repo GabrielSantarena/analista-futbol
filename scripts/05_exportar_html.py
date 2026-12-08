@@ -11,8 +11,9 @@ import argparse
 import json
 import math
 import sys
-from datetime import date
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -219,7 +220,7 @@ def main():
     ap.add_argument("--salida", default=str(RAIZ / "dashboard.html"))
     ap.add_argument("--con-torneos", action="store_true", help="agrega los torneos terminados y el modelo de xG")
     args = ap.parse_args()
-    datos = {"generado": str(date.today()), "ligas": ligas()}
+    datos = {"generado": str(datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).date()), "ligas": ligas()}
     if args.con_torneos:
         datos.update({**torneos(), "calc": calculadora(), "modelo": json.loads((D / "metricas.json").read_text(encoding="utf-8"))})
     elif datos["ligas"] is None:

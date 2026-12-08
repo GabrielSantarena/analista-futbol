@@ -143,7 +143,7 @@ def main():
     (pd.concat(predicciones) if predicciones else pd.DataFrame()).to_parquet(SALIDA / "predicciones.parquet", index=False)
     if backtests:
         pd.concat(backtests).to_parquet(SALIDA / "backtest.parquet", index=False)
-    json.dump({"actualizado": str(date.today()), "backtest": metricas}, open(SALIDA / "metricas.json", "w"),
+    json.dump({"actualizado": str(pd.Timestamp.now(tz="America/Argentina/Buenos_Aires").date()), "backtest": metricas}, open(SALIDA / "metricas.json", "w"),
               ensure_ascii=False, indent=1)
     log.info("Listo: %d partidos, %d predicciones", len(partidos), sum(len(x) for x in predicciones))
 
