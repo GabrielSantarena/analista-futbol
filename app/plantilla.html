@@ -216,6 +216,10 @@
   .mmin { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
   .mmin input { width: 72px; height: 40px; border-radius: 8px; border: 1px solid #2a3a50; background: #0e1620; color: var(--fg); font: 600 16px "IBM Plex Mono", monospace; text-align: center; }
   .mfin { display: flex; gap: 8px; } .mfin button { flex: 1; }
+  .pgol { display: grid; gap: 0; } .pgol .mk2 { grid-template-columns: 74px minmax(0, 1fr); }
+  .pgol .tit { align-self: end; font-size: 9px; line-height: 1.2; } .pgrid { display: grid; gap: 4px; text-align: center; } .pgrid > small { color: var(--muted); font: 500 11px "IBM Plex Mono", monospace; }
+  .pg { display: grid; border-radius: 6px; background: #0e1620; padding: 3px 0; line-height: 1.15; } .pg b { font: 600 13px "IBM Plex Mono", monospace; } .pg small { font: 500 10px "IBM Plex Mono", monospace; color: var(--muted); }
+  .pgn { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .roja { display: grid; gap: 2px; font-size: 13px; padding: 4px 0; } .roja small { color: var(--muted); font-size: 11.5px; }
   .roja-f { display: flex; align-items: center; gap: 6px; font-size: 13px; min-width: 0; }
   .roja-f > span { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
@@ -998,6 +1002,33 @@ function factoresRoja(v) {
   if (!v.minRoja || v.minRoja > ROJA_HASTA || !v.rl === !v.rv) return [1, 1];
   return v.rl ? [1, ROJA_RIVAL] : [ROJA_RIVAL, 1];
 }
+// Próximo gol antes de cierto minuto (como "Próximo gol hasta minuto X" de las casas).
+// Los goles se reparten parejo dentro de cada tiempo: 45% en el primero y 55% en el segundo.
+const MIN_GOL = [20, 30, 40, 50, 60, 70, 80];
+const parteHasta = (m) => (m <= 45 ? 0.45 * m / 45 : 0.45 + 0.55 * (Math.min(m, 90) - 45) / 45);
+function proximoGol(p, v) {
+  const g = golesEsperados(p);
+  if (!g || v.estado !== "in") return null;
+  const ahora = v.reloj === "ET" ? 45 : parseInt(v.reloj, 10);
+  if (Number.isNaN(ahora)) return null;
+  const [kl, kv] = factoresRoja(v);
+  return MIN_GOL.filter((x) => x > ahora + 1).map((x) => {
+    const f = parteHasta(x) - parteHasta(ahora), l = g[0] * kl * f, w = g[1] * kv * f, t = l + w, alguno = 1 - Math.exp(-t);
+    return { min: x, local: t ? (l / t) * alguno : 0, visitante: t ? (w / t) * alguno : 0, alguno };
+  });
+}
+function filaProximoGol(p, v) {
+  const lista = proximoGol(p, v);
+  if (!lista || !lista.length) return null;
+  const c = (x) => h("span", { class: "pg" }, h("b", {}, Math.round(x * 100)), h("small", {}, x > 0.005 && x < 0.995 ? (1 / x).toFixed(2).replace(".", ",") : "—"));
+  const cab = h("div", { class: "pgrid", style: { gridTemplateColumns: `repeat(${lista.length}, minmax(0, 1fr))` } }, ...lista.map((x) => h("small", {}, `${x.min}'`)));
+  const fila = (t, k) => h("div", { class: "mk2" }, h("small", {}, t),
+    h("div", { class: "pgrid", style: { gridTemplateColumns: `repeat(${lista.length}, minmax(0, 1fr))` } }, ...lista.map((x) => c(x[k]))));
+  return h("div", { class: "pgol" },
+    h("div", { class: "mk2" }, h("small", { class: "tit" }, "PRÓXIMO GOL ANTES DEL MINUTO"), cab),
+    fila(h("span", { class: "pgn" }, p.local), "local"), fila(h("span", { class: "pgn" }, p.visitante), "visitante"), fila("Cualquiera", "alguno"),
+    h("p", { class: "note", style: { margin: 0 } }, "Arriba el %, abajo la cuota justa (sin margen de la casa): si la casa paga más, hay valor según el modelo. Sin validar en partidos pasados."));
+}
 function probVivo(p, v) {
   const f = resta(v), g = f == null ? null : golesEsperados(p);
   if (!g) return null;
@@ -1064,7 +1095,8 @@ function panelVivo(p) {
     fila("DOBLE", [["r:1X", "1X", "Doble 1X"], ["r:12", "12", "Doble 12"], ["r:X2", "X2", "Doble X2"]]),
     fila("MÁS DE", [1.5, 2.5, 3.5].map((x) => [`tot:o:${x}`, `+${coma(x)}`, `Goles +${coma(x)}`])),
     fila("MENOS DE", [1.5, 2.5, 3.5].map((x) => [`tot:u:${x}`, `−${coma(x)}`, `Goles −${coma(x)}`])),
-    fila("AMBOS", [["btts:s", "Sí", "Ambos marcan: sí"], ["btts:n", "No", "Ambos marcan: no"]])),
+    fila("AMBOS", [["btts:s", "Sí", "Ambos marcan: sí"], ["btts:n", "No", "Ambos marcan: no"]]),
+    filaProximoGol(p, v)),
     seguimiento, anotadas,
     h("p", { class: "note", style: { margin: 0 } }, "Tocá un porcentaje para anotarlo aparte. Calculado con el marcador, el tiempo y las rojas hasta el minuto 70. El marcador puede llegar atrasado respecto de tu casa de apuestas."));
 }
