@@ -108,6 +108,7 @@
   .eq b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .eq .vis { font-size: 13px; color: #b8c2cf; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .caja { height: 36px; border-radius: 6px; background: var(--panel); color: var(--muted); display: flex; align-items: center; justify-content: center; font: 600 13px "IBM Plex Mono", ui-monospace, monospace; box-sizing: border-box; }
+  .caja.conq { flex-direction: column; gap: 0; line-height: 1.15; height: 44px; } .caja small { font: 500 10px "IBM Plex Mono", monospace; opacity: .85; }
   .caja.on { background: var(--verde); color: #07120c; } .caja.doble { border: 2px solid var(--verde); background: none; color: var(--fg); }
   .pabierto { background: var(--panel); border: 1px solid var(--verde); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
   .ptop { display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; gap: 6px; align-items: end; background: none; border: 0; color: inherit; text-align: left; font: inherit; padding: 0; cursor: pointer; }
@@ -746,8 +747,12 @@ function resumenJugada(p, mia) {
   const est = v ? ids.map((id) => estadoOpcion(id, v).c).filter(Boolean) : [];
   return est.length ? `tu jugada: ${est.filter((c) => c === "ok" || c === "va").length} de ${est.length} bien` : `tu jugada: ${ids.length}`;
 }
-function cajas(pr) {
-  return ["1", "X", "2"].map((k, i) => h("span", { class: "caja" + (k === pr.pick ? " on" : pr.doble.includes(k) ? " doble" : "") }, Math.round(pr.p[i] * 100)));
+// Cuota promedio de las casas guardada en la página (football-data: martes y viernes). Sirve para compararla con la de tu casa.
+const cuotasDe = (p) => [p.cuota_local, p.cuota_empate, p.cuota_visitante].map((v) => (v > 1 ? v.toFixed(2).replace(".", ",") : null));
+function cajas(pr, p) {
+  const q = p ? cuotasDe(p) : [null, null, null];
+  return ["1", "X", "2"].map((k, i) => h("span", { class: "caja" + (q[i] ? " conq" : "") + (k === pr.pick ? " on" : pr.doble.includes(k) ? " doble" : "") },
+    Math.round(pr.p[i] * 100), q[i] ? h("small", {}, q[i]) : null));
 }
 function filaPartido(p, conLiga) {
   estado.abiertos = estado.abiertos || new Set();
@@ -760,7 +765,7 @@ function filaPartido(p, conLiga) {
     return h("button", { class: "prow", onclick: toggle, "aria-expanded": "false", title: "Tocá para ver el detalle" },
       celdaHora(p),
       h("span", { class: "eq" }, tag || mia ? h("small", {}, tag, mia ? h("i", { class: "mia" }, resumenJugada(p, mia)) : null) : null,
-        h("b", {}, p.local), h("span", { class: "vis" }, p.visitante)), ...cajas(pr));
+        h("b", {}, p.local), h("span", { class: "vis" }, p.visitante)), ...cajas(pr, p));
   }
   const texto = pr.pick === "1" ? `gana ${p.local}` : pr.pick === "2" ? `gana ${p.visitante}` : "empate";
   const fila3 = (a, b, c) => [a, b, c].map(([t, v]) => h("span", {}, pct(v)));
@@ -774,7 +779,8 @@ function filaPartido(p, conLiga) {
     h("div", { class: "fuentes" },
       h("div", {}, h("small", {}, pr.conCasas ? "COMBINADO" : "MODELO"), ...fila3(...pr.p.map((v) => ["", v]))),
       pr.conCasas ? h("div", {}, h("small", {}, "MODELO"), ...fila3(...pr.modelo.map((v) => ["", v]))) : null,
-      pr.conCasas ? h("div", {}, h("small", {}, "CASAS"), ...fila3(...pr.casas.map((v) => ["", v]))) : null),
+      pr.conCasas ? h("div", {}, h("small", {}, "CASAS"), ...fila3(...pr.casas.map((v) => ["", v]))) : null,
+      cuotasDe(p)[0] ? h("div", {}, h("small", {}, "CUOTA"), ...cuotasDe(p).map((c) => h("span", {}, c || "—"))) : null),
     empezo(p) ? panelVivo(p) : null,
     conLiga ? panelMercados(p, pr) : h("div", { class: "fila3" }, h("div", {}, h("small", {}, "DOBLE"), h("b", { class: "verde" }, `${pr.doble} · ${pct(pr.pDoble)}`)),
       h("div", {}, h("small", {}, "MARCADOR"), h("b", {}, p.marcador_probable)), h("div", {}, h("small", {}, "+2,5 GOLES"), h("b", {}, pct(p.p_over_25)))),
@@ -1094,7 +1100,7 @@ function vistaProximos(root, todosConJugados, conLiga) {
       h("div", { class: "prow phead", "aria-hidden": "true" }, h("span", {}, "HORA"), h("span", {}, "PARTIDO"), h("span", {}, "1"), h("span", {}, "X"), h("span", {}, "2")),
       ...lista.map((p) => filaPartido(p, conLiga))) : vacio(q ? "Ningún partido con ese equipo." : "No hay partidos de confianza alta este día."));
     kids.push(h("div", { class: "leyenda" }, h("span", {}, h("i", { class: "sw on" }), "Consejo"), h("span", {}, h("i", { class: "sw doble" }), "Doble oportunidad"),
-      h("span", {}, "Porcentajes: modelo + casas promediados"), h("span", {}, "🔹 Liga sin cuotas de casas: solo el modelo, más precaución")));
+      h("span", {}, "Porcentajes: modelo + casas promediados · cuota: promedio de casas guardado (martes y viernes), comparala con la de tu casa"), h("span", {}, "🔹 Liga sin cuotas de casas: solo el modelo, más precaución")));
     zona.replaceChildren(...kids);
   };
   buscador.addEventListener("input", (e) => { estado.busca = e.target.value; pintar(); });
