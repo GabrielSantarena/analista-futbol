@@ -786,6 +786,7 @@ function filaPartido(p, conLiga) {
       pr.conCasas ? h("div", {}, h("small", {}, "CASAS"), ...fila3(...pr.casas.map((v) => ["", v]))) : null,
       cuotasDe(p)[0] ? h("div", {}, h("small", {}, "CUOTA"), ...cuotasDe(p).map((c) => h("span", {}, c || "—"))) : null),
     empezo(p) ? panelVivo(p) : null,
+    conLiga && !empezo(p) ? filaProximoGol(p, null) : null,
     conLiga ? panelMercados(p, pr) : h("div", { class: "fila3" }, h("div", {}, h("small", {}, "DOBLE"), h("b", { class: "verde" }, `${pr.doble} · ${pct(pr.pDoble)}`)),
       h("div", {}, h("small", {}, "MARCADOR"), h("b", {}, p.marcador_probable)), h("div", {}, h("small", {}, "+2,5 GOLES"), h("b", {}, pct(p.p_over_25)))),
     conLiga ? null : h("p", { class: "note", style: { margin: 0 } }, "Para ver todos los mercados y armar tu jugada, abrí el partido desde Todas las ligas."),
@@ -1008,10 +1009,10 @@ const MIN_GOL = [20, 30, 40, 50, 60, 70, 80];
 const parteHasta = (m) => (m <= 45 ? 0.45 * m / 45 : 0.45 + 0.55 * (Math.min(m, 90) - 45) / 45);
 function proximoGol(p, v) {
   const g = golesEsperados(p);
-  if (!g || v.estado !== "in") return null;
-  const ahora = v.reloj === "ET" ? 45 : parseInt(v.reloj, 10);
+  if (!g || (v && v.estado !== "in")) return null;
+  const ahora = !v ? 0 : v.reloj === "ET" ? 45 : parseInt(v.reloj, 10); // sin marcador en vivo = antes del partido
   if (Number.isNaN(ahora)) return null;
-  const [kl, kv] = factoresRoja(v);
+  const [kl, kv] = v ? factoresRoja(v) : [1, 1];
   return MIN_GOL.filter((x) => x > ahora + 1).map((x) => {
     const f = parteHasta(x) - parteHasta(ahora), l = g[0] * kl * f, w = g[1] * kv * f, t = l + w, alguno = 1 - Math.exp(-t);
     return { min: x, local: t ? (l / t) * alguno : 0, visitante: t ? (w / t) * alguno : 0, alguno };
