@@ -174,13 +174,15 @@
   .op { min-height: 40px; border-radius: 8px; border: 1px solid #223146; background: #0e1620; color: var(--fg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 2px; position: relative; cursor: pointer; min-width: 0; }
   .op span { font: 500 10px Inter, sans-serif; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .op b { font: 600 13px "IBM Plex Mono", monospace; }
+  .op .cq { font: 500 10px "IBM Plex Mono", monospace; color: var(--muted); line-height: 1; }
+  .op { min-height: 46px; } .peqt .op { min-height: 40px; }
   .op.alto b { color: var(--verde); }
   .op.sel { border-color: var(--ambar); background: #2a2208; } .op.sel b { color: var(--ambar); }
   .op.sel::after { content: "✓"; position: absolute; top: 2px; right: 4px; font-size: 9px; color: var(--ambar); }
   .peqt { display: grid; gap: 3px; align-items: center; font-size: 12px; }
   .peqt small { font-size: 9px; color: var(--muted); text-align: center; }
   .peqt .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .peqt .e { color: var(--muted); text-align: center; font: 11px "IBM Plex Mono", monospace; }
-  .peqt .op { min-height: 30px; }
+  .peqt .op { min-height: 40px; }
   .arb { font-size: 12px; color: var(--fg); background: #0e1620; border: 1px solid #223146; border-radius: 8px; padding: 6px 8px; margin-bottom: 4px; }
   .jug { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; border-top: 1px solid #1a2533; padding-top: 8px; margin-top: 4px; }
   .jug small { font: 600 10px Inter, sans-serif; color: var(--muted); letter-spacing: .05em; }
@@ -719,6 +721,8 @@ function mercados(p, pr) {
   return tabs;
 }
 
+// Cuota justa = 100 ÷ porcentaje (sin el margen de la casa): si tu casa paga más, el modelo ve valor
+const cuotaJusta = (x) => (x > 0.005 && x < 0.995 ? (1 / x).toFixed(2).replace(".", ",") : "—");
 function panelMercados(p, pr) {
   estado.tabP = estado.tabP || {};
   const tabs = mercados(p, pr), k = claveP(p);
@@ -726,7 +730,7 @@ function panelMercados(p, pr) {
   const sel = (jugadas()[claveJ(p)] || {}).sel || {};
   const boton = (op) => op ? h("button", { class: "op" + (op.v >= 0.7 ? " alto" : "") + (sel[op.id] ? " sel" : ""), title: op.lbl,
     onclick: (e) => { e.stopPropagation(); if (empezo(p)) return; marcarOpcion(p, op); render(); } },
-    op.t ? h("span", {}, op.t) : null, h("b", {}, Math.round(op.v * 100))) : h("span", {});
+    op.t ? h("span", {}, op.t) : null, h("b", {}, Math.round(op.v * 100)), h("small", { class: "cq" }, cuotaJusta(op.v))) : h("span", {});
   const cuerpo = actual.filas.map((f) => f.ops
     ? h("div", { class: "mk2" }, h("small", {}, f.t), h("div", { class: "ops", style: { gridTemplateColumns: `repeat(${f.cols}, minmax(0, 1fr))` } }, ...f.ops.map(boton)))
     : h("div", { class: "mk2 una" }, h("small", {}, f.t),
@@ -1084,7 +1088,7 @@ function panelVivo(p) {
   const boton = ([id, t, lbl]) => {
     const x = pv(id), decidido = x < 0.005 || x > 0.995;
     return h("button", { class: "op" + (x >= 0.7 ? " alto" : "") + (mias[id] ? " sel" : ""), disabled: decidido && !mias[id],
-      onclick: (e) => { e.stopPropagation(); marcarVivo(p, id, lbl, x, v); render(); } }, h("span", {}, t), h("b", {}, Math.round(x * 100)));
+      onclick: (e) => { e.stopPropagation(); marcarVivo(p, id, lbl, x, v); render(); } }, h("span", {}, t), h("b", {}, Math.round(x * 100)), h("small", { class: "cq" }, cuotaJusta(x)));
   };
   const fila = (t, ops) => h("div", { class: "mk2" }, h("small", {}, t), h("div", { class: "ops", style: { gridTemplateColumns: `repeat(${ops.length}, minmax(0, 1fr))` } }, ...ops.map(boton)));
   return h("div", { class: "envivo" },
@@ -1099,7 +1103,7 @@ function panelVivo(p) {
     fila("AMBOS", [["btts:s", "Sí", "Ambos marcan: sí"], ["btts:n", "No", "Ambos marcan: no"]]),
     filaProximoGol(p, v)),
     seguimiento, anotadas,
-    h("p", { class: "note", style: { margin: 0 } }, "Tocá un porcentaje para anotarlo aparte. Calculado con el marcador, el tiempo y las rojas hasta el minuto 70. El marcador puede llegar atrasado respecto de tu casa de apuestas."));
+    h("p", { class: "note", style: { margin: 0 } }, "Tocá un porcentaje para anotarlo aparte. Debajo de cada % va la cuota justa (sin margen de la casa). Calculado con el marcador, el tiempo y las rojas hasta el minuto 70. El marcador puede llegar atrasado respecto de tu casa de apuestas."));
 }
 
 function vistaProximos(root, todosConJugados, conLiga) {
