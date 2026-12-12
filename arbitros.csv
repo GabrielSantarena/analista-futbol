@@ -1,0 +1,180 @@
+id,codigo,fecha,local,visitante,arbitro,estado,goles_local,goles_visitante
+1557500,E0,2026-12-05,Chelsea,Liverpool,Simon Hooper,FT,3.0,0.0
+1563299,E1,2026-12-05,Bolton,Blackburn,James Bell,FT,3.0,1.0
+1563300,E1,2026-12-05,Bristol City,Swansea,Steve Martin,FT,2.0,4.0
+1563304,E1,2026-12-05,Middlesbrough,Derby,Tim Robinson,FT,1.0,1.0
+1563309,E1,2026-12-05,Watford,Millwall,Ruebyn Ricardo,FT,1.0,2.0
+1570479,SP1,2026-12-05,Racing Santander,Deportivo La Coruna,Ricardo De Burgos Bengoetxea,FT,1.0,2.0
+1550224,I1,2026-12-05,Monza,Como,Edoardo Manedo Mazzoni,FT,2.0,0.0
+1575240,D1,2026-12-05,RB Leipzig,FSV Mainz 05,Daniel Siebert,FT,1.0,3.0
+1575241,D1,2026-12-05,Bayer Leverkusen,Borussia Mönchengladbach,Tobias Stieler,FT,3.0,1.0
+1575242,D1,2026-12-05,SC Freiburg,1899 Hoffenheim,Harm Osmers,FT,1.0,1.0
+1575244,D1,2026-12-05,FC Augsburg,1. FC Köln,Tobias Reichel,FT,2.0,0.0
+1575245,D1,2026-12-05,Union Berlin,Hamburger SV,Robert Schroder,FT,1.0,2.0
+1557497,E0,2026-12-05,Aston Villa,Crystal Palace,Stuart Attwell,FT,3.0,3.0
+1557498,E0,2026-12-05,Bournemouth,Hull City,John Brooks,FT,0.0,2.0
+1557502,E0,2026-12-05,Leeds,Ipswich,Josh Smith,FT,2.0,1.0
+1563302,E1,2026-12-05,Cardiff,Lincoln,John Busby,FT,3.0,2.0
+1563303,E1,2026-12-05,Charlton,Birmingham,Edward Duckworth,FT,2.0,1.0
+1563305,E1,2026-12-05,Norwich,Wrexham,Will Finnie,FT,1.0,1.0
+1563306,E1,2026-12-05,Portsmouth,West Brom,Michael Salisbury,FT,0.0,2.0
+1563308,E1,2026-12-05,Stoke City,QPR,Farai Hallam,FT,1.0,0.0
+1563310,E1,2026-12-05,Wolves,Southampton,Robert Jones,FT,4.0,1.0
+1570480,SP1,2026-12-05,Rayo Vallecano,Levante,Jesus Gil Manzano,FT,2.0,1.0
+1552251,N1,2026-12-05,Willem II,Feyenoord,Jeroen Manschot,FT,1.0,0.0
+1575559,P1,2026-12-05,Nacional,Benfica,Fabio Verissimo,FT,0.0,4.0
+1552838,F1,2026-12-05,Lille,Auxerre,Jerome Brisard,FT,1.0,1.0
+1557503,E0,2026-12-05,Manchester United,Coventry,Andrew Madley,FT,3.0,1.0
+1550220,I1,2026-12-05,Frosinone,Inter,Livio Marinelli,FT,4.0,4.0
+1557505,E0,2026-12-05,Nottingham Forest,Brighton,Chris Kavanagh,FT,0.0,0.0
+1570482,SP1,2026-12-05,Villarreal,Real Sociedad,Jose Luis Munuera Montero,FT,3.0,1.0
+1575243,D1,2026-12-05,Eintracht Frankfurt,Werder Bremen,Robin Braun,FT,2.0,1.0
+1552249,N1,2026-12-05,Sparta Rotterdam,NEC Nijmegen,Jannick van der Laan,FT,0.0,3.0
+1575561,P1,2026-12-05,Santa Clara,FC Porto,Antonio Nobre,FT,2.0,2.0
+1552244,N1,2026-12-05,AZ Alkmaar,PSV Eindhoven,Serdar Gozubuyuk,FT,1.0,2.0
+1550225,I1,2026-12-05,Napoli,Lecce,Luca Zufferli,FT,0.0,1.0
+1552837,F1,2026-12-05,Lens,Le Havre,Azzedine Souifi,FT,0.0,1.0
+1552840,F1,2026-12-05,Monaco,Angers,Clement Turpin,FT,2.0,1.0
+1552841,F1,2026-12-05,Paris FC,Le Mans,Bastein Dechepy,FT,0.0,0.0
+1552843,F1,2026-12-05,Strasbourg,Lorient,Eric Wattellier,FT,0.0,2.0
+1552248,N1,2026-12-05,Fortuna Sittard,PEC Zwolle,Stan Teuben,FT,0.0,0.0
+1557499,E0,2026-12-05,Brentford,Manchester City,Jarred Gillett,FT,1.0,1.0
+1570476,SP1,2026-12-05,Barcelona,Celta Vigo,Jose Maria Sanchez Martinez,FT,4.0,1.0
+1575555,P1,2026-12-05,SC Braga,Arouca,Joao Pinheiro,FT,3.0,2.0
+1505580,CHL,2026-12-05,Huachipato,Nublense,Rodrigo Carvajal Molina,FT,1.0,1.0
+1505581,CHL,2026-12-05,D. La Serena,A. Italiano,Mathias Riquelme,FT,0.0,0.0
+1505582,CHL,2026-12-05,Deportes Limache,Concepción,Piero Maza Gomez,FT,1.0,0.0
+1505584,CHL,2026-12-05,Palestino,Everton de Vina,Fernando Vejar,FT,0.0,3.0
+1653635,COL,2026-12-05,Bucaramanga,Millonarios,Carlos Andres Marquez Ortega,FT,1.0,0.0
+1653636,COL,2026-12-05,Deportivo Cali,America de Cali,Diego Ulloa Angulo,FT,2.0,2.0
+1653974,USA,2026-12-05,New England Revolution,Columbus Crew,Joseph Dickerson,FT,2.0,1.0
+1653455,MEX,2026-12-06,Cruz Azul,Toluca,Luis Enrique Santander Aguirre,FT,2.0,0.0
+1552247,N1,2026-12-06,Heerenveen,Cambuur,Danny Makkelie,FT,2.0,1.0
+1550221,I1,2026-12-06,Genoa,Torino,Maco Di Loreto,FT,2.0,2.0
+1563301,E1,2026-12-06,Burnley,Preston,Bobby Madley,FT,1.0,1.0
+1570478,SP1,2026-12-06,Osasuna,Elche,Mateo Busquets Ferrer,FT,2.0,0.0
+1552243,N1,2026-12-06,Ajax,Utrecht,Dennis Higler,FT,4.0,0.0
+1552246,N1,2026-12-06,GO Ahead Eagles,Twente,Alex Bos,FT,3.0,2.0
+1550223,I1,2026-12-06,Lazio,Atalanta,Juan Luca Sacchi,FT,2.0,2.0
+1552845,F1,2026-12-06,Estac Troyes,Lyon,Geoffrey Kubler,FT,1.0,2.0
+1557501,E0,2026-12-06,Everton,Fulham,Samuel Barrott,FT,2.0,2.0
+1557504,E0,2026-12-06,Newcastle,Sunderland,Paul Tierney,FT,0.0,1.0
+1575246,D1,2026-12-06,FC Schalke 04,Borussia Dortmund,Sven Jablonski,FT,0.0,1.0
+1505586,CHL,2026-12-06,Universidad de Concepcion,U. Catolica,Dione Rissios,FT,0.0,3.0
+1570474,SP1,2026-12-06,Athletic Club,Real Madrid,Victor Garcia Verdura,FT,1.0,1.0
+1575557,P1,2026-12-06,Estrela,GIL Vicente,Bruno Pires Costa,FT,1.0,0.0
+1575560,P1,2026-12-06,Rio Ave,Casa Pia,Vitor Jorge Fernandes Ferreira,FT,2.0,2.0
+1552245,N1,2026-12-06,ADO Den Haag,Excelsior,Joey Kooij,PST,,
+1552842,F1,2026-12-06,Rennes,Stade Brestois 29,Hakim Ben el Hadj,FT,4.0,3.0
+1557506,E0,2026-12-06,Tottenham,Arsenal,Michael Oliver,FT,1.0,1.0
+1575247,D1,2026-12-06,SV Elversberg,VfB Stuttgart,Max Burda,FT,5.0,2.0
+1550222,I1,2026-12-06,Juventus,Udinese,Rosario Abisso,FT,4.0,0.0
+1653397,USA,2026-12-06,Charlotte,FC Cincinnati,Rosendo Mendoza,FT,3.0,1.0
+1570477,SP1,2026-12-06,Getafe,Valencia,Manuel Jesus Orellana Cid,FT,0.0,3.0
+1575556,P1,2026-12-06,Estoril,Vitória SC,Miguel Bertolo Nogueira,FT,0.0,0.0
+1550217,I1,2026-12-06,AC Milan,Parma,Daniele Chiffi,FT,1.0,0.0
+1552839,F1,2026-12-06,Marseille,Nice,Ruddy Buquet,FT,1.0,0.0
+1570475,SP1,2026-12-06,Atletico Madrid,Real Betis,Adrian Cordero Vega,FT,5.0,6.0
+1575558,P1,2026-12-06,Famalicao,Academico Viseu,Sergio Jose Dos Santos Guelho,FT,3.0,1.0
+1653975,USA,2026-12-06,FC Dallas,St. Louis City,Drew Fischer,FT,0.0,2.0
+1505579,CHL,2026-12-06,Cobresal,Colo Colo,Diego Flores Seguel,FT,1.0,0.0
+1505583,CHL,2026-12-06,O'Higgins,Coquimbo Unido,Cristian Garay,FT,2.0,1.0
+1505585,CHL,2026-12-06,Universidad de Chile,Union La Calera,Hector Jona,FT,0.0,1.0
+1653410,ARG,2026-12-06,River Plate,Independiente,Hernan Mastrangelo,FT,6.0,1.0
+1653637,COL,2026-12-06,Independiente Medellin,Atletico Nacional,Wilmar Roldan,FT,2.0,0.0
+1653638,COL,2026-12-06,Once Caldas,Santa Fe,Santiago Bismarks,FT,0.0,1.0
+1653976,USA,2026-12-06,Vancouver Whitecaps,San Jose Earthquakes,Rubiel Vazquez,FT,4.0,2.0
+1653411,ARG,2026-12-06,Rosario Central,Boca Juniors,Facundo Tello,FT,2.0,0.0
+1653456,MEX,2026-12-06,Guadalajara Chivas,Monterrey,Fernando Hernandez Gomez,FT,1.0,1.0
+1550226,I1,2026-12-07,Venezia,Sassuolo,Daniele Doveri,FT,2.0,1.0
+1550219,I1,2026-12-07,Fiorentina,Cagliari,Kevin Bonacina,FT,3.0,1.0
+1570481,SP1,2026-12-07,Sevilla,Malaga,Francisco Jose Hernandez Maeso,FT,6.0,1.0
+1575554,P1,2026-12-07,Alverca,Moreirense,Anzhony Rodrigues,FT,4.0,2.0
+1563312,E1,2026-12-08,Blackburn,Norwich,Farai Hallam,FT,2.0,2.0
+1563313,E1,2026-12-08,Millwall,Sheffield Utd,David Webb,FT,2.0,2.0
+1563314,E1,2026-12-08,QPR,Wolves,Adam Herczeg,FT,0.0,1.0
+1563315,E1,2026-12-08,Swansea,Bolton,Oliver Langford,FT,1.0,2.0
+1563316,E1,2026-12-08,West Brom,Cardiff,Edward Duckworth,FT,1.0,1.0
+1563318,E1,2026-12-08,Wrexham,Charlton,Lewis Smith,FT,2.0,0.0
+1563311,E1,2026-12-08,Birmingham,Watford,Gavin Ward,FT,3.0,3.0
+1563317,E1,2026-12-08,West Ham,Middlesbrough,Thomas Kirk,FT,0.0,2.0
+1653977,COL,2026-12-08,America de Cali,Bucaramanga,Santiago Bismarks,FT,1.0,2.0
+1653978,COL,2026-12-08,Millonarios,Deportivo Cali,Jose Alexander Ortiz Novoa,FT,2.0,2.0
+1570410,SP1,2026-12-09,Rayo Vallecano,Athletic Club,Jose Maria Sanchez Martinez,FT,0.0,5.0
+1563319,E1,2026-12-09,Derby,Bristol City,Anthony Backhouse,FT,3.0,0.0
+1563320,E1,2026-12-09,Lincoln,Stoke City,Matthew Corlett,FT,2.0,0.0
+1563321,E1,2026-12-09,Preston,Portsmouth,Matt Donohue,FT,0.0,1.0
+1563322,E1,2026-12-09,Southampton,Burnley,Andrew Kitchen,FT,1.0,1.0
+1653979,COL,2026-12-09,Atletico Nacional,Once Caldas,Diego Ulloa Angulo,FT,2.0,2.0
+1653980,COL,2026-12-09,Santa Fe,Independiente Medellin,Carlos Ortega,FT,2.0,0.0
+1654580,MEX,2026-12-10,Cruz Azul,Guadalajara Chivas,Cesar Arturo Ramos,FT,2.0,1.0
+1575253,D1,2026-12-11,Hamburger SV,FC Schalke 04,Richard Hempel,FT,1.0,3.0
+1550236,I1,2026-12-11,Udinese,Frosinone,Andrea Calzavara,FT,2.0,3.0
+1552847,F1,2026-12-11,Auxerre,Toulouse,Willy Delajod,FT,1.0,1.0
+1563324,E1,2026-12-11,Bolton,Wrexham,Gavin Ward,FT,1.0,0.0
+1570486,SP1,2026-12-11,Elche,Sevilla,Jon Ander Gonzalez Esteban,FT,0.0,0.0
+1575563,P1,2026-12-11,Academico Viseu,Arouca,Carlos Macedo,FT,1.0,1.0
+1563329,E1,2026-12-12,Preston,Middlesbrough,Matthew Corlett,NS,,
+1563330,E1,2026-12-12,QPR,Watford,Anthony Backhouse,NS,,
+1563332,E1,2026-12-12,Stoke City,West Brom,John Busby,NS,,
+1570488,SP1,2026-12-12,Levante,Alaves,Mateo Busquets Ferrer,NS,,
+1550228,I1,2026-12-12,Cagliari,Venezia,Ermanno Feliciani,NS,,
+1575250,D1,2026-12-12,Borussia Dortmund,FC Augsburg,Bastian Dankert,NS,,
+1575251,D1,2026-12-12,VfB Stuttgart,Union Berlin,Matthias Jollenbeck,NS,,
+1575254,D1,2026-12-12,1. FC Köln,RB Leipzig,Robert Hartmann,NS,,
+1575256,D1,2026-12-12,SC Paderborn 07,SV Elversberg,Florian Badstubner,NS,,
+1557511,E0,2026-12-12,Fulham,Brentford,Chris Kavanagh,NS,,
+1557513,E0,2026-12-12,Ipswich,Newcastle,Peter Bankes,NS,,
+1557514,E0,2026-12-12,Liverpool,Leeds,Stuart Attwell,NS,,
+1563323,E1,2026-12-12,Blackburn,Derby,Oliver Langford,NS,,
+1563325,E1,2026-12-12,Cardiff,Southampton,Craig Pawson,NS,,
+1563326,E1,2026-12-12,Charlton,Swansea,David Webb,NS,,
+1563328,E1,2026-12-12,Portsmouth,Birmingham,Josh Smith,NS,,
+1563331,E1,2026-12-12,Sheffield Utd,Burnley,Elliot Bell,NS,,
+1563333,E1,2026-12-12,West Ham,Bristol City,Thomas Parsons,NS,,
+1563334,E1,2026-12-12,Wolves,Millwall,Will Finnie,NS,,
+1570492,SP1,2026-12-12,Villarreal,Rayo Vallecano,Javier Alberola Rojas,NS,,
+1552258,N1,2026-12-12,Utrecht,Fortuna Sittard,Ingmar Oostrom,NS,,
+1575566,P1,2026-12-12,Estoril,Santa Clara,Iancu Ioan Vasilica,NS,,
+1552852,F1,2026-12-12,Paris Saint Germain,Paris FC,Francois Letexier,NS,,
+1550233,I1,2026-12-12,Lecce,Sassuolo,Maurizio Mariani,NS,,
+1557515,E0,2026-12-12,Manchester City,Chelsea,Samuel Barrott,NS,,
+1570489,SP1,2026-12-12,Malaga,Barcelona,Miguel Sesma Espinosa,NS,,
+1575249,D1,2026-12-12,Borussia Mönchengladbach,Eintracht Frankfurt,Martin Petersen,NS,,
+1552255,N1,2026-12-12,Heerenveen,GO Ahead Eagles,Serdar Gozubuyuk,NS,,
+1575569,P1,2026-12-12,Maritimo,Rio Ave,Jose Bessa,NS,,
+1550229,I1,2026-12-12,Como,Bologna,Marco Guida,NS,,
+1552846,F1,2026-12-12,Angers,Strasbourg,Jeremie Pignard,NS,,
+1552848,F1,2026-12-12,Stade Brestois 29,Estac Troyes,Marc Bollengier,NS,,
+1552849,F1,2026-12-12,Le Havre,Le Mans,Thomas Vincent,NS,,
+1552851,F1,2026-12-12,Nice,Lens,Eric Wattellier,NS,,
+1552260,N1,2026-12-12,PEC Zwolle,Excelsior,Martijn Vos,NS,,
+1570484,SP1,2026-12-12,Real Betis,Racing Santander,Miguel Angel Ortiz Arias,NS,,
+1575568,P1,2026-12-12,GIL Vicente,Sporting CP,Miguel Bertolo Nogueira,NS,,
+1654478,ARG,2026-12-12,Rosario Central,River Plate,Yael Falcon Perez,NS,,
+1654479,USA,2026-12-12,New England Revolution,Charlotte,Allen Chapman,NS,,
+1654480,USA,2026-12-12,Vancouver Whitecaps,St. Louis City,Jon Freemon,NS,,
+1552256,N1,2026-12-13,PSV Eindhoven,Telstar,Allard Lindhout,NS,,
+1550232,I1,2026-12-13,Lazio,AS Roma,Fabio Maresca,NS,,
+1552254,N1,2026-12-13,Groningen,Feyenoord,Sander van der Eijk,NS,,
+1552259,N1,2026-12-13,Willem II,ADO Den Haag,Dennis Higler,NS,,
+1550230,I1,2026-12-13,Inter,Torino,Luca Zufferli,NS,,
+1552850,F1,2026-12-13,Lorient,Lille,Jeremy Stinat,NS,,
+1557507,E0,2026-12-13,Arsenal,Bournemouth,Andrew Madley,NS,,
+1557508,E0,2026-12-13,Brighton,Everton,Darren England,NS,,
+1557516,E0,2026-12-13,Sunderland,Nottingham Forest,Robert Jones,NS,,
+1563327,E1,2026-12-13,Lincoln,Norwich,Lewis Smith,NS,,
+1575252,D1,2026-12-13,FSV Mainz 05,SC Freiburg,Sascha Stegemann,NS,,
+1575565,P1,2026-12-13,Casa Pia,Nacional,Gustavo Fernandes Correia,NS,,
+1575570,P1,2026-12-13,Moreirense,Famalicao,Claudio Pereira,NS,,
+1552253,N1,2026-12-13,AZ Alkmaar,NEC Nijmegen,Danny Makkelie,NS,,
+1552853,F1,2026-12-13,Rennes,Monaco,Romain Lissorgue,NS,,
+1557509,E0,2026-12-13,Coventry,Aston Villa,Jarred Gillett,NS,,
+1575248,D1,2026-12-13,1899 Hoffenheim,Bayern München,Felix Zwayer,NS,,
+1550235,I1,2026-12-13,Parma,Fiorentina,Davide Massa,NS,,
+1575571,P1,2026-12-13,Vitória SC,Alverca,Antonio Nobre,NS,,
+1575255,D1,2026-12-13,Werder Bremen,Bayer Leverkusen,Soren Storks,NS,,
+1552252,N1,2026-12-13,Ajax,Cambuur,Jeroen Manschot,NS,,
+1550234,I1,2026-12-13,Napoli,AC Milan,Matteo Marcenaro,NS,,
+1552854,F1,2026-12-13,Lyon,Marseille,Clement Turpin,NS,,
+1575567,P1,2026-12-13,FC Porto,Estrela,Joao Goncalves,NS,,

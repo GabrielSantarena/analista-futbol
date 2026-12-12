@@ -1,0 +1,2308 @@
+id,codigo,fecha,local,visitante,goles_local,goles_visitante,terminado
+1407532658,USA,2026-12-05,New England Revolution,Columbus Crew,2.0,1.0,True
+1407245020,COL,2026-12-05,Deportivo Cali,America de Cali,2.0,2.0,True
+1407244169,COL,2026-12-05,Bucaramanga,Millonarios,1.0,0.0,True
+1281252768,CHL,2026-12-05,Palestino,Everton de Vina,0.0,3.0,True
+1281251066,CHL,2026-12-05,Deportes Limache,Concepción,1.0,0.0,True
+1281250215,CHL,2026-12-05,Deportes La Serena,A. Italiano,0.0,0.0,True
+1281249364,CHL,2026-12-05,Huachipato,Ñublense,1.0,1.0,True
+1406607621,ARG,2026-11-29,Boca Juniors,Gimnasia La Plata,1.0,0.0,True
+1405538765,ARG,2026-11-29,Rosario Central,Barracas Central,2.0,2.0,True
+1405537914,ARG,2026-11-28,Instituto Cordoba,River Plate,0.0,1.0,True
+1405539616,ARG,2026-11-28,Vélez Sarsfield,Independiente,1.0,1.0,True
+1403780599,ARG,2026-11-25,Boca Juniors,Independ. Rivadavia,2.0,0.0,True
+1403782301,ARG,2026-11-23,Gimnasia La Plata,Newell’s Old Boys,4.0,2.0,True
+1403783152,ARG,2026-11-22,Instituto Cordoba,Huracan,2.0,1.0,True
+1403784003,ARG,2026-11-22,River Plate,Lanús,3.0,1.0,True
+1403784854,ARG,2026-11-22,Rosario Central,Gimnasia M.,3.0,1.0,True
+1403779748,ARG,2026-11-21,Argentinos Juniors,Independiente,1.0,2.0,True
+1403781450,ARG,2026-11-21,Defensa y Justicia,Barracas Central,0.0,1.0,True
+1403785705,ARG,2026-11-20,Vélez Sarsfield,Belgrano Cordoba,2.0,2.0,True
+1270741216,ARG,2026-11-08,Central Cordoba de Santiago,Lanús,1.0,1.0,True
+1270744620,ARG,2026-11-07,Instituto Cordoba,Newell’s Old Boys,2.0,2.0,True
+1270745471,ARG,2026-11-07,Rosario Central,Estudiantes de Rio Cuarto,2.0,0.0,True
+1270740365,ARG,2026-11-07,Boca Juniors,Defensa y Justicia,1.0,0.0,True
+1270737812,ARG,2026-11-07,Argentinos Juniors,Huracan,0.0,2.0,True
+1270747173,ARG,2026-11-07,Talleres Córdoba,Estudiantes de La Plata,1.0,1.0,True
+1270742918,ARG,2026-11-07,Gimnasia M.,Independ. Rivadavia,1.0,1.0,True
+1270748024,ARG,2026-11-06,Tigre,Sarmiento de Junín,1.0,0.0,True
+1270738663,ARG,2026-11-06,Banfield,Atlético Tucumán,2.0,2.0,True
+1270748875,ARG,2026-11-06,Unión Santa Fe,Vélez Sarsfield,2.0,0.0,True
+1270746322,ARG,2026-11-06,San Lorenzo de Almagro,Platense,0.0,2.0,True
+1270743769,ARG,2026-11-06,Independiente,Deportivo Riestra,2.0,1.0,True
+1270739514,ARG,2026-11-06,Barracas Central,Racing Club,2.0,0.0,True
+1270742067,ARG,2026-11-05,Gimnasia La Plata,Belgrano Cordoba,2.0,1.0,True
+1270736961,ARG,2026-11-05,Aldosivi,River Plate,0.0,2.0,True
+1270731004,ARG,2026-11-02,Independ. Rivadavia,Banfield,3.0,1.0,True
+1270724196,ARG,2026-11-02,Atlético Tucumán,Argentinos Juniors,1.0,2.0,True
+1270733557,ARG,2026-11-02,Platense,Central Cordoba de Santiago,2.0,0.0,True
+1270726749,ARG,2026-11-02,Defensa y Justicia,Independiente,1.0,1.0,True
+1270731855,ARG,2026-11-01,Lanús,Gimnasia M.,1.0,1.0,True
+1270732706,ARG,2026-11-01,Newell’s Old Boys,Unión Santa Fe,1.0,1.0,True
+1270725047,ARG,2026-11-01,Belgrano Cordoba,Barracas Central,2.0,2.0,True
+1270725898,ARG,2026-11-01,Boca Juniors,River Plate,1.0,0.0,True
+1270728451,ARG,2026-10-31,Estudiantes de La Plata,Instituto Cordoba,3.0,3.0,True
+1270736110,ARG,2026-10-31,Vélez Sarsfield,San Lorenzo de Almagro,2.0,2.0,True
+1270727600,ARG,2026-10-31,Deportivo Riestra,Talleres Córdoba,0.0,3.0,True
+1270735259,ARG,2026-10-30,Sarmiento de Junín,Rosario Central,1.0,2.0,True
+1270734408,ARG,2026-10-30,Racing Club,Aldosivi,2.0,1.0,True
+1270730153,ARG,2026-10-30,Huracan,Tigre,0.0,2.0,True
+1270729302,ARG,2026-10-30,Estudiantes de Rio Cuarto,Gimnasia La Plata,1.0,2.0,True
+1270712282,ARG,2026-10-27,Argentinos Juniors,Independ. Rivadavia,1.0,0.0,True
+1270718239,ARG,2026-10-26,Instituto Cordoba,Deportivo Riestra,1.0,0.0,True
+1270723345,ARG,2026-10-26,Unión Santa Fe,Estudiantes de La Plata,3.0,1.0,True
+1270714835,ARG,2026-10-25,Central Cordoba de Santiago,Vélez Sarsfield,0.0,5.0,True
+1270713984,ARG,2026-10-25,Barracas Central,Estudiantes de Rio Cuarto,2.0,1.0,True
+1270719090,ARG,2026-10-25,River Plate,Racing Club,1.0,0.0,True
+1270717388,ARG,2026-10-25,Independiente,Boca Juniors,0.0,1.0,True
+1270711431,ARG,2026-10-25,Aldosivi,Belgrano Cordoba,1.0,0.0,True
+1270719941,ARG,2026-10-24,Rosario Central,Huracan,2.0,0.0,True
+1270720792,ARG,2026-10-24,San Lorenzo de Almagro,Newell’s Old Boys,0.0,0.0,True
+1270721643,ARG,2026-10-24,Talleres Córdoba,Defensa y Justicia,1.0,2.0,True
+1270713133,ARG,2026-10-24,Banfield,Lanús,1.0,1.0,True
+1270722494,ARG,2026-10-23,Tigre,Atlético Tucumán,0.0,1.0,True
+1270716537,ARG,2026-10-23,Gimnasia M.,Platense,1.0,2.0,True
+1270715686,ARG,2026-10-23,Gimnasia La Plata,Sarmiento de Junín,2.0,0.0,True
+1270702921,ARG,2026-10-19,Deportivo Riestra,Unión Santa Fe,1.0,1.0,True
+1270709729,ARG,2026-10-19,Sarmiento de Junín,Barracas Central,1.0,1.0,True
+1270707176,ARG,2026-10-19,Newell’s Old Boys,Central Cordoba de Santiago,2.0,1.0,True
+1270700368,ARG,2026-10-18,Belgrano Cordoba,River Plate,0.0,3.0,True
+1270704623,ARG,2026-10-18,Estudiantes de Rio Cuarto,Aldosivi,2.0,1.0,True
+1270703772,ARG,2026-10-18,Estudiantes de La Plata,San Lorenzo de Almagro,1.0,2.0,True
+1270708878,ARG,2026-10-18,Racing Club,Independiente,1.0,1.0,True
+1270710580,ARG,2026-10-17,Vélez Sarsfield,Gimnasia M.,1.0,0.0,True
+1270698666,ARG,2026-10-17,Atlético Tucumán,Rosario Central,2.0,3.0,True
+1270708027,ARG,2026-10-17,Platense,Lanús,0.0,1.0,True
+1270706325,ARG,2026-10-17,Independ. Rivadavia,Tigre,2.0,2.0,True
+1270699517,ARG,2026-10-17,Banfield,Argentinos Juniors,0.0,1.0,True
+1270701219,ARG,2026-10-16,Boca Juniors,Talleres Córdoba,2.0,1.0,True
+1270702070,ARG,2026-10-16,Defensa y Justicia,Instituto Cordoba,0.0,1.0,True
+1270705474,ARG,2026-10-15,Huracan,Gimnasia La Plata,1.0,2.0,True
+1270683348,ARG,2026-10-14,Sarmiento de Junín,River Plate,1.0,1.0,True
+1270689305,ARG,2026-10-12,Gimnasia M.,Newell’s Old Boys,1.0,0.0,True
+1270691007,ARG,2026-10-12,Lanús,Vélez Sarsfield,2.0,0.0,True
+1270696113,ARG,2026-10-11,Talleres Córdoba,Independiente,0.0,0.0,True
+1270692709,ARG,2026-10-11,Racing Club,Belgrano Cordoba,0.0,2.0,True
+1270694411,ARG,2026-10-11,Rosario Central,Independ. Rivadavia,5.0,0.0,True
+1270691858,ARG,2026-10-11,Platense,Argentinos Juniors,1.0,1.0,True
+1270695262,ARG,2026-10-11,San Lorenzo de Almagro,Deportivo Riestra,1.0,0.0,True
+1270693560,ARG,2026-10-10,River Plate,Estudiantes de Rio Cuarto,1.0,0.0,True
+1270696964,ARG,2026-10-10,Tigre,Banfield,1.0,2.0,True
+1270687603,ARG,2026-10-10,Central Cordoba de Santiago,Estudiantes de La Plata,2.0,2.0,True
+1270686752,ARG,2026-10-10,Barracas Central,Huracan,2.0,0.0,True
+1270697815,ARG,2026-10-09,Unión Santa Fe,Defensa y Justicia,0.0,2.0,True
+1270690156,ARG,2026-10-09,Instituto Cordoba,Boca Juniors,2.0,2.0,True
+1270688454,ARG,2026-10-09,Gimnasia La Plata,Atlético Tucumán,1.0,1.0,True
+1270685901,ARG,2026-10-09,Aldosivi,Sarmiento de Junín,1.0,3.0,True
+1270674838,ARG,2026-10-05,Banfield,Rosario Central,1.0,1.0,True
+1270685050,ARG,2026-10-05,Vélez Sarsfield,Platense,2.0,2.0,True
+1270678242,ARG,2026-10-05,Estudiantes de La Plata,Gimnasia M.,3.0,0.0,True
+1270677391,ARG,2026-10-05,Deportivo Riestra,Central Cordoba de Santiago,1.0,1.0,True
+1270679093,ARG,2026-10-04,Estudiantes de Rio Cuarto,Racing Club,1.0,2.0,True
+1270673136,ARG,2026-10-04,Argentinos Juniors,Tigre,2.0,1.0,True
+1270684199,ARG,2026-10-04,Talleres Córdoba,Belgrano Cordoba,0.0,1.0,True
+1270679944,ARG,2026-10-04,Huracan,Aldosivi,1.0,0.0,True
+1270682497,ARG,2026-10-03,Newell’s Old Boys,Lanús,0.0,0.0,True
+1270673987,ARG,2026-10-03,Atlético Tucumán,Barracas Central,2.0,3.0,True
+1270676540,ARG,2026-10-03,Defensa y Justicia,San Lorenzo de Almagro,3.0,0.0,True
+1270681646,ARG,2026-10-02,Independ. Rivadavia,Gimnasia La Plata,1.0,1.0,True
+1270675689,ARG,2026-10-02,Boca Juniors,Unión Santa Fe,3.0,0.0,True
+1270680795,ARG,2026-10-02,Independiente,Instituto Cordoba,1.0,4.0,True
+1270666328,ARG,2026-09-21,Lanús,Estudiantes de La Plata,2.0,1.0,True
+1270661222,ARG,2026-09-21,Barracas Central,Independ. Rivadavia,0.0,1.0,True
+1270660371,ARG,2026-09-21,Aldosivi,Atlético Tucumán,1.0,0.0,True
+1270672285,ARG,2026-09-20,Vélez Sarsfield,Tigre,3.0,2.0,True
+1270662073,ARG,2026-09-20,Belgrano Cordoba,Estudiantes de Rio Cuarto,2.0,1.0,True
+1270669732,ARG,2026-09-20,Rosario Central,Argentinos Juniors,1.0,0.0,True
+1270667179,ARG,2026-09-20,Platense,Newell’s Old Boys,0.0,1.0,True
+1270670583,ARG,2026-09-20,San Lorenzo de Almagro,Boca Juniors,0.0,2.0,True
+1270665477,ARG,2026-09-19,Instituto Cordoba,Talleres Córdoba,3.0,1.0,True
+1270668881,ARG,2026-09-19,River Plate,Huracan,1.0,2.0,True
+1270671434,ARG,2026-09-19,Unión Santa Fe,Independiente,1.0,2.0,True
+1270664626,ARG,2026-09-19,Gimnasia M.,Deportivo Riestra,0.0,0.0,True
+1270663775,ARG,2026-09-19,Gimnasia La Plata,Banfield,2.0,2.0,True
+1270668030,ARG,2026-09-18,Racing Club,Sarmiento de Junín,3.0,1.0,True
+1270662924,ARG,2026-09-18,Central Cordoba de Santiago,Defensa y Justicia,2.0,2.0,True
+1270656116,ARG,2026-09-14,Instituto Cordoba,Estudiantes de Rio Cuarto,2.0,1.0,True
+1270651861,ARG,2026-09-14,Deportivo Riestra,Lanús,0.0,3.0,True
+1270649308,ARG,2026-09-14,Banfield,Barracas Central,1.0,1.0,True
+1270653563,ARG,2026-09-13,Huracan,Racing Club,2.0,1.0,True
+1270654414,ARG,2026-09-13,Independiente,San Lorenzo de Almagro,1.0,1.0,True
+1270647606,ARG,2026-09-13,Argentinos Juniors,Gimnasia La Plata,1.0,1.0,True
+1270659520,ARG,2026-09-13,Tigre,Rosario Central,0.0,1.0,True
+1270657818,ARG,2026-09-13,Sarmiento de Junín,Belgrano Cordoba,1.0,1.0,True
+1270658669,ARG,2026-09-12,Talleres Córdoba,Unión Santa Fe,2.0,1.0,True
+1270648457,ARG,2026-09-12,Atlético Tucumán,River Plate,1.0,2.0,True
+1270655265,ARG,2026-09-12,Independ. Rivadavia,Aldosivi,4.0,3.0,True
+1270652712,ARG,2026-09-12,Estudiantes de La Plata,Platense,2.0,1.0,True
+1270650159,ARG,2026-09-11,Boca Juniors,Central Cordoba de Santiago,3.0,1.0,True
+1270651010,ARG,2026-09-11,Defensa y Justicia,Gimnasia M.,2.0,0.0,True
+1270656967,ARG,2026-09-11,Newell’s Old Boys,Vélez Sarsfield,1.0,1.0,True
+1270645904,ARG,2026-09-07,Unión Santa Fe,Instituto Cordoba,3.0,2.0,True
+1270635692,ARG,2026-09-07,Barracas Central,Argentinos Juniors,0.0,0.0,True
+1270642500,ARG,2026-09-06,Racing Club,Atlético Tucumán,1.0,2.0,True
+1270643351,ARG,2026-09-06,River Plate,Independ. Rivadavia,3.0,1.0,True
+1270640798,ARG,2026-09-06,Lanús,Defensa y Justicia,1.0,0.0,True
+1270637394,ARG,2026-09-06,Central Cordoba de Santiago,Independiente,0.0,1.0,True
+1270644202,ARG,2026-09-06,Rosario Central,Newell’s Old Boys,1.0,1.0,True
+1270646755,ARG,2026-09-05,Vélez Sarsfield,Estudiantes de La Plata,1.0,0.0,True
+1270645053,ARG,2026-09-05,San Lorenzo de Almagro,Talleres Córdoba,1.0,0.0,True
+1270639947,ARG,2026-09-05,Gimnasia M.,Boca Juniors,2.0,2.0,True
+1270639096,ARG,2026-09-05,Gimnasia La Plata,Tigre,2.0,1.0,True
+1270634841,ARG,2026-09-05,Aldosivi,Banfield,3.0,1.0,True
+1270641649,ARG,2026-09-04,Platense,Deportivo Riestra,1.0,1.0,True
+1270636543,ARG,2026-09-04,Belgrano Cordoba,Huracan,1.0,1.0,True
+1270638245,ARG,2026-09-04,Estudiantes de Rio Cuarto,Sarmiento de Junín,0.0,2.0,True
+1270633139,ARG,2026-08-31,Tigre,Barracas Central,0.0,0.0,True
+1270630586,ARG,2026-08-31,Instituto Cordoba,San Lorenzo de Almagro,1.0,0.0,True
+1270627182,ARG,2026-08-31,Estudiantes de La Plata,Newell’s Old Boys,0.0,0.0,True
+1270625480,ARG,2026-08-31,Defensa y Justicia,Platense,1.0,0.0,True
+1270629735,ARG,2026-08-30,Independ. Rivadavia,Racing Club,3.0,1.0,True
+1270628884,ARG,2026-08-30,Independiente,Gimnasia M.,0.0,3.0,True
+1270622076,ARG,2026-08-30,Argentinos Juniors,Aldosivi,2.0,1.0,True
+1270623778,ARG,2026-08-30,Banfield,River Plate,2.0,3.0,True
+1270632288,ARG,2026-08-29,Talleres Córdoba,Central Cordoba de Santiago,0.0,0.0,True
+1270622927,ARG,2026-08-29,Atlético Tucumán,Belgrano Cordoba,0.0,0.0,True
+1270628033,ARG,2026-08-29,Huracan,Estudiantes de Rio Cuarto,1.0,1.0,True
+1270631437,ARG,2026-08-29,Rosario Central,Gimnasia La Plata,1.0,2.0,True
+1270626331,ARG,2026-08-29,Deportivo Riestra,Vélez Sarsfield,1.0,1.0,True
+1270624629,ARG,2026-08-28,Boca Juniors,Lanús,1.0,0.0,True
+1270633990,ARG,2026-08-28,Unión Santa Fe,Sarmiento de Junín,4.0,1.0,True
+1270620374,ARG,2026-08-24,Talleres Córdoba,Rosario Central,2.0,2.0,True
+1270616119,ARG,2026-08-24,Lanús,Argentinos Juniors,1.0,1.0,True
+1270621225,ARG,2026-08-24,Tigre,Central Cordoba de Santiago,2.0,1.0,True
+1270617821,ARG,2026-08-23,Racing Club,Boca Juniors,1.0,1.0,True
+1270618672,ARG,2026-08-23,River Plate,Vélez Sarsfield,2.0,2.0,True
+1270611864,ARG,2026-08-23,Belgrano Cordoba,Defensa y Justicia,1.0,2.0,True
+1270619523,ARG,2026-08-23,Sarmiento de Junín,Estudiantes de La Plata,2.0,0.0,True
+1270611013,ARG,2026-08-23,Barracas Central,Platense,1.0,2.0,True
+1270616970,ARG,2026-08-22,Newell’s Old Boys,Banfield,2.0,1.0,True
+1270614417,ARG,2026-08-22,Huracan,Deportivo Riestra,0.0,0.0,True
+1270615268,ARG,2026-08-22,Independiente,Independ. Rivadavia,0.0,0.0,True
+1270613566,ARG,2026-08-22,Gimnasia La Plata,Gimnasia M.,2.0,3.0,True
+1270610162,ARG,2026-08-22,Atlético Tucumán,Instituto Cordoba,0.0,0.0,True
+1270612715,ARG,2026-08-21,Estudiantes de Rio Cuarto,San Lorenzo de Almagro,0.0,0.0,True
+1270609311,ARG,2026-08-21,Aldosivi,Unión Santa Fe,1.0,3.0,True
+1270601652,ARG,2026-08-17,Gimnasia M.,Talleres Córdoba,3.0,1.0,True
+1270608460,ARG,2026-08-17,Vélez Sarsfield,Defensa y Justicia,1.0,1.0,True
+1270602503,ARG,2026-08-17,Lanús,Independiente,1.0,3.0,True
+1270600801,ARG,2026-08-17,Estudiantes de Rio Cuarto,Atlético Tucumán,0.0,1.0,True
+1270599099,ARG,2026-08-16,Central Cordoba de Santiago,Instituto Cordoba,0.0,1.0,True
+1270597397,ARG,2026-08-16,Barracas Central,Rosario Central,0.0,1.0,True
+1270605907,ARG,2026-08-16,River Plate,Argentinos Juniors,2.0,0.0,True
+1270607609,ARG,2026-08-16,Sarmiento de Junín,Huracan,2.0,0.0,True
+1270604205,ARG,2026-08-15,Platense,Boca Juniors,1.0,1.0,True
+1270603354,ARG,2026-08-15,Newell’s Old Boys,Deportivo Riestra,2.0,0.0,True
+1270598248,ARG,2026-08-15,Belgrano Cordoba,Independ. Rivadavia,2.0,0.0,True
+1270599950,ARG,2026-08-15,Estudiantes de La Plata,Gimnasia La Plata,4.0,0.0,True
+1270606758,ARG,2026-08-15,San Lorenzo de Almagro,Unión Santa Fe,1.0,0.0,True
+1270596546,ARG,2026-08-15,Aldosivi,Tigre,0.0,0.0,True
+1270605056,ARG,2026-08-14,Racing Club,Banfield,0.0,1.0,True
+1270593993,ARG,2026-08-11,Talleres Córdoba,Lanús,0.0,3.0,True
+1270595695,ARG,2026-08-10,Unión Santa Fe,Central Cordoba de Santiago,1.0,2.0,True
+1270585483,ARG,2026-08-10,Banfield,Belgrano Cordoba,0.0,2.0,True
+1270583781,ARG,2026-08-09,Argentinos Juniors,Racing Club,2.0,1.0,True
+1270588887,ARG,2026-08-09,Gimnasia La Plata,Barracas Central,2.0,0.0,True
+1270587185,ARG,2026-08-09,Defensa y Justicia,Newell’s Old Boys,2.0,1.0,True
+1270593142,ARG,2026-08-09,San Lorenzo de Almagro,Huracan,0.0,2.0,True
+1270591440,ARG,2026-08-08,Instituto Cordoba,Gimnasia M.,1.0,0.0,True
+1270589738,ARG,2026-08-08,Independiente,Platense,0.0,1.0,True
+1270586334,ARG,2026-08-08,Boca Juniors,Vélez Sarsfield,1.0,1.0,True
+1270594844,ARG,2026-08-08,Tigre,River Plate,1.0,0.0,True
+1270588036,ARG,2026-08-08,Deportivo Riestra,Estudiantes de La Plata,2.0,0.0,True
+1270584632,ARG,2026-08-08,Atlético Tucumán,Sarmiento de Junín,1.0,2.0,True
+1270590589,ARG,2026-08-07,Independ. Rivadavia,Estudiantes de Rio Cuarto,2.0,1.0,True
+1270592291,ARG,2026-08-07,Rosario Central,Aldosivi,2.0,1.0,True
+1270570165,ARG,2026-08-06,Unión Santa Fe,Lanús,2.0,1.0,True
+1270569314,ARG,2026-08-05,Tigre,Belgrano Cordoba,0.0,0.0,True
+1270560804,ARG,2026-08-05,Boca Juniors,Estudiantes de La Plata,1.0,0.0,True
+1270576973,ARG,2026-08-03,Huracan,Atlético Tucumán,0.0,0.0,True
+1270572718,ARG,2026-08-03,Central Cordoba de Santiago,San Lorenzo de Almagro,1.0,0.0,True
+1270582930,ARG,2026-08-03,Vélez Sarsfield,Independiente,1.0,0.0,True
+1270579526,ARG,2026-08-03,Platense,Talleres Córdoba,0.0,4.0,True
+1270582079,ARG,2026-08-03,Sarmiento de Junín,Independ. Rivadavia,2.0,1.0,True
+1270577824,ARG,2026-08-02,Lanús,Instituto Cordoba,0.0,1.0,True
+1270581228,ARG,2026-08-02,River Plate,Rosario Central,0.0,1.0,True
+1270578675,ARG,2026-08-02,Newell’s Old Boys,Boca Juniors,2.0,2.0,True
+1270573569,ARG,2026-08-02,Deportivo Riestra,Barracas Central,0.0,1.0,True
+1270571016,ARG,2026-08-02,Aldosivi,Gimnasia La Plata,1.0,2.0,True
+1270580377,ARG,2026-08-01,Racing Club,Tigre,1.0,3.0,True
+1270574420,ARG,2026-08-01,Estudiantes de La Plata,Defensa y Justicia,3.0,0.0,True
+1270571867,ARG,2026-08-01,Belgrano Cordoba,Argentinos Juniors,0.0,1.0,True
+1270576122,ARG,2026-08-01,Gimnasia M.,Unión Santa Fe,2.0,0.0,True
+1270575271,ARG,2026-08-01,Estudiantes de Rio Cuarto,Banfield,0.0,0.0,True
+1270564208,ARG,2026-07-30,Independiente,Newell’s Old Boys,1.0,0.0,True
+1270561655,ARG,2026-07-30,Central Cordoba de Santiago,Atlético Tucumán,0.0,2.0,True
+1270568463,ARG,2026-07-30,Talleres Córdoba,Vélez Sarsfield,1.0,3.0,True
+1270565059,ARG,2026-07-30,Independ. Rivadavia,Huracan,2.0,1.0,True
+1270565910,ARG,2026-07-29,Instituto Cordoba,Platense,2.0,1.0,True
+1270563357,ARG,2026-07-29,Gimnasia La Plata,River Plate,1.0,0.0,True
+1270562506,ARG,2026-07-29,Defensa y Justicia,Deportivo Riestra,2.0,1.0,True
+1270559953,ARG,2026-07-29,Barracas Central,Aldosivi,1.0,0.0,True
+1270566761,ARG,2026-07-28,Rosario Central,Racing Club,0.0,0.0,True
+1270558251,ARG,2026-07-28,Argentinos Juniors,Estudiantes de Rio Cuarto,3.0,0.0,True
+1270567612,ARG,2026-07-28,San Lorenzo de Almagro,Gimnasia M.,1.0,0.0,True
+1270559102,ARG,2026-07-28,Banfield,Sarmiento de Junín,3.0,2.0,True
+1270548039,ARG,2026-07-26,Deportivo Riestra,Boca Juniors,3.0,0.0,True
+1270548890,ARG,2026-07-26,Estudiantes de La Plata,Independiente,0.0,2.0,True
+1270545486,ARG,2026-07-26,Atlético Tucumán,Independ. Rivadavia,0.0,0.0,True
+1270552294,ARG,2026-07-25,Lanús,San Lorenzo de Almagro,1.0,0.0,True
+1270555698,ARG,2026-07-25,River Plate,Barracas Central,0.0,1.0,True
+1270553145,ARG,2026-07-25,Newell’s Old Boys,Talleres Córdoba,1.0,0.0,True
+1270549741,ARG,2026-07-25,Estudiantes de Rio Cuarto,Tigre,1.0,0.0,True
+1270553996,ARG,2026-07-24,Platense,Unión Santa Fe,2.0,2.0,True
+1270551443,ARG,2026-07-24,Huracan,Banfield,1.0,0.0,True
+1270557400,ARG,2026-07-24,Vélez Sarsfield,Instituto Cordoba,1.0,0.0,True
+1270554847,ARG,2026-07-24,Racing Club,Gimnasia La Plata,2.0,1.0,True
+1270550592,ARG,2026-07-24,Gimnasia M.,Central Cordoba de Santiago,1.0,0.0,True
+1270547188,ARG,2026-07-23,Defensa y Justicia,Aldosivi,1.0,1.0,True
+1270556549,ARG,2026-07-23,Sarmiento de Junín,Argentinos Juniors,2.0,3.0,True
+1270546337,ARG,2026-07-23,Belgrano Cordoba,Rosario Central,2.0,1.0,True
+1315172777,ARG,2026-05-24,River Plate,Belgrano Cordoba,2.0,3.0,True
+1314936199,ARG,2026-05-17,Argentinos Juniors,Belgrano Cordoba,1.0,1.0,True
+1314935348,ARG,2026-05-16,River Plate,Rosario Central,1.0,0.0,True
+1314669836,ARG,2026-05-13,River Plate,Gimnasia La Plata,2.0,0.0,True
+1314668985,ARG,2026-05-13,Rosario Central,Racing Club,2.0,1.0,True
+1314668134,ARG,2026-05-12,Argentinos Juniors,Huracan,1.0,0.0,True
+1314667283,ARG,2026-05-12,Belgrano Cordoba,Unión Santa Fe,2.0,0.0,True
+1314100517,ARG,2026-05-10,Vélez Sarsfield,Gimnasia La Plata,0.0,1.0,True
+1314099666,ARG,2026-05-10,River Plate,San Lorenzo de Almagro,1.0,1.0,True
+1314098815,ARG,2026-05-10,Estudiantes de La Plata,Racing Club,0.0,1.0,True
+1314097964,ARG,2026-05-10,Rosario Central,Independiente,3.0,1.0,True
+1314096262,ARG,2026-05-09,Argentinos Juniors,Lanús,2.0,0.0,True
+1314097113,ARG,2026-05-09,Independ. Rivadavia,Unión Santa Fe,1.0,2.0,True
+1314095411,ARG,2026-05-09,Boca Juniors,Huracan,2.0,3.0,True
+1314094560,ARG,2026-05-09,Talleres Córdoba,Belgrano Cordoba,0.0,1.0,True
+1269643426,ARG,2026-05-04,Estudiantes de Rio Cuarto,Instituto Cordoba,0.0,2.0,True
+1269651936,ARG,2026-05-04,Vélez Sarsfield,Newell’s Old Boys,1.0,1.0,True
+1269645128,ARG,2026-05-04,Gimnasia M.,Defensa y Justicia,2.0,1.0,True
+1269648532,ARG,2026-05-03,River Plate,Atlético Tucumán,0.0,1.0,True
+1269649383,ARG,2026-05-03,Rosario Central,Tigre,1.0,1.0,True
+1269647681,ARG,2026-05-03,Racing Club,Huracan,0.0,0.0,True
+1269644277,ARG,2026-05-03,Gimnasia La Plata,Argentinos Juniors,2.0,0.0,True
+1269641724,ARG,2026-05-03,Belgrano Cordoba,Sarmiento de Junín,4.0,0.0,True
+1269640022,ARG,2026-05-03,Aldosivi,Independ. Rivadavia,1.0,1.0,True
+1269646830,ARG,2026-05-02,Platense,Estudiantes de La Plata,0.0,2.0,True
+1269651085,ARG,2026-05-02,Unión Santa Fe,Talleres Córdoba,1.0,1.0,True
+1269650234,ARG,2026-05-02,San Lorenzo de Almagro,Independiente,1.0,2.0,True
+1269642575,ARG,2026-05-02,Central Cordoba de Santiago,Boca Juniors,1.0,2.0,True
+1269645979,ARG,2026-05-02,Lanús,Deportivo Riestra,0.0,0.0,True
+1269640873,ARG,2026-05-02,Barracas Central,Banfield,1.0,2.0,True
+1269734483,ARG,2026-04-27,Huracan,Argentinos Juniors,1.0,2.0,True
+1269741291,ARG,2026-04-27,Vélez Sarsfield,Unión Santa Fe,2.0,2.0,True
+1269729377,ARG,2026-04-26,Atlético Tucumán,Banfield,1.0,1.0,True
+1269737036,ARG,2026-04-26,Newell’s Old Boys,Instituto Cordoba,1.0,1.0,True
+1269730228,ARG,2026-04-26,Belgrano Cordoba,Gimnasia La Plata,0.0,1.0,True
+1269735334,ARG,2026-04-26,Independ. Rivadavia,Gimnasia M.,5.0,1.0,True
+1269739589,ARG,2026-04-25,River Plate,Aldosivi,3.0,1.0,True
+1269740440,ARG,2026-04-25,Sarmiento de Junín,Tigre,1.0,0.0,True
+1269732781,ARG,2026-04-25,Estudiantes de La Plata,Talleres Córdoba,0.0,0.0,True
+1269738738,ARG,2026-04-24,Racing Club,Barracas Central,1.0,1.0,True
+1269737887,ARG,2026-04-24,Platense,San Lorenzo de Almagro,0.0,1.0,True
+1269736185,ARG,2026-04-24,Lanús,Central Cordoba de Santiago,0.0,0.0,True
+1269733632,ARG,2026-04-24,Estudiantes de Rio Cuarto,Rosario Central,1.0,2.0,True
+1269731930,ARG,2026-04-24,Deportivo Riestra,Independiente,2.0,0.0,True
+1269731079,ARG,2026-04-23,Defensa y Justicia,Boca Juniors,0.0,4.0,True
+1269727675,ARG,2026-04-20,Tigre,Huracan,1.0,1.0,True
+1269721718,ARG,2026-04-20,Gimnasia M.,Lanús,1.0,0.0,True
+1269725973,ARG,2026-04-20,San Lorenzo de Almagro,Vélez Sarsfield,0.0,0.0,True
+1269720016,ARG,2026-04-20,Central Cordoba de Santiago,Platense,4.0,3.0,True
+1269718314,ARG,2026-04-20,Banfield,Independ. Rivadavia,0.0,0.0,True
+1269719165,ARG,2026-04-20,Barracas Central,Belgrano Cordoba,0.0,0.0,True
+1269726824,ARG,2026-04-19,Talleres Córdoba,Deportivo Riestra,2.0,0.0,True
+1269725122,ARG,2026-04-19,Rosario Central,Sarmiento de Junín,2.0,1.0,True
+1269724271,ARG,2026-04-19,River Plate,Boca Juniors,0.0,1.0,True
+1269716612,ARG,2026-04-19,Aldosivi,Racing Club,1.0,1.0,True
+1269717463,ARG,2026-04-18,Argentinos Juniors,Atlético Tucumán,1.0,0.0,True
+1269722569,ARG,2026-04-18,Independiente,Defensa y Justicia,3.0,1.0,True
+1269723420,ARG,2026-04-18,Instituto Cordoba,Estudiantes de La Plata,0.0,1.0,True
+1269720867,ARG,2026-04-18,Gimnasia La Plata,Estudiantes de Rio Cuarto,1.0,0.0,True
+1269728526,ARG,2026-04-17,Unión Santa Fe,Newell’s Old Boys,2.0,3.0,True
+1269715761,ARG,2026-04-13,Vélez Sarsfield,Central Cordoba de Santiago,1.0,0.0,True
+1269711506,ARG,2026-04-13,Lanús,Banfield,1.0,0.0,True
+1269714910,ARG,2026-04-13,Sarmiento de Junín,Gimnasia La Plata,1.0,2.0,True
+1269706400,ARG,2026-04-13,Defensa y Justicia,Talleres Córdoba,1.0,2.0,True
+1269714059,ARG,2026-04-12,Racing Club,River Plate,0.0,2.0,True
+1269709804,ARG,2026-04-12,Huracan,Rosario Central,3.0,1.0,True
+1269703847,ARG,2026-04-12,Atlético Tucumán,Tigre,0.0,0.0,True
+1269713208,ARG,2026-04-12,Platense,Gimnasia M.,1.0,1.0,True
+1269712357,ARG,2026-04-12,Newell’s Old Boys,San Lorenzo de Almagro,0.0,0.0,True
+1269708953,ARG,2026-04-11,Estudiantes de Rio Cuarto,Barracas Central,1.0,2.0,True
+1269705549,ARG,2026-04-11,Boca Juniors,Independiente,1.0,1.0,True
+1269708102,ARG,2026-04-11,Estudiantes de La Plata,Unión Santa Fe,2.0,1.0,True
+1269710655,ARG,2026-04-11,Independ. Rivadavia,Argentinos Juniors,3.0,1.0,True
+1269707251,ARG,2026-04-11,Deportivo Riestra,Instituto Cordoba,0.0,1.0,True
+1269704698,ARG,2026-04-10,Belgrano Cordoba,Aldosivi,1.0,0.0,True
+1269697039,ARG,2026-04-06,Instituto Cordoba,Defensa y Justicia,2.0,0.0,True
+1269691933,ARG,2026-04-06,Argentinos Juniors,Banfield,3.0,2.0,True
+1269693635,ARG,2026-04-05,Central Cordoba de Santiago,Newell’s Old Boys,1.0,3.0,True
+1269698741,ARG,2026-04-05,River Plate,Belgrano Cordoba,3.0,0.0,True
+1269694486,ARG,2026-04-05,Gimnasia La Plata,Huracan,0.0,3.0,True
+1269699592,ARG,2026-04-04,Rosario Central,Atlético Tucumán,2.0,1.0,True
+1269696188,ARG,2026-04-04,Independiente,Racing Club,1.0,0.0,True
+1269691082,ARG,2026-04-04,Aldosivi,Estudiantes de Rio Cuarto,0.0,0.0,True
+1269700443,ARG,2026-04-03,San Lorenzo de Almagro,Estudiantes de La Plata,1.0,0.0,True
+1269702996,ARG,2026-04-03,Unión Santa Fe,Deportivo Riestra,2.0,0.0,True
+1269695337,ARG,2026-04-03,Gimnasia M.,Vélez Sarsfield,3.0,2.0,True
+1269701294,ARG,2026-04-02,Talleres Córdoba,Boca Juniors,0.0,1.0,True
+1269702145,ARG,2026-04-02,Tigre,Independ. Rivadavia,0.0,2.0,True
+1269692784,ARG,2026-04-02,Barracas Central,Sarmiento de Junín,1.0,2.0,True
+1269697890,ARG,2026-04-01,Lanús,Platense,0.0,0.0,True
+1269614492,ARG,2026-03-31,Aldosivi,Argentinos Juniors,0.0,2.0,True
+1269601727,ARG,2026-03-26,Argentinos Juniors,Lanús,2.0,1.0,True
+1269683423,ARG,2026-03-25,Deportivo Riestra,San Lorenzo de Almagro,1.0,1.0,True
+1269685976,ARG,2026-03-23,Huracan,Barracas Central,0.0,0.0,True
+1269684274,ARG,2026-03-23,Estudiantes de La Plata,Central Cordoba de Santiago,5.0,0.0,True
+1269687678,ARG,2026-03-22,Independ. Rivadavia,Rosario Central,2.0,0.0,True
+1269678317,ARG,2026-03-22,Argentinos Juniors,Platense,1.0,0.0,True
+1269681721,ARG,2026-03-22,Boca Juniors,Instituto Cordoba,2.0,0.0,True
+1269685125,ARG,2026-03-22,Estudiantes de Rio Cuarto,River Plate,0.0,2.0,True
+1269689380,ARG,2026-03-22,Sarmiento de Junín,Aldosivi,2.0,0.0,True
+1269680870,ARG,2026-03-21,Belgrano Cordoba,Racing Club,1.0,2.0,True
+1269686827,ARG,2026-03-21,Independiente,Talleres Córdoba,1.0,2.0,True
+1269688529,ARG,2026-03-21,Newell’s Old Boys,Gimnasia M.,1.0,0.0,True
+1269682572,ARG,2026-03-21,Defensa y Justicia,Unión Santa Fe,2.0,0.0,True
+1269690231,ARG,2026-03-21,Vélez Sarsfield,Lanús,0.0,1.0,True
+1269680019,ARG,2026-03-20,Banfield,Tigre,1.0,0.0,True
+1269679168,ARG,2026-03-20,Atlético Tucumán,Gimnasia La Plata,1.0,0.0,True
+1269669807,ARG,2026-03-17,Gimnasia M.,Estudiantes de La Plata,1.0,2.0,True
+1269668105,ARG,2026-03-17,Central Cordoba de Santiago,Deportivo Riestra,1.0,0.0,True
+1269671509,ARG,2026-03-17,Lanús,Newell’s Old Boys,5.0,0.0,True
+1269670658,ARG,2026-03-16,Instituto Cordoba,Independiente,2.0,1.0,True
+1269673211,ARG,2026-03-16,Racing Club,Estudiantes de Rio Cuarto,2.0,0.0,True
+1269675764,ARG,2026-03-16,San Lorenzo de Almagro,Defensa y Justicia,2.0,5.0,True
+1269666403,ARG,2026-03-16,Barracas Central,Atlético Tucumán,2.0,1.0,True
+1269665552,ARG,2026-03-16,Aldosivi,Huracan,0.0,0.0,True
+1269677466,ARG,2026-03-15,Unión Santa Fe,Boca Juniors,1.0,1.0,True
+1269676615,ARG,2026-03-15,Tigre,Argentinos Juniors,1.0,1.0,True
+1269674062,ARG,2026-03-15,River Plate,Sarmiento de Junín,2.0,0.0,True
+1269667254,ARG,2026-03-15,Belgrano Cordoba,Talleres Córdoba,0.0,0.0,True
+1269668956,ARG,2026-03-15,Gimnasia La Plata,Independ. Rivadavia,2.0,3.0,True
+1269674913,ARG,2026-03-14,Rosario Central,Banfield,2.0,1.0,True
+1269672360,ARG,2026-03-14,Platense,Vélez Sarsfield,0.0,2.0,True
+1269657893,ARG,2026-03-13,Estudiantes de La Plata,Lanús,0.0,1.0,True
+1269659595,ARG,2026-03-12,Huracan,River Plate,1.0,2.0,True
+1269663850,ARG,2026-03-12,Talleres Córdoba,Instituto Cordoba,2.0,0.0,True
+1269658744,ARG,2026-03-12,Estudiantes de Rio Cuarto,Belgrano Cordoba,0.0,1.0,True
+1269657042,ARG,2026-03-12,Deportivo Riestra,Gimnasia M.,0.0,0.0,True
+1269656191,ARG,2026-03-12,Defensa y Justicia,Central Cordoba de Santiago,1.0,1.0,True
+1269661297,ARG,2026-03-11,Independ. Rivadavia,Barracas Central,1.0,2.0,True
+1269653638,ARG,2026-03-11,Atlético Tucumán,Aldosivi,1.0,1.0,True
+1269655340,ARG,2026-03-11,Boca Juniors,San Lorenzo de Almagro,1.0,1.0,True
+1269654489,ARG,2026-03-11,Banfield,Gimnasia La Plata,1.0,2.0,True
+1269652787,ARG,2026-03-11,Argentinos Juniors,Rosario Central,0.0,0.0,True
+1269662999,ARG,2026-03-10,Sarmiento de Junín,Racing Club,0.0,0.0,True
+1269662148,ARG,2026-03-10,Newell’s Old Boys,Platense,1.0,1.0,True
+1269664701,ARG,2026-03-10,Tigre,Vélez Sarsfield,1.0,1.0,True
+1269660446,ARG,2026-03-10,Independiente,Unión Santa Fe,4.0,4.0,True
+1269620449,ARG,2026-03-04,Lanús,Boca Juniors,0.0,3.0,True
+1269628108,ARG,2026-03-03,Atlético Tucumán,Racing Club,0.0,3.0,True
+1269633214,ARG,2026-03-03,Huracan,Belgrano Cordoba,3.0,1.0,True
+1269637469,ARG,2026-03-03,Sarmiento de Junín,Estudiantes de Rio Cuarto,1.0,0.0,True
+1269634916,ARG,2026-03-02,Independ. Rivadavia,River Plate,1.0,1.0,True
+1269628959,ARG,2026-03-02,Banfield,Aldosivi,2.0,0.0,True
+1269632363,ARG,2026-03-02,Estudiantes de La Plata,Vélez Sarsfield,0.0,1.0,True
+1269631512,ARG,2026-03-02,Deportivo Riestra,Platense,0.0,0.0,True
+1269639171,ARG,2026-03-01,Tigre,Gimnasia La Plata,2.0,2.0,True
+1269630661,ARG,2026-03-01,Defensa y Justicia,Lanús,1.0,1.0,True
+1269635767,ARG,2026-03-01,Instituto Cordoba,Unión Santa Fe,1.0,2.0,True
+1269627257,ARG,2026-03-01,Argentinos Juniors,Barracas Central,1.0,1.0,True
+1269636618,ARG,2026-03-01,Newell’s Old Boys,Rosario Central,0.0,2.0,True
+1269638320,ARG,2026-02-28,Talleres Córdoba,San Lorenzo de Almagro,0.0,0.0,True
+1269634065,ARG,2026-02-28,Independiente,Central Cordoba de Santiago,2.0,0.0,True
+1269629810,ARG,2026-02-28,Boca Juniors,Gimnasia M.,1.0,1.0,True
+1269623853,ARG,2026-02-26,River Plate,Banfield,3.0,1.0,True
+1269617896,ARG,2026-02-26,Estudiantes de Rio Cuarto,Huracan,2.0,0.0,True
+1269625555,ARG,2026-02-26,Sarmiento de Junín,Unión Santa Fe,1.0,3.0,True
+1269623002,ARG,2026-02-26,Racing Club,Independ. Rivadavia,1.0,1.0,True
+1269626406,ARG,2026-02-25,Vélez Sarsfield,Deportivo Riestra,0.0,0.0,True
+1269621300,ARG,2026-02-25,Newell’s Old Boys,Estudiantes de La Plata,0.0,2.0,True
+1269618747,ARG,2026-02-25,Gimnasia La Plata,Rosario Central,1.0,2.0,True
+1269615343,ARG,2026-02-25,Barracas Central,Tigre,2.0,1.0,True
+1269619598,ARG,2026-02-24,Gimnasia M.,Independiente,1.0,1.0,True
+1269616194,ARG,2026-02-24,Belgrano Cordoba,Atlético Tucumán,3.0,1.0,True
+1269617045,ARG,2026-02-24,Central Cordoba de Santiago,Talleres Córdoba,2.0,0.0,True
+1269624704,ARG,2026-02-24,San Lorenzo de Almagro,Instituto Cordoba,1.0,1.0,True
+1269622151,ARG,2026-02-24,Platense,Defensa y Justicia,0.0,0.0,True
+1269612790,ARG,2026-02-22,Unión Santa Fe,Aldosivi,1.0,0.0,True
+1269613641,ARG,2026-02-22,Vélez Sarsfield,River Plate,1.0,0.0,True
+1269611939,ARG,2026-02-22,San Lorenzo de Almagro,Estudiantes de Rio Cuarto,2.0,0.0,True
+1269604280,ARG,2026-02-21,Central Cordoba de Santiago,Tigre,0.0,0.0,True
+1269605982,ARG,2026-02-21,Deportivo Riestra,Huracan,0.0,0.0,True
+1269602578,ARG,2026-02-21,Banfield,Newell’s Old Boys,3.0,0.0,True
+1269610237,ARG,2026-02-21,Platense,Barracas Central,1.0,0.0,True
+1269608535,ARG,2026-02-21,Independ. Rivadavia,Independiente,3.0,2.0,True
+1269611088,ARG,2026-02-20,Rosario Central,Talleres Córdoba,0.0,1.0,True
+1269607684,ARG,2026-02-20,Gimnasia M.,Gimnasia La Plata,0.0,1.0,True
+1269609386,ARG,2026-02-20,Instituto Cordoba,Atlético Tucumán,2.0,1.0,True
+1269603429,ARG,2026-02-20,Boca Juniors,Racing Club,0.0,0.0,True
+1269606833,ARG,2026-02-20,Estudiantes de La Plata,Sarmiento de Junín,1.0,0.0,True
+1269605131,ARG,2026-02-20,Defensa y Justicia,Belgrano Cordoba,1.0,1.0,True
+1269593217,ARG,2026-02-16,Deportivo Riestra,Newell’s Old Boys,1.0,1.0,True
+1269598323,ARG,2026-02-15,Rosario Central,Barracas Central,2.0,0.0,True
+1269597472,ARG,2026-02-15,Instituto Cordoba,Central Cordoba de Santiago,2.0,0.0,True
+1269591515,ARG,2026-02-15,Boca Juniors,Platense,0.0,0.0,True
+1269594068,ARG,2026-02-15,Gimnasia La Plata,Estudiantes de La Plata,0.0,0.0,True
+1269596621,ARG,2026-02-14,Independ. Rivadavia,Belgrano Cordoba,0.0,1.0,True
+1269589813,ARG,2026-02-14,Atlético Tucumán,Estudiantes de Rio Cuarto,4.0,0.0,True
+1269599174,ARG,2026-02-14,Talleres Córdoba,Gimnasia M.,2.0,1.0,True
+1269594919,ARG,2026-02-14,Huracan,Sarmiento de Junín,1.0,0.0,True
+1269590664,ARG,2026-02-14,Banfield,Racing Club,0.0,2.0,True
+1269600876,ARG,2026-02-13,Unión Santa Fe,San Lorenzo de Almagro,0.0,0.0,True
+1269592366,ARG,2026-02-13,Defensa y Justicia,Vélez Sarsfield,1.0,1.0,True
+1269595770,ARG,2026-02-13,Independiente,Lanús,2.0,0.0,True
+1269588962,ARG,2026-02-12,Argentinos Juniors,River Plate,1.0,0.0,True
+1269600025,ARG,2026-02-12,Tigre,Aldosivi,1.0,0.0,True
+1269580452,ARG,2026-02-09,Estudiantes de Rio Cuarto,Independ. Rivadavia,0.0,1.0,True
+1269583005,ARG,2026-02-09,Lanús,Talleres Córdoba,1.0,1.0,True
+1269579601,ARG,2026-02-09,Estudiantes de La Plata,Deportivo Riestra,1.0,0.0,True
+1269577048,ARG,2026-02-09,Barracas Central,Gimnasia La Plata,2.0,0.0,True
+1269588111,ARG,2026-02-08,Vélez Sarsfield,Boca Juniors,2.0,1.0,True
+1269581303,ARG,2026-02-08,Gimnasia M.,Instituto Cordoba,1.0,0.0,True
+1269582154,ARG,2026-02-08,Huracan,San Lorenzo de Almagro,1.0,0.0,True
+1269587260,ARG,2026-02-08,Sarmiento de Junín,Atlético Tucumán,2.0,1.0,True
+1269584707,ARG,2026-02-08,Platense,Independiente,0.0,1.0,True
+1269583856,ARG,2026-02-07,Newell’s Old Boys,Defensa y Justicia,2.0,3.0,True
+1269577899,ARG,2026-02-07,Belgrano Cordoba,Banfield,1.0,0.0,True
+1269586409,ARG,2026-02-07,River Plate,Tigre,1.0,4.0,True
+1269585558,ARG,2026-02-07,Racing Club,Argentinos Juniors,2.0,1.0,True
+1269576197,ARG,2026-02-07,Aldosivi,Rosario Central,1.0,1.0,True
+1269578750,ARG,2026-02-06,Central Cordoba de Santiago,Unión Santa Fe,1.0,0.0,True
+1269571091,ARG,2026-02-03,Instituto Cordoba,Lanús,2.0,2.0,True
+1269570240,ARG,2026-02-03,Independ. Rivadavia,Sarmiento de Junín,2.0,1.0,True
+1269565134,ARG,2026-02-03,Banfield,Estudiantes de Rio Cuarto,2.0,1.0,True
+1269575346,ARG,2026-02-02,Unión Santa Fe,Gimnasia M.,4.0,0.0,True
+1269563432,ARG,2026-02-02,Argentinos Juniors,Belgrano Cordoba,0.0,0.0,True
+1269574495,ARG,2026-02-02,Tigre,Racing Club,3.0,1.0,True
+1269567687,ARG,2026-02-02,Defensa y Justicia,Estudiantes de La Plata,0.0,0.0,True
+1269568538,ARG,2026-02-02,Gimnasia La Plata,Aldosivi,3.0,1.0,True
+1269571942,ARG,2026-02-01,Rosario Central,River Plate,0.0,0.0,True
+1269566836,ARG,2026-02-01,Boca Juniors,Newell’s Old Boys,2.0,0.0,True
+1269565985,ARG,2026-02-01,Barracas Central,Deportivo Riestra,1.0,1.0,True
+1269573644,ARG,2026-01-31,Talleres Córdoba,Platense,1.0,2.0,True
+1269564283,ARG,2026-01-31,Atlético Tucumán,Huracan,1.0,1.0,True
+1269569389,ARG,2026-01-31,Independiente,Vélez Sarsfield,1.0,1.0,True
+1269572793,ARG,2026-01-31,San Lorenzo de Almagro,Central Cordoba de Santiago,1.0,0.0,True
+1269561730,ARG,2026-01-29,Sarmiento de Junín,Banfield,1.0,0.0,True
+1269554922,ARG,2026-01-29,Estudiantes de Rio Cuarto,Argentinos Juniors,0.0,0.0,True
+1269557475,ARG,2026-01-29,Lanús,Unión Santa Fe,2.0,1.0,True
+1269552369,ARG,2026-01-29,Belgrano Cordoba,Tigre,1.0,1.0,True
+1269553220,ARG,2026-01-29,Deportivo Riestra,Defensa y Justicia,0.0,1.0,True
+1269554071,ARG,2026-01-28,Estudiantes de La Plata,Boca Juniors,2.0,1.0,True
+1269560879,ARG,2026-01-28,River Plate,Gimnasia La Plata,2.0,0.0,True
+1269560028,ARG,2026-01-28,Racing Club,Rosario Central,1.0,2.0,True
+1269550667,ARG,2026-01-28,Aldosivi,Barracas Central,0.0,0.0,True
+1269558326,ARG,2026-01-27,Newell’s Old Boys,Independiente,1.0,1.0,True
+1269551518,ARG,2026-01-27,Atlético Tucumán,Central Cordoba de Santiago,0.0,0.0,True
+1269556624,ARG,2026-01-27,Huracan,Independ. Rivadavia,1.0,2.0,True
+1269555773,ARG,2026-01-27,Gimnasia M.,San Lorenzo de Almagro,0.0,1.0,True
+1269562581,ARG,2026-01-27,Vélez Sarsfield,Talleres Córdoba,2.0,1.0,True
+1269559177,ARG,2026-01-26,Platense,Instituto Cordoba,2.0,1.0,True
+1269548965,ARG,2026-01-25,Tigre,Estudiantes de Rio Cuarto,2.0,0.0,True
+1269538753,ARG,2026-01-25,Argentinos Juniors,Sarmiento de Junín,1.0,0.0,True
+1269541306,ARG,2026-01-25,Boca Juniors,Deportivo Riestra,1.0,0.0,True
+1269546412,ARG,2026-01-24,Rosario Central,Belgrano Cordoba,1.0,2.0,True
+1269543008,ARG,2026-01-24,Gimnasia La Plata,Racing Club,2.0,1.0,True
+1269540455,ARG,2026-01-24,Barracas Central,River Plate,0.0,1.0,True
+1269548114,ARG,2026-01-23,Talleres Córdoba,Newell’s Old Boys,2.0,1.0,True
+1269544710,ARG,2026-01-23,Independ. Rivadavia,Atlético Tucumán,2.0,1.0,True
+1269543859,ARG,2026-01-23,Independiente,Estudiantes de La Plata,1.0,1.0,True
+1269547263,ARG,2026-01-23,San Lorenzo de Almagro,Lanús,2.0,3.0,True
+1269545561,ARG,2026-01-22,Instituto Cordoba,Vélez Sarsfield,0.0,1.0,True
+1269542157,ARG,2026-01-22,Central Cordoba de Santiago,Gimnasia M.,0.0,1.0,True
+1269549816,ARG,2026-01-22,Unión Santa Fe,Platense,0.0,0.0,True
+1269539604,ARG,2026-01-22,Banfield,Huracan,1.0,1.0,True
+1269537902,ARG,2026-01-22,Aldosivi,Defensa y Justicia,0.0,0.0,True
+1407053545,ARG,2026-12-06,Rosario Central,Boca Juniors,2.0,0.0,True
+1407534360,USA,2026-12-06,Vancouver Whitecaps,San Jose Earthquakes,4.0,2.0,True
+1407246722,COL,2026-12-06,Once Caldas,Santa Fe,0.0,1.0,True
+1407245871,COL,2026-12-06,Independiente Medellin,Atlético Nacional,2.0,0.0,True
+1407052694,ARG,2026-12-06,River Plate,Independiente,6.0,1.0,True
+1281253619,CHL,2026-12-06,Universidad de Chile,Union La Calera,0.0,1.0,True
+1281251917,CHL,2026-12-06,O'Higgins,Coquimbo Unido,2.0,1.0,True
+1281248513,CHL,2026-12-06,Cobresal,Colo-Colo,1.0,0.0,True
+1407533509,USA,2026-12-06,FC Dallas,St. Louis City SC,0.0,2.0,True
+1407041631,USA,2026-12-06,Charlotte,FC Cincinnati,3.0,1.0,True
+1281254470,CHL,2026-12-06,Universidad de Concepción,Universidad Católica,0.0,3.0,True
+1268629034,ARG,2025-12-13,Racing Club,Estudiantes de La Plata,1.0,1.0,True
+1266969584,ARG,2025-12-08,Gimnasia La Plata,Estudiantes de La Plata,0.0,1.0,True
+1266968733,ARG,2025-12-07,Boca Juniors,Racing Club,0.0,1.0,True
+1266634290,ARG,2025-12-01,Racing Club,Tigre,0.0,0.0,True
+1266479408,ARG,2025-12-01,Barracas Central,Gimnasia La Plata,0.0,2.0,True
+1266459835,ARG,2025-11-30,Boca Juniors,Argentinos Juniors,1.0,0.0,True
+1266458984,ARG,2025-11-29,Estudiantes de La Plata,Central Cordoba de Santiago,0.0,1.0,True
+1265225034,ARG,2025-11-26,Lanús,Tigre,0.0,1.0,True
+1265227587,ARG,2025-11-24,Unión Santa Fe,Gimnasia La Plata,1.0,2.0,True
+1265225885,ARG,2025-11-24,Racing Club,River Plate,3.0,2.0,True
+1265224183,ARG,2025-11-24,Deportivo Riestra,Barracas Central,0.0,1.0,True
+1265229289,ARG,2025-11-23,Boca Juniors,Talleres Córdoba,2.0,0.0,True
+1265226736,ARG,2025-11-23,Rosario Central,Estudiantes de La Plata,0.0,1.0,True
+1265223332,ARG,2025-11-22,Central Cordoba de Santiago,San Lorenzo de Almagro,2.0,1.0,True
+1265228438,ARG,2025-11-22,Vélez Sarsfield,Argentinos Juniors,0.0,2.0,True
+1169530084,ARG,2025-11-17,Platense,Gimnasia La Plata,0.0,3.0,True
+1169523276,ARG,2025-11-17,Belgrano Cordoba,Unión Santa Fe,0.0,0.0,True
+1169522425,ARG,2025-11-17,Barracas Central,Huracan,1.0,1.0,True
+1169520723,ARG,2025-11-17,Defensa y Justicia,Independ. Rivadavia,0.0,2.0,True
+1169524978,ARG,2025-11-16,Boca Juniors,Tigre,2.0,0.0,True
+1169524127,ARG,2025-11-16,Estudiantes de La Plata,Argentinos Juniors,1.0,2.0,True
+1169521574,ARG,2025-11-16,Newell’s Old Boys,Racing Club,0.0,1.0,True
+1169519872,ARG,2025-11-16,Central Cordoba de Santiago,Banfield,1.0,1.0,True
+1169530935,ARG,2025-11-16,Vélez Sarsfield,River Plate,0.0,0.0,True
+1169529233,ARG,2025-11-16,Instituto Cordoba,Talleres Córdoba,0.0,0.0,True
+1169527531,ARG,2025-11-15,Independiente,Rosario Central,1.0,0.0,True
+1169528382,ARG,2025-11-15,San Lorenzo de Almagro,Sarmiento de Junín,1.0,1.0,True
+1169531786,ARG,2025-11-15,San Martín San Juan,Aldosivi,4.0,2.0,True
+1169526680,ARG,2025-11-15,Godoy Cruz,Deportivo Riestra,1.0,1.0,True
+1169525829,ARG,2025-11-14,Lanús,Atlético Tucumán,3.0,1.0,True
+1169511362,ARG,2025-11-10,Independ. Rivadavia,Central Cordoba de Santiago,0.0,0.0,True
+1169507958,ARG,2025-11-10,Argentinos Juniors,Belgrano Cordoba,1.0,0.0,True
+1169516468,ARG,2025-11-10,Deportivo Riestra,Independiente,0.0,1.0,True
+1169513064,ARG,2025-11-10,Gimnasia La Plata,Vélez Sarsfield,2.0,0.0,True
+1169517319,ARG,2025-11-09,Atlético Tucumán,Godoy Cruz,2.0,1.0,True
+1169507107,ARG,2025-11-09,Tigre,Estudiantes de La Plata,1.0,0.0,True
+1169514766,ARG,2025-11-09,Sarmiento de Junín,Instituto Cordoba,2.0,1.0,True
+1169512213,ARG,2025-11-09,Banfield,Aldosivi,0.0,1.0,True
+1169519021,ARG,2025-11-09,Boca Juniors,River Plate,2.0,0.0,True
+1169518170,ARG,2025-11-08,San Martín San Juan,Lanús,1.0,1.0,True
+1169508809,ARG,2025-11-08,Unión Santa Fe,Barracas Central,0.0,0.0,True
+1169513915,ARG,2025-11-08,Talleres Córdoba,Platense,1.0,0.0,True
+1169510511,ARG,2025-11-08,Racing Club,Defensa y Justicia,1.0,0.0,True
+1169509660,ARG,2025-11-08,Huracan,Newell’s Old Boys,0.0,2.0,True
+1169515617,ARG,2025-11-07,Rosario Central,San Lorenzo de Almagro,0.0,0.0,True
+1169506256,ARG,2025-11-03,Banfield,Lanús,2.0,1.0,True
+1169498597,ARG,2025-11-03,Belgrano Cordoba,Tigre,0.0,0.0,True
+1169495193,ARG,2025-11-03,Central Cordoba de Santiago,Racing Club,0.0,0.0,True
+1169503703,ARG,2025-11-03,Platense,Sarmiento de Junín,1.0,1.0,True
+1169496044,ARG,2025-11-03,Defensa y Justicia,Huracan,1.0,3.0,True
+1169505405,ARG,2025-11-02,River Plate,Gimnasia La Plata,0.0,1.0,True
+1169500299,ARG,2025-11-02,Godoy Cruz,San Martín San Juan,0.0,0.0,True
+1169499448,ARG,2025-11-02,Estudiantes de La Plata,Boca Juniors,1.0,2.0,True
+1169501150,ARG,2025-11-01,Independiente,Atlético Tucumán,3.0,0.0,True
+1169504554,ARG,2025-11-01,Vélez Sarsfield,Talleres Córdoba,0.0,1.0,True
+1169497746,ARG,2025-11-01,Barracas Central,Argentinos Juniors,2.0,0.0,True
+1169494342,ARG,2025-11-01,Aldosivi,Independ. Rivadavia,3.0,1.0,True
+1169502852,ARG,2025-10-31,Instituto Cordoba,Rosario Central,1.0,3.0,True
+1169496895,ARG,2025-10-31,Newell’s Old Boys,Unión Santa Fe,0.0,1.0,True
+1169502001,ARG,2025-10-31,San Lorenzo de Almagro,Deportivo Riestra,1.0,0.0,True
+1169473067,ARG,2025-10-27,Barracas Central,Boca Juniors,1.0,3.0,True
+1169402434,ARG,2025-10-24,Independiente,Platense,3.0,0.0,True
+1169416050,ARG,2025-10-24,Sarmiento de Junín,Rosario Central,0.0,1.0,True
+1169484981,ARG,2025-10-22,Huracan,Central Cordoba de Santiago,0.0,1.0,True
+1169484130,ARG,2025-10-21,Unión Santa Fe,Defensa y Justicia,3.0,0.0,True
+1169490938,ARG,2025-10-20,Atlético Tucumán,San Lorenzo de Almagro,1.0,2.0,True
+1169490087,ARG,2025-10-20,Deportivo Riestra,Instituto Cordoba,1.0,0.0,True
+1169482428,ARG,2025-10-20,Tigre,Barracas Central,2.0,2.0,True
+1169491789,ARG,2025-10-19,San Martín San Juan,Independiente,1.0,0.0,True
+1169489236,ARG,2025-10-19,Rosario Central,Platense,1.0,0.0,True
+1169493491,ARG,2025-10-19,Estudiantes de La Plata,Gimnasia La Plata,2.0,0.0,True
+1169488385,ARG,2025-10-19,Sarmiento de Junín,Vélez Sarsfield,0.0,2.0,True
+1169487534,ARG,2025-10-18,Talleres Córdoba,River Plate,0.0,2.0,True
+1169481577,ARG,2025-10-18,Boca Juniors,Belgrano Cordoba,1.0,2.0,True
+1169486683,ARG,2025-10-18,Independ. Rivadavia,Banfield,1.0,2.0,True
+1169492640,ARG,2025-10-17,Lanús,Godoy Cruz,2.0,0.0,True
+1169483279,ARG,2025-10-17,Argentinos Juniors,Newell’s Old Boys,3.0,1.0,True
+1169485832,ARG,2025-10-17,Racing Club,Aldosivi,1.0,0.0,True
+1169477322,ARG,2025-10-13,Platense,Deportivo Riestra,1.0,1.0,True
+1169474769,ARG,2025-10-12,Independiente,Lanús,0.0,2.0,True
+1169479024,ARG,2025-10-12,River Plate,Sarmiento de Junín,0.0,1.0,True
+1169480726,ARG,2025-10-12,Independ. Rivadavia,Godoy Cruz,0.0,0.0,True
+1169476471,ARG,2025-10-12,Instituto Cordoba,Atlético Tucumán,2.0,0.0,True
+1169469663,ARG,2025-10-12,Aldosivi,Huracan,2.0,0.0,True
+1169478173,ARG,2025-10-11,Vélez Sarsfield,Rosario Central,1.0,2.0,True
+1169473918,ARG,2025-10-11,Belgrano Cordoba,Estudiantes de La Plata,1.0,1.0,True
+1169468812,ARG,2025-10-11,Banfield,Racing Club,1.0,3.0,True
+1169479875,ARG,2025-10-11,Gimnasia La Plata,Talleres Córdoba,1.0,2.0,True
+1169472216,ARG,2025-10-10,Newell’s Old Boys,Tigre,1.0,1.0,True
+1169470514,ARG,2025-10-10,Central Cordoba de Santiago,Unión Santa Fe,3.0,1.0,True
+1169471365,ARG,2025-10-10,Defensa y Justicia,Argentinos Juniors,1.0,0.0,True
+1169475620,ARG,2025-10-10,San Lorenzo de Almagro,San Martín San Juan,0.0,1.0,True
+1169461153,ARG,2025-10-06,Racing Club,Independ. Rivadavia,0.0,0.0,True
+1169463706,ARG,2025-10-06,Deportivo Riestra,Vélez Sarsfield,2.0,2.0,True
+1169462855,ARG,2025-10-05,Rosario Central,River Plate,2.0,1.0,True
+1169456898,ARG,2025-10-05,Boca Juniors,Newell’s Old Boys,5.0,0.0,True
+1169467961,ARG,2025-10-05,Talleres Córdoba,Belgrano Cordoba,0.0,0.0,True
+1169456047,ARG,2025-10-05,Estudiantes de La Plata,Barracas Central,1.0,1.0,True
+1169467110,ARG,2025-10-05,Godoy Cruz,Independiente,1.0,1.0,True
+1169466259,ARG,2025-10-04,Lanús,San Lorenzo de Almagro,2.0,1.0,True
+1169464557,ARG,2025-10-04,Atlético Tucumán,Platense,2.0,0.0,True
+1169460302,ARG,2025-10-04,Huracan,Banfield,1.0,0.0,True
+1169465408,ARG,2025-10-04,San Martín San Juan,Instituto Cordoba,0.0,0.0,True
+1169462004,ARG,2025-10-04,Sarmiento de Junín,Gimnasia La Plata,0.0,1.0,True
+1169459451,ARG,2025-10-03,Unión Santa Fe,Aldosivi,0.0,2.0,True
+1169458600,ARG,2025-10-03,Argentinos Juniors,Central Cordoba de Santiago,0.0,0.0,True
+1169457749,ARG,2025-10-03,Tigre,Defensa y Justicia,1.0,1.0,True
+1169447537,ARG,2025-09-30,Newell’s Old Boys,Estudiantes de La Plata,1.0,1.0,True
+1169451792,ARG,2025-09-29,Vélez Sarsfield,Atlético Tucumán,3.0,1.0,True
+1169448388,ARG,2025-09-29,Barracas Central,Belgrano Cordoba,1.0,1.0,True
+1169450090,ARG,2025-09-28,Instituto Cordoba,Lanús,0.0,0.0,True
+1169443282,ARG,2025-09-28,Independ. Rivadavia,Huracan,0.0,0.0,True
+1169452643,ARG,2025-09-28,River Plate,Deportivo Riestra,1.0,2.0,True
+1169455196,ARG,2025-09-28,Racing Club,Independiente,0.0,0.0,True
+1169454345,ARG,2025-09-27,Talleres Córdoba,Sarmiento de Junín,1.0,0.0,True
+1169446686,ARG,2025-09-27,Defensa y Justicia,Boca Juniors,2.0,1.0,True
+1169449239,ARG,2025-09-27,San Lorenzo de Almagro,Godoy Cruz,2.0,0.0,True
+1169453494,ARG,2025-09-27,Gimnasia La Plata,Rosario Central,0.0,3.0,True
+1169444984,ARG,2025-09-27,Aldosivi,Argentinos Juniors,0.0,2.0,True
+1169445835,ARG,2025-09-26,Central Cordoba de Santiago,Tigre,0.0,1.0,True
+1169450941,ARG,2025-09-26,Platense,San Martín San Juan,2.0,2.0,True
+1169444133,ARG,2025-09-26,Banfield,Unión Santa Fe,0.0,0.0,True
+1169430517,ARG,2025-09-22,Belgrano Cordoba,Newell’s Old Boys,3.0,0.0,True
+1169431368,ARG,2025-09-22,Estudiantes de La Plata,Defensa y Justicia,1.0,0.0,True
+1169432219,ARG,2025-09-21,Boca Juniors,Central Cordoba de Santiago,2.0,2.0,True
+1169436474,ARG,2025-09-21,Rosario Central,Talleres Córdoba,1.0,1.0,True
+1169433921,ARG,2025-09-21,Argentinos Juniors,Banfield,3.0,0.0,True
+1169440729,ARG,2025-09-21,Godoy Cruz,Instituto Cordoba,1.0,1.0,True
+1169441580,ARG,2025-09-21,Independiente,San Lorenzo de Almagro,1.0,1.0,True
+1169433070,ARG,2025-09-21,Tigre,Aldosivi,2.0,0.0,True
+1169438176,ARG,2025-09-20,Atlético Tucumán,River Plate,2.0,0.0,True
+1169434772,ARG,2025-09-20,Unión Santa Fe,Independ. Rivadavia,2.0,2.0,True
+1169442431,ARG,2025-09-20,Barracas Central,Sarmiento de Junín,0.0,1.0,True
+1169439878,ARG,2025-09-19,Lanús,Platense,2.0,1.0,True
+1169439027,ARG,2025-09-19,San Martín San Juan,Vélez Sarsfield,1.0,2.0,True
+1169435623,ARG,2025-09-19,Huracan,Racing Club,0.0,2.0,True
+1169437325,ARG,2025-09-19,Deportivo Riestra,Gimnasia La Plata,1.0,0.0,True
+1169425411,ARG,2025-09-14,Tigre,Talleres Córdoba,0.0,0.0,True
+1169423709,ARG,2025-09-14,Defensa y Justicia,Platense,1.0,2.0,True
+1169428815,ARG,2025-09-14,Rosario Central,Boca Juniors,1.0,1.0,True
+1169424560,ARG,2025-09-14,Gimnasia La Plata,Unión Santa Fe,1.0,3.0,True
+1169422858,ARG,2025-09-14,Instituto Cordoba,Argentinos Juniors,2.0,0.0,True
+1169429666,ARG,2025-09-13,Sarmiento de Junín,Aldosivi,2.0,0.0,True
+1169418603,ARG,2025-09-13,Estudiantes de La Plata,River Plate,1.0,2.0,True
+1169417752,ARG,2025-09-13,Independiente,Banfield,0.0,1.0,True
+1169420305,ARG,2025-09-13,Godoy Cruz,Barracas Central,0.0,0.0,True
+1169422007,ARG,2025-09-12,Newell’s Old Boys,Atlético Tucumán,2.0,0.0,True
+1169421156,ARG,2025-09-12,Lanús,Independ. Rivadavia,1.0,0.0,True
+1169427113,ARG,2025-09-12,Racing Club,San Lorenzo de Almagro,2.0,0.0,True
+1169419454,ARG,2025-09-12,Huracan,Vélez Sarsfield,0.0,0.0,True
+1169426262,ARG,2025-09-12,Deportivo Riestra,Central Cordoba de Santiago,2.0,0.0,True
+1169427964,ARG,2025-09-11,Belgrano Cordoba,San Martín San Juan,0.0,0.0,True
+1169411795,ARG,2025-09-01,Platense,Godoy Cruz,1.0,3.0,True
+1169414348,ARG,2025-09-01,Gimnasia La Plata,Atlético Tucumán,1.0,0.0,True
+1169404987,ARG,2025-08-31,Racing Club,Unión Santa Fe,2.0,3.0,True
+1169413497,ARG,2025-08-31,River Plate,San Martín San Juan,2.0,0.0,True
+1169415199,ARG,2025-08-31,Talleres Córdoba,Deportivo Riestra,0.0,1.0,True
+1169409242,ARG,2025-08-31,Defensa y Justicia,Belgrano Cordoba,2.0,1.0,True
+1169407540,ARG,2025-08-31,Aldosivi,Boca Juniors,0.0,2.0,True
+1169412646,ARG,2025-08-30,Vélez Sarsfield,Lanús,3.0,0.0,True
+1169408391,ARG,2025-08-30,Central Cordoba de Santiago,Estudiantes de La Plata,2.0,0.0,True
+1169405838,ARG,2025-08-30,Independ. Rivadavia,Argentinos Juniors,2.0,1.0,True
+1169416901,ARG,2025-08-30,San Lorenzo de Almagro,Huracan,0.0,0.0,True
+1169410944,ARG,2025-08-29,Instituto Cordoba,Independiente,0.0,0.0,True
+1169410093,ARG,2025-08-29,Newell’s Old Boys,Barracas Central,1.0,2.0,True
+1169406689,ARG,2025-08-29,Banfield,Tigre,1.0,0.0,True
+1169400732,ARG,2025-08-25,Lanús,River Plate,1.0,1.0,True
+1169393924,ARG,2025-08-25,Estudiantes de La Plata,Aldosivi,1.0,0.0,True
+1169393073,ARG,2025-08-25,Belgrano Cordoba,Central Cordoba de Santiago,0.0,3.0,True
+1169401583,ARG,2025-08-25,Godoy Cruz,Vélez Sarsfield,0.0,2.0,True
+1169398179,ARG,2025-08-25,Deportivo Riestra,Sarmiento de Junín,3.0,0.0,True
+1169394775,ARG,2025-08-24,Boca Juniors,Banfield,2.0,0.0,True
+1169396477,ARG,2025-08-24,Argentinos Juniors,Racing Club,4.0,1.0,True
+1169397328,ARG,2025-08-24,Unión Santa Fe,Huracan,1.0,1.0,True
+1169399881,ARG,2025-08-23,San Martín San Juan,Gimnasia La Plata,1.0,0.0,True
+1169399030,ARG,2025-08-23,Atlético Tucumán,Talleres Córdoba,3.0,0.0,True
+1169404136,ARG,2025-08-23,Rosario Central,Newell’s Old Boys,1.0,0.0,True
+1169403285,ARG,2025-08-23,San Lorenzo de Almagro,Instituto Cordoba,1.0,0.0,True
+1169395626,ARG,2025-08-22,Tigre,Independ. Rivadavia,1.0,1.0,True
+1169392222,ARG,2025-08-22,Barracas Central,Defensa y Justicia,1.0,1.0,True
+1169388818,ARG,2025-08-18,Talleres Córdoba,San Martín San Juan,0.0,0.0,True
+1169389669,ARG,2025-08-18,Sarmiento de Junín,Atlético Tucumán,2.0,2.0,True
+1169381159,ARG,2025-08-17,Independ. Rivadavia,Boca Juniors,0.0,3.0,True
+1169387116,ARG,2025-08-17,River Plate,Godoy Cruz,4.0,2.0,True
+1169383712,ARG,2025-08-17,Central Cordoba de Santiago,Barracas Central,1.0,1.0,True
+1169382010,ARG,2025-08-17,Banfield,Estudiantes de La Plata,3.0,2.0,True
+1169387967,ARG,2025-08-17,Gimnasia La Plata,Lanús,1.0,2.0,True
+1169384563,ARG,2025-08-17,Defensa y Justicia,Newell’s Old Boys,1.0,1.0,True
+1169386265,ARG,2025-08-16,Vélez Sarsfield,Independiente,2.0,1.0,True
+1169390520,ARG,2025-08-16,Rosario Central,Deportivo Riestra,1.0,1.0,True
+1169379457,ARG,2025-08-16,Huracan,Argentinos Juniors,1.0,0.0,True
+1169385414,ARG,2025-08-16,Platense,San Lorenzo de Almagro,2.0,1.0,True
+1169380308,ARG,2025-08-15,Racing Club,Tigre,1.0,2.0,True
+1169391371,ARG,2025-08-15,Instituto Cordoba,Unión Santa Fe,0.0,4.0,True
+1169382861,ARG,2025-08-15,Aldosivi,Belgrano Cordoba,0.0,0.0,True
+1169378606,ARG,2025-08-11,Defensa y Justicia,Deportivo Riestra,1.0,0.0,True
+1169371798,ARG,2025-08-10,Argentinos Juniors,Unión Santa Fe,1.0,0.0,True
+1169377755,ARG,2025-08-10,Instituto Cordoba,Platense,1.0,1.0,True
+1169367543,ARG,2025-08-10,Barracas Central,Aldosivi,3.0,1.0,True
+1169372649,ARG,2025-08-09,Atlético Tucumán,Rosario Central,0.0,0.0,True
+1169368394,ARG,2025-08-09,Belgrano Cordoba,Banfield,2.0,1.0,True
+1169376053,ARG,2025-08-09,Independiente,River Plate,0.0,0.0,True
+1169370096,ARG,2025-08-09,Boca Juniors,Racing Club,1.0,1.0,True
+1169373500,ARG,2025-08-09,San Martín San Juan,Sarmiento de Junín,0.0,1.0,True
+1169374351,ARG,2025-08-08,Lanús,Talleres Córdoba,1.0,0.0,True
+1169366692,ARG,2025-08-08,Newell’s Old Boys,Central Cordoba de Santiago,1.0,1.0,True
+1169370947,ARG,2025-08-08,Tigre,Huracan,0.0,1.0,True
+1169369245,ARG,2025-08-07,Estudiantes de La Plata,Independ. Rivadavia,2.0,1.0,True
+1169376904,ARG,2025-08-07,San Lorenzo de Almagro,Vélez Sarsfield,1.0,0.0,True
+1169375202,ARG,2025-08-07,Godoy Cruz,Gimnasia La Plata,1.0,2.0,True
+1169357331,ARG,2025-07-28,Banfield,Barracas Central,1.0,3.0,True
+1169359033,ARG,2025-07-28,Central Cordoba de Santiago,Defensa y Justicia,2.0,1.0,True
+1169364990,ARG,2025-07-28,Deportivo Riestra,Atlético Tucumán,1.0,0.0,True
+1169360735,ARG,2025-07-27,River Plate,San Lorenzo de Almagro,0.0,0.0,True
+1169354778,ARG,2025-07-27,Huracan,Boca Juniors,1.0,0.0,True
+1169362437,ARG,2025-07-27,Talleres Córdoba,Godoy Cruz,0.0,0.0,True
+1169361586,ARG,2025-07-27,Gimnasia La Plata,Independiente,1.0,0.0,True
+1169355629,ARG,2025-07-26,Racing Club,Estudiantes de La Plata,0.0,1.0,True
+1169365841,ARG,2025-07-26,Platense,Argentinos Juniors,0.0,0.0,True
+1169359884,ARG,2025-07-26,Vélez Sarsfield,Instituto Cordoba,0.0,0.0,True
+1169364139,ARG,2025-07-26,Rosario Central,San Martín San Juan,0.0,0.0,True
+1169358182,ARG,2025-07-26,Aldosivi,Newell’s Old Boys,0.0,0.0,True
+1169356480,ARG,2025-07-25,Independ. Rivadavia,Belgrano Cordoba,0.0,0.0,True
+1169353927,ARG,2025-07-25,Unión Santa Fe,Tigre,0.0,0.0,True
+1169363288,ARG,2025-07-25,Sarmiento de Junín,Lanús,0.0,2.0,True
+1169347119,ARG,2025-07-21,San Martín San Juan,Deportivo Riestra,3.0,2.0,True
+1169341162,ARG,2025-07-21,Defensa y Justicia,Aldosivi,2.0,0.0,True
+1169344566,ARG,2025-07-21,Estudiantes de La Plata,Huracan,2.0,1.0,True
+1169349672,ARG,2025-07-20,Independiente,Talleres Córdoba,1.0,2.0,True
+1169343715,ARG,2025-07-20,Belgrano Cordoba,Racing Club,0.0,1.0,True
+1169346268,ARG,2025-07-20,Tigre,Argentinos Juniors,2.0,1.0,True
+1169342013,ARG,2025-07-20,Newell’s Old Boys,Banfield,1.0,2.0,True
+1169342864,ARG,2025-07-20,Barracas Central,Independ. Rivadavia,0.0,3.0,True
+1169351374,ARG,2025-07-19,Instituto Cordoba,River Plate,0.0,4.0,True
+1169352225,ARG,2025-07-19,Platense,Vélez Sarsfield,0.0,0.0,True
+1169348821,ARG,2025-07-19,Godoy Cruz,Sarmiento de Junín,0.0,0.0,True
+1169347970,ARG,2025-07-19,Lanús,Rosario Central,0.0,1.0,True
+1169350523,ARG,2025-07-19,San Lorenzo de Almagro,Gimnasia La Plata,0.0,0.0,True
+1169353076,ARG,2025-07-18,Atlético Tucumán,Central Cordoba de Santiago,1.0,1.0,True
+1169345417,ARG,2025-07-18,Boca Juniors,Unión Santa Fe,1.0,1.0,True
+1169334354,ARG,2025-07-14,Vélez Sarsfield,Tigre,2.0,1.0,True
+1169329248,ARG,2025-07-14,Unión Santa Fe,Estudiantes de La Plata,1.0,0.0,True
+1169332652,ARG,2025-07-14,Banfield,Defensa y Justicia,0.0,0.0,True
+1169339460,ARG,2025-07-14,Deportivo Riestra,Lanús,1.0,0.0,True
+1169335205,ARG,2025-07-13,River Plate,Platense,3.0,1.0,True
+1169328397,ARG,2025-07-13,Argentinos Juniors,Boca Juniors,0.0,0.0,True
+1169340311,ARG,2025-07-13,Atlético Tucumán,San Martín San Juan,2.0,1.0,True
+1169331801,ARG,2025-07-13,Independ. Rivadavia,Newell’s Old Boys,1.0,2.0,True
+1169337758,ARG,2025-07-13,Sarmiento de Junín,Independiente,2.0,2.0,True
+1169330950,ARG,2025-07-12,Racing Club,Barracas Central,0.0,1.0,True
+1169336056,ARG,2025-07-12,Gimnasia La Plata,Instituto Cordoba,0.0,1.0,True
+1169330099,ARG,2025-07-12,Huracan,Belgrano Cordoba,0.0,3.0,True
+1169338609,ARG,2025-07-12,Rosario Central,Godoy Cruz,1.0,1.0,True
+1169336907,ARG,2025-07-11,Talleres Córdoba,San Lorenzo de Almagro,1.0,2.0,True
+1169333503,ARG,2025-07-11,Aldosivi,Central Cordoba de Santiago,0.0,0.0,True
+1171446536,ARG,2025-06-01,Huracan,Platense,0.0,1.0,True
+1171049119,ARG,2025-05-25,San Lorenzo de Almagro,Platense,0.0,1.0,True
+1171048268,ARG,2025-05-24,Independiente,Huracan,0.0,0.0,True
+1170391296,ARG,2025-05-20,River Plate,Platense,1.0,1.0,True
+1170390445,ARG,2025-05-19,Boca Juniors,Independiente,0.0,1.0,True
+1170389594,ARG,2025-05-19,Argentinos Juniors,San Lorenzo de Almagro,1.0,1.0,True
+1170388743,ARG,2025-05-18,Rosario Central,Huracan,0.0,1.0,True
+1169726665,ARG,2025-05-12,River Plate,Barracas Central,3.0,0.0,True
+1169725814,ARG,2025-05-11,Huracan,Deportivo Riestra,3.0,2.0,True
+1169724963,ARG,2025-05-11,Argentinos Juniors,Instituto Cordoba,3.0,1.0,True
+1169724112,ARG,2025-05-11,Independiente,Independ. Rivadavia,1.0,0.0,True
+1169723261,ARG,2025-05-10,Boca Juniors,Lanús,0.0,0.0,True
+1169722410,ARG,2025-05-10,Racing Club,Platense,0.0,1.0,True
+1169721559,ARG,2025-05-10,Rosario Central,Estudiantes de La Plata,2.0,0.0,True
+1169720708,ARG,2025-05-10,San Lorenzo de Almagro,Tigre,2.0,1.0,True
+1135673049,ARG,2025-05-04,River Plate,Vélez Sarsfield,4.0,1.0,True
+1135667092,ARG,2025-05-04,Tigre,Boca Juniors,1.0,1.0,True
+1135673900,ARG,2025-05-04,San Martín San Juan,Aldosivi,0.0,3.0,True
+1135672198,ARG,2025-05-04,Gimnasia La Plata,Platense,1.0,0.0,True
+1135667943,ARG,2025-05-03,Atlético Tucumán,Lanús,1.0,0.0,True
+1135664539,ARG,2025-05-03,Huracan,Barracas Central,0.0,1.0,True
+1135669645,ARG,2025-05-03,Rosario Central,Independiente,1.0,0.0,True
+1135671347,ARG,2025-05-03,Talleres Córdoba,Instituto Cordoba,1.0,2.0,True
+1135670496,ARG,2025-05-03,Sarmiento de Junín,San Lorenzo de Almagro,1.0,1.0,True
+1135668794,ARG,2025-05-03,Deportivo Riestra,Godoy Cruz,3.0,0.0,True
+1135665390,ARG,2025-05-02,Unión Santa Fe,Belgrano Cordoba,1.0,1.0,True
+1135666241,ARG,2025-05-02,Argentinos Juniors,Estudiantes de La Plata,4.0,0.0,True
+1135663688,ARG,2025-05-02,Racing Club,Newell’s Old Boys,1.0,0.0,True
+1135662837,ARG,2025-05-02,Independ. Rivadavia,Defensa y Justicia,3.0,2.0,True
+1135661986,ARG,2025-05-02,Banfield,Central Cordoba de Santiago,3.0,1.0,True
+1135643264,ARG,2025-04-30,Atlético Tucumán,Independiente,2.0,0.0,True
+1135656029,ARG,2025-04-29,Platense,Talleres Córdoba,2.0,1.0,True
+1135651774,ARG,2025-04-29,Newell’s Old Boys,Huracan,2.0,0.0,True
+1135655178,ARG,2025-04-28,Vélez Sarsfield,Gimnasia La Plata,1.0,0.0,True
+1135653476,ARG,2025-04-28,Central Cordoba de Santiago,Independ. Rivadavia,1.0,2.0,True
+1135652625,ARG,2025-04-28,Defensa y Justicia,Racing Club,1.0,2.0,True
+1135649221,ARG,2025-04-28,Estudiantes de La Plata,Tigre,0.0,0.0,True
+1135659433,ARG,2025-04-28,Godoy Cruz,Atlético Tucumán,1.0,0.0,True
+1135650923,ARG,2025-04-28,Barracas Central,Unión Santa Fe,2.0,1.0,True
+1135658582,ARG,2025-04-27,Independiente,Deportivo Riestra,0.0,0.0,True
+1135660284,ARG,2025-04-27,Lanús,San Martín San Juan,1.0,0.0,True
+1135656880,ARG,2025-04-27,Instituto Cordoba,Sarmiento de Junín,1.0,1.0,True
+1135661135,ARG,2025-04-27,River Plate,Boca Juniors,2.0,1.0,True
+1135650072,ARG,2025-04-26,Belgrano Cordoba,Argentinos Juniors,1.0,1.0,True
+1135657731,ARG,2025-04-26,San Lorenzo de Almagro,Rosario Central,0.0,1.0,True
+1135654327,ARG,2025-04-26,Aldosivi,Banfield,2.0,1.0,True
+1135636456,ARG,2025-04-22,Independ. Rivadavia,Aldosivi,1.0,0.0,True
+1135640711,ARG,2025-04-22,Tigre,Belgrano Cordoba,0.0,0.0,True
+1135639860,ARG,2025-04-22,Argentinos Juniors,Barracas Central,3.0,0.0,True
+1135644966,ARG,2025-04-20,Rosario Central,Instituto Cordoba,3.0,0.0,True
+1135645817,ARG,2025-04-20,Sarmiento de Junín,Platense,0.0,1.0,True
+1135642413,ARG,2025-04-20,San Martín San Juan,Godoy Cruz,1.0,0.0,True
+1135644115,ARG,2025-04-20,Deportivo Riestra,San Lorenzo de Almagro,0.0,0.0,True
+1135641562,ARG,2025-04-19,Boca Juniors,Estudiantes de La Plata,2.0,0.0,True
+1135638158,ARG,2025-04-19,Huracan,Defensa y Justicia,1.0,1.0,True
+1135648370,ARG,2025-04-19,Lanús,Banfield,1.0,1.0,True
+1135639009,ARG,2025-04-18,Unión Santa Fe,Newell’s Old Boys,1.0,1.0,True
+1135646668,ARG,2025-04-18,Talleres Córdoba,Vélez Sarsfield,0.0,1.0,True
+1135637307,ARG,2025-04-18,Racing Club,Central Cordoba de Santiago,1.0,0.0,True
+1135647519,ARG,2025-04-18,Gimnasia La Plata,River Plate,0.0,3.0,True
+1135631350,ARG,2025-04-15,Platense,Rosario Central,0.0,0.0,True
+1135634754,ARG,2025-04-14,Godoy Cruz,Lanús,0.0,0.0,True
+1135630499,ARG,2025-04-14,Vélez Sarsfield,Sarmiento de Junín,0.0,1.0,True
+1135626244,ARG,2025-04-14,Defensa y Justicia,Unión Santa Fe,0.0,0.0,True
+1135627095,ARG,2025-04-14,Central Cordoba de Santiago,Huracan,1.0,2.0,True
+1135627946,ARG,2025-04-14,Aldosivi,Racing Club,0.0,2.0,True
+1135629648,ARG,2025-04-13,River Plate,Talleres Córdoba,1.0,1.0,True
+1135633903,ARG,2025-04-13,Independiente,San Martín San Juan,2.0,0.0,True
+1135635605,ARG,2025-04-13,Gimnasia La Plata,Estudiantes de La Plata,1.0,1.0,True
+1135632201,ARG,2025-04-13,Instituto Cordoba,Deportivo Riestra,3.0,0.0,True
+1135623691,ARG,2025-04-12,Belgrano Cordoba,Boca Juniors,1.0,3.0,True
+1135624542,ARG,2025-04-12,Barracas Central,Tigre,1.0,0.0,True
+1135633052,ARG,2025-04-12,San Lorenzo de Almagro,Atlético Tucumán,1.0,0.0,True
+1135625393,ARG,2025-04-11,Newell’s Old Boys,Argentinos Juniors,0.0,0.0,True
+1135628797,ARG,2025-04-11,Banfield,Independ. Rivadavia,1.0,1.0,True
+1135618585,ARG,2025-04-07,Atlético Tucumán,Instituto Cordoba,3.0,2.0,True
+1135614330,ARG,2025-04-07,Tigre,Newell’s Old Boys,0.0,2.0,True
+1135619436,ARG,2025-04-07,Deportivo Riestra,Platense,1.0,0.0,True
+1135613479,ARG,2025-04-06,Argentinos Juniors,Defensa y Justicia,4.0,1.0,True
+1135610926,ARG,2025-04-06,Racing Club,Banfield,4.0,1.0,True
+1135615181,ARG,2025-04-06,Boca Juniors,Barracas Central,1.0,0.0,True
+1135616883,ARG,2025-04-06,Lanús,Independiente,1.0,1.0,True
+1135612628,ARG,2025-04-06,Unión Santa Fe,Central Cordoba de Santiago,1.0,0.0,True
+1135621138,ARG,2025-04-05,Sarmiento de Junín,River Plate,1.0,1.0,True
+1135621989,ARG,2025-04-05,Talleres Córdoba,Gimnasia La Plata,2.0,0.0,True
+1135611777,ARG,2025-04-05,Huracan,Aldosivi,3.0,3.0,True
+1135622840,ARG,2025-04-05,Godoy Cruz,Independ. Rivadavia,1.0,1.0,True
+1135620287,ARG,2025-04-05,Rosario Central,Vélez Sarsfield,2.0,1.0,True
+1135617734,ARG,2025-04-04,San Martín San Juan,San Lorenzo de Almagro,0.0,1.0,True
+1135616032,ARG,2025-04-04,Estudiantes de La Plata,Belgrano Cordoba,0.0,1.0,True
+1135599012,ARG,2025-03-30,Newell’s Old Boys,Boca Juniors,2.0,0.0,True
+1135604118,ARG,2025-03-30,Gimnasia La Plata,Sarmiento de Junín,0.0,0.0,True
+1135610075,ARG,2025-03-30,Belgrano Cordoba,Talleres Córdoba,1.0,1.0,True
+1135604969,ARG,2025-03-29,River Plate,Rosario Central,2.0,2.0,True
+1135609224,ARG,2025-03-29,Independiente,Godoy Cruz,4.0,0.0,True
+1135600714,ARG,2025-03-29,Central Cordoba de Santiago,Argentinos Juniors,1.0,1.0,True
+1135607522,ARG,2025-03-29,Instituto Cordoba,San Martín San Juan,1.0,0.0,True
+1135606671,ARG,2025-03-28,Platense,Atlético Tucumán,2.0,1.0,True
+1135605820,ARG,2025-03-28,Vélez Sarsfield,Deportivo Riestra,0.0,1.0,True
+1135608373,ARG,2025-03-28,San Lorenzo de Almagro,Lanús,1.0,1.0,True
+1135602416,ARG,2025-03-28,Banfield,Huracan,0.0,0.0,True
+1135599863,ARG,2025-03-28,Defensa y Justicia,Tigre,1.0,2.0,True
+1135603267,ARG,2025-03-27,Independ. Rivadavia,Racing Club,2.0,1.0,True
+1135598161,ARG,2025-03-27,Barracas Central,Estudiantes de La Plata,2.0,1.0,True
+1135601565,ARG,2025-03-27,Aldosivi,Unión Santa Fe,2.0,1.0,True
+1135507104,ARG,2025-03-22,Godoy Cruz,Talleres Córdoba,0.0,0.0,True
+1135556462,ARG,2025-03-20,Unión Santa Fe,Racing Club,0.0,1.0,True
+1135597310,ARG,2025-03-17,Atlético Tucumán,Vélez Sarsfield,1.0,2.0,True
+1135596459,ARG,2025-03-17,San Martín San Juan,Platense,0.0,2.0,True
+1135595608,ARG,2025-03-17,Tigre,Central Cordoba de Santiago,1.0,2.0,True
+1135594757,ARG,2025-03-17,Unión Santa Fe,Banfield,3.0,1.0,True
+1135593906,ARG,2025-03-16,Lanús,Instituto Cordoba,4.0,1.0,True
+1135593055,ARG,2025-03-16,Belgrano Cordoba,Barracas Central,1.0,1.0,True
+1135592204,ARG,2025-03-16,Boca Juniors,Defensa y Justicia,4.0,0.0,True
+1135591353,ARG,2025-03-16,Independiente,Racing Club,1.0,1.0,True
+1135590502,ARG,2025-03-15,Sarmiento de Junín,Talleres Córdoba,0.0,0.0,True
+1135589651,ARG,2025-03-15,Huracan,Independ. Rivadavia,2.0,0.0,True
+1135588800,ARG,2025-03-15,Rosario Central,Gimnasia La Plata,2.0,1.0,True
+1135587949,ARG,2025-03-15,Estudiantes de La Plata,Newell’s Old Boys,1.0,1.0,True
+1135587098,ARG,2025-03-15,Deportivo Riestra,River Plate,0.0,0.0,True
+1135586247,ARG,2025-03-14,Godoy Cruz,San Lorenzo de Almagro,0.0,0.0,True
+1135585396,ARG,2025-03-14,Argentinos Juniors,Aldosivi,0.0,2.0,True
+1135584545,ARG,2025-03-10,Talleres Córdoba,Rosario Central,0.0,0.0,True
+1135583694,ARG,2025-03-10,Independ. Rivadavia,Unión Santa Fe,2.0,0.0,True
+1135582843,ARG,2025-03-10,Gimnasia La Plata,Deportivo Riestra,1.0,1.0,True
+1135581992,ARG,2025-03-09,Instituto Cordoba,Godoy Cruz,1.0,1.0,True
+1135581141,ARG,2025-03-09,Newell’s Old Boys,Belgrano Cordoba,0.0,0.0,True
+1135580290,ARG,2025-03-09,River Plate,Atlético Tucumán,1.0,0.0,True
+1135579439,ARG,2025-03-09,Aldosivi,Tigre,0.0,2.0,True
+1135578588,ARG,2025-03-09,Defensa y Justicia,Estudiantes de La Plata,1.0,0.0,True
+1135577737,ARG,2025-03-08,Sarmiento de Junín,Barracas Central,1.0,1.0,True
+1135576886,ARG,2025-03-08,Platense,Lanús,0.0,0.0,True
+1135576035,ARG,2025-03-08,Racing Club,Huracan,0.0,1.0,True
+1135575184,ARG,2025-03-08,San Lorenzo de Almagro,Independiente,1.0,2.0,True
+1135574333,ARG,2025-03-07,Central Cordoba de Santiago,Boca Juniors,0.0,3.0,True
+1135573482,ARG,2025-03-07,Vélez Sarsfield,San Martín San Juan,1.0,0.0,True
+1135572631,ARG,2025-03-07,Banfield,Argentinos Juniors,1.0,2.0,True
+1135569227,ARG,2025-03-04,Platense,Defensa y Justicia,0.0,1.0,True
+1135568376,ARG,2025-03-03,Banfield,Independiente,0.0,0.0,True
+1135571780,ARG,2025-03-03,Atlético Tucumán,Newell’s Old Boys,1.0,2.0,True
+1135570929,ARG,2025-03-03,San Lorenzo de Almagro,Racing Club,3.0,2.0,True
+1135570078,ARG,2025-03-03,Barracas Central,Godoy Cruz,1.0,2.0,True
+1135567525,ARG,2025-03-02,Vélez Sarsfield,Huracan,0.0,2.0,True
+1135566674,ARG,2025-03-02,Argentinos Juniors,Instituto Cordoba,2.0,0.0,True
+1135565823,ARG,2025-03-02,Independ. Rivadavia,Lanús,1.0,1.0,True
+1135564972,ARG,2025-03-01,Talleres Córdoba,Tigre,1.0,2.0,True
+1135564121,ARG,2025-03-01,Unión Santa Fe,Gimnasia La Plata,1.0,0.0,True
+1135563270,ARG,2025-03-01,River Plate,Estudiantes de La Plata,0.0,2.0,True
+1135562419,ARG,2025-03-01,Aldosivi,Sarmiento de Junín,2.0,2.0,True
+1135561568,ARG,2025-02-28,San Martín San Juan,Belgrano Cordoba,3.0,1.0,True
+1135560717,ARG,2025-02-28,Central Cordoba de Santiago,Deportivo Riestra,0.0,0.0,True
+1135559866,ARG,2025-02-28,Boca Juniors,Rosario Central,1.0,0.0,True
+1135559015,ARG,2025-02-24,Tigre,Banfield,1.0,0.0,True
+1135558164,ARG,2025-02-24,Argentinos Juniors,Independ. Rivadavia,0.0,0.0,True
+1135557313,ARG,2025-02-24,Barracas Central,Newell’s Old Boys,2.0,0.0,True
+1135555611,ARG,2025-02-23,Atlético Tucumán,Gimnasia La Plata,0.0,1.0,True
+1135554760,ARG,2025-02-23,Belgrano Cordoba,Defensa y Justicia,2.0,0.0,True
+1135553909,ARG,2025-02-23,Huracan,San Lorenzo de Almagro,2.0,0.0,True
+1135551356,ARG,2025-02-22,Rosario Central,Sarmiento de Junín,1.0,0.0,True
+1135553058,ARG,2025-02-22,San Martín San Juan,River Plate,0.0,2.0,True
+1135552207,ARG,2025-02-22,Boca Juniors,Aldosivi,2.0,1.0,True
+1135550505,ARG,2025-02-22,Independiente,Instituto Cordoba,2.0,0.0,True
+1135549654,ARG,2025-02-21,Lanús,Vélez Sarsfield,0.0,0.0,True
+1135548803,ARG,2025-02-21,Godoy Cruz,Platense,1.0,1.0,True
+1135547952,ARG,2025-02-21,Estudiantes de La Plata,Central Cordoba de Santiago,3.0,2.0,True
+1135547101,ARG,2025-02-21,Deportivo Riestra,Talleres Córdoba,0.0,0.0,True
+1135546250,ARG,2025-02-17,Instituto Cordoba,San Lorenzo de Almagro,0.0,1.0,True
+1135545399,ARG,2025-02-17,Vélez Sarsfield,Godoy Cruz,0.0,2.0,True
+1135544548,ARG,2025-02-17,Platense,Independiente,1.0,1.0,True
+1135543697,ARG,2025-02-17,Gimnasia La Plata,San Martín San Juan,1.0,0.0,True
+1135542846,ARG,2025-02-17,Sarmiento de Junín,Deportivo Riestra,2.0,1.0,True
+1135541995,ARG,2025-02-16,Talleres Córdoba,Atlético Tucumán,1.0,1.0,True
+1135541144,ARG,2025-02-16,Huracan,Unión Santa Fe,1.0,0.0,True
+1135540293,ARG,2025-02-16,River Plate,Lanús,1.0,0.0,True
+1135539442,ARG,2025-02-16,Newell’s Old Boys,Rosario Central,1.0,2.0,True
+1135538591,ARG,2025-02-15,Racing Club,Argentinos Juniors,2.0,3.0,True
+1135537740,ARG,2025-02-15,Independ. Rivadavia,Tigre,1.0,4.0,True
+1135536889,ARG,2025-02-15,Central Cordoba de Santiago,Belgrano Cordoba,4.0,0.0,True
+1135536038,ARG,2025-02-15,Aldosivi,Estudiantes de La Plata,2.0,2.0,True
+1135535187,ARG,2025-02-15,Defensa y Justicia,Barracas Central,1.0,1.0,True
+1135534336,ARG,2025-02-14,Banfield,Boca Juniors,0.0,1.0,True
+1135533485,ARG,2025-02-13,Unión Santa Fe,Instituto Cordoba,0.0,0.0,True
+1135532634,ARG,2025-02-13,Atlético Tucumán,Sarmiento de Junín,5.0,0.0,True
+1135531783,ARG,2025-02-13,San Martín San Juan,Talleres Córdoba,0.0,1.0,True
+1135530932,ARG,2025-02-13,San Lorenzo de Almagro,Platense,2.0,1.0,True
+1135530081,ARG,2025-02-13,Lanús,Gimnasia La Plata,0.0,0.0,True
+1135529230,ARG,2025-02-12,Godoy Cruz,River Plate,0.0,0.0,True
+1135528379,ARG,2025-02-12,Independiente,Vélez Sarsfield,3.0,0.0,True
+1135527528,ARG,2025-02-12,Argentinos Juniors,Huracan,1.0,1.0,True
+1135525826,ARG,2025-02-12,Newell’s Old Boys,Defensa y Justicia,0.0,1.0,True
+1135526677,ARG,2025-02-12,Deportivo Riestra,Rosario Central,0.0,0.0,True
+1135524975,ARG,2025-02-11,Belgrano Cordoba,Aldosivi,2.0,0.0,True
+1135521571,ARG,2025-02-11,Tigre,Racing Club,1.0,0.0,True
+1135524124,ARG,2025-02-11,Estudiantes de La Plata,Banfield,1.0,0.0,True
+1135523273,ARG,2025-02-11,Boca Juniors,Independ. Rivadavia,2.0,0.0,True
+1135522422,ARG,2025-02-11,Barracas Central,Central Cordoba de Santiago,3.0,3.0,True
+1135520720,ARG,2025-02-09,Talleres Córdoba,Lanús,0.0,1.0,True
+1135519869,ARG,2025-02-09,Gimnasia La Plata,Godoy Cruz,3.0,0.0,True
+1135519018,ARG,2025-02-09,Deportivo Riestra,Defensa y Justicia,1.0,1.0,True
+1135518167,ARG,2025-02-09,Platense,Instituto Cordoba,1.0,0.0,True
+1135517316,ARG,2025-02-08,Racing Club,Boca Juniors,2.0,0.0,True
+1135516465,ARG,2025-02-08,River Plate,Independiente,2.0,0.0,True
+1135514763,ARG,2025-02-08,Rosario Central,Atlético Tucumán,3.0,1.0,True
+1135515614,ARG,2025-02-08,Vélez Sarsfield,San Lorenzo de Almagro,0.0,0.0,True
+1135513912,ARG,2025-02-07,Unión Santa Fe,Argentinos Juniors,0.0,1.0,True
+1135513061,ARG,2025-02-07,Independ. Rivadavia,Estudiantes de La Plata,2.0,2.0,True
+1135512210,ARG,2025-02-07,Huracan,Tigre,2.0,0.0,True
+1135511359,ARG,2025-02-07,Central Cordoba de Santiago,Newell’s Old Boys,2.0,0.0,True
+1135510508,ARG,2025-02-07,Banfield,Belgrano Cordoba,1.0,1.0,True
+1135509657,ARG,2025-02-06,Sarmiento de Junín,San Martín San Juan,1.0,1.0,True
+1135508806,ARG,2025-02-06,Aldosivi,Barracas Central,1.0,3.0,True
+1135507955,ARG,2025-02-04,Atlético Tucumán,Deportivo Riestra,0.0,3.0,True
+1135506253,ARG,2025-02-03,Argentinos Juniors,Platense,1.0,0.0,True
+1135505402,ARG,2025-02-03,Belgrano Cordoba,Independ. Rivadavia,0.0,3.0,True
+1135504551,ARG,2025-02-03,Estudiantes de La Plata,Racing Club,2.0,0.0,True
+1135502849,ARG,2025-02-03,Tigre,Unión Santa Fe,1.0,0.0,True
+1135503700,ARG,2025-02-03,Defensa y Justicia,Central Cordoba de Santiago,2.0,1.0,True
+1135501998,ARG,2025-02-02,Independiente,Gimnasia La Plata,2.0,0.0,True
+1135501147,ARG,2025-02-02,Instituto Cordoba,Vélez Sarsfield,2.0,0.0,True
+1135500296,ARG,2025-02-02,Newell’s Old Boys,Aldosivi,1.0,0.0,True
+1135499445,ARG,2025-02-02,Boca Juniors,Huracan,2.0,1.0,True
+1135498594,ARG,2025-02-02,San Lorenzo de Almagro,River Plate,0.0,0.0,True
+1135497743,ARG,2025-02-01,Lanús,Sarmiento de Junín,2.0,0.0,True
+1135496892,ARG,2025-02-01,San Martín San Juan,Rosario Central,0.0,0.0,True
+1135496041,ARG,2025-02-01,Barracas Central,Banfield,1.0,0.0,True
+1135495190,ARG,2025-01-30,Central Cordoba de Santiago,Atlético Tucumán,2.0,0.0,True
+1135494339,ARG,2025-01-30,Argentinos Juniors,Tigre,1.0,0.0,True
+1135493488,ARG,2025-01-30,Racing Club,Belgrano Cordoba,4.0,0.0,True
+1135492637,ARG,2025-01-30,Aldosivi,Defensa y Justicia,0.0,5.0,True
+1135491786,ARG,2025-01-29,River Plate,Instituto Cordoba,1.0,0.0,True
+1135490935,ARG,2025-01-29,Unión Santa Fe,Boca Juniors,1.0,1.0,True
+1135490084,ARG,2025-01-29,Huracan,Estudiantes de La Plata,0.0,0.0,True
+1135489233,ARG,2025-01-29,Gimnasia La Plata,San Lorenzo de Almagro,0.0,2.0,True
+1135488382,ARG,2025-01-29,Talleres Córdoba,Independiente,2.0,3.0,True
+1135487531,ARG,2025-01-28,Vélez Sarsfield,Platense,0.0,1.0,True
+1135486680,ARG,2025-01-28,Independ. Rivadavia,Barracas Central,0.0,0.0,True
+1135485829,ARG,2025-01-28,Sarmiento de Junín,Godoy Cruz,0.0,0.0,True
+1135484978,ARG,2025-01-28,Rosario Central,Lanús,2.0,1.0,True
+1135484127,ARG,2025-01-28,Deportivo Riestra,San Martín San Juan,0.0,0.0,True
+1135483276,ARG,2025-01-27,Banfield,Newell’s Old Boys,3.0,0.0,True
+1135482425,ARG,2025-01-26,Central Cordoba de Santiago,Aldosivi,1.0,0.0,True
+1135481574,ARG,2025-01-26,Boca Juniors,Argentinos Juniors,0.0,0.0,True
+1135480723,ARG,2025-01-25,Platense,River Plate,1.0,1.0,True
+1135479872,ARG,2025-01-25,Instituto Cordoba,Gimnasia La Plata,3.0,0.0,True
+1135479021,ARG,2025-01-25,Estudiantes de La Plata,Unión Santa Fe,3.0,1.0,True
+1135478170,ARG,2025-01-25,San Lorenzo de Almagro,Talleres Córdoba,1.0,0.0,True
+1135477319,ARG,2025-01-24,San Martín San Juan,Atlético Tucumán,0.0,1.0,True
+1135476468,ARG,2025-01-24,Belgrano Cordoba,Huracan,1.0,1.0,True
+1135475617,ARG,2025-01-24,Independiente,Sarmiento de Junín,2.0,1.0,True
+1135473915,ARG,2025-01-24,Barracas Central,Racing Club,1.0,3.0,True
+1135474766,ARG,2025-01-23,Lanús,Deportivo Riestra,0.0,2.0,True
+1135473064,ARG,2025-01-23,Defensa y Justicia,Banfield,0.0,1.0,True
+1135472213,ARG,2025-01-23,Newell’s Old Boys,Independ. Rivadavia,0.0,1.0,True
+1135471362,ARG,2025-01-23,Godoy Cruz,Rosario Central,0.0,3.0,True
+1135470511,ARG,2025-01-23,Tigre,Vélez Sarsfield,3.0,0.0,True
+1270108923,BRA,2026-12-02,Vasco DA Gama,Vitoria,3.0,0.0,True
+1270108072,BRA,2026-12-02,Santos,Botafogo,4.0,0.0,True
+1270107221,BRA,2026-12-02,Remo,Corinthians,0.0,3.0,True
+1270106370,BRA,2026-12-02,Palmeiras,Coritiba,1.0,1.0,True
+1270105519,BRA,2026-12-02,Gremio,Mirassol,1.0,0.0,True
+1270104668,BRA,2026-12-02,Flamengo,Chapecoense,0.0,0.0,True
+1270103817,BRA,2026-12-02,Cruzeiro,Internacional,3.0,2.0,True
+1270102966,BRA,2026-12-02,RB Bragantino,Fluminense,2.0,1.0,True
+1270102115,BRA,2026-12-02,Bahia,Atletico-MG,2.0,1.0,True
+1270101264,BRA,2026-12-02,Athletico Paranaense,São Paulo FC,1.0,1.0,True
+1270092754,BRA,2026-11-29,Atletico-MG,Vasco DA Gama,0.0,2.0,True
+1270098711,BRA,2026-11-29,Mirassol,Athletico Paranaense,3.0,0.0,True
+1270097860,BRA,2026-11-29,Internacional,RB Bragantino,1.0,0.0,True
+1270095307,BRA,2026-11-29,Corinthians,Gremio,3.0,1.0,True
+1270100413,BRA,2026-11-29,Vitoria,Santos,2.0,3.0,True
+1270096158,BRA,2026-11-29,Coritiba,Flamengo,2.0,2.0,True
+1270093605,BRA,2026-11-28,Botafogo,Bahia,1.0,2.0,True
+1270097009,BRA,2026-11-27,Fluminense,Cruzeiro,0.0,1.0,True
+1270099562,BRA,2026-11-26,São Paulo FC,Remo,3.0,1.0,True
+1270085095,BRA,2026-11-25,Atletico-MG,Corinthians,1.0,1.0,True
+1270094456,BRA,2026-11-24,Chapecoense,Palmeiras,3.0,0.0,True
+1270091903,BRA,2026-11-23,Santos,Gremio,0.0,2.0,True
+1270086797,BRA,2026-11-23,Botafogo,São Paulo FC,1.0,1.0,True
+1270090201,BRA,2026-11-23,Internacional,Vitoria,2.0,5.0,True
+1270087648,BRA,2026-11-22,RB Bragantino,Vasco DA Gama,1.0,0.0,True
+1270089350,BRA,2026-11-22,Fluminense,Mirassol,1.0,0.0,True
+1270084244,BRA,2026-11-22,Athletico Paranaense,Remo,4.0,2.0,True
+1270088499,BRA,2026-11-21,Chapecoense,Cruzeiro,1.0,2.0,True
+1270085946,BRA,2026-11-21,Bahia,Coritiba,0.0,1.0,True
+1270091052,BRA,2026-11-21,Palmeiras,Flamengo,1.0,1.0,True
+1270081691,BRA,2026-11-19,São Paulo FC,Fluminense,0.0,1.0,True
+1270083393,BRA,2026-11-19,Vitoria,RB Bragantino,2.0,1.0,True
+1270082542,BRA,2026-11-19,Vasco DA Gama,Internacional,2.0,1.0,True
+1270079138,BRA,2026-11-18,Gremio,Bahia,0.0,0.0,True
+1270075734,BRA,2026-11-18,Corinthians,Botafogo,4.0,0.0,True
+1270078287,BRA,2026-11-18,Flamengo,Athletico Paranaense,2.0,1.0,True
+1270077436,BRA,2026-11-18,Cruzeiro,Palmeiras,2.0,1.0,True
+1270080840,BRA,2026-11-18,Remo,Chapecoense,2.0,0.0,True
+1270076585,BRA,2026-11-18,Coritiba,Santos,0.0,1.0,True
+1269958296,BRA,2026-11-14,Chapecoense,Vasco DA Gama,0.0,2.0,True
+1270079989,BRA,2026-11-14,Mirassol,Atletico-MG,0.0,0.0,True
+1270074883,BRA,2026-11-06,Vitoria,Fluminense,0.0,3.0,True
+1270070628,BRA,2026-11-05,Cruzeiro,Bahia,3.0,2.0,True
+1270073181,BRA,2026-11-05,Palmeiras,Remo,6.0,1.0,True
+1270074032,BRA,2026-11-04,São Paulo FC,Corinthians,0.0,0.0,True
+1270068075,BRA,2026-11-04,Botafogo,Atletico-MG,1.0,0.0,True
+1270071479,BRA,2026-11-04,Flamengo,Gremio,3.0,1.0,True
+1270067224,BRA,2026-11-04,Athletico Paranaense,Vasco DA Gama,1.0,3.0,True
+1270072330,BRA,2026-11-03,Internacional,Coritiba,1.0,0.0,True
+1270069777,BRA,2026-11-03,Chapecoense,Mirassol,1.0,2.0,True
+1270068926,BRA,2026-11-02,RB Bragantino,Santos,2.0,1.0,True
+1270062118,BRA,2026-10-31,Coritiba,Vitoria,2.0,0.0,True
+1270061267,BRA,2026-10-30,Corinthians,Mirassol,2.0,0.0,True
+1270063820,BRA,2026-10-29,Gremio,Athletico Paranaense,2.0,0.0,True
+1270066373,BRA,2026-10-29,Vasco DA Gama,Flamengo,1.0,4.0,True
+1270058714,BRA,2026-10-29,Atletico-MG,Cruzeiro,0.0,1.0,True
+1270064671,BRA,2026-10-28,Remo,Botafogo,2.0,1.0,True
+1270059565,BRA,2026-10-28,Bahia,São Paulo FC,3.0,2.0,True
+1270065522,BRA,2026-10-28,Santos,Palmeiras,0.0,0.0,True
+1270062969,BRA,2026-10-28,Fluminense,Internacional,2.0,1.0,True
+1270060416,BRA,2026-10-28,RB Bragantino,Chapecoense,3.0,0.0,True
+1270052757,BRA,2026-10-26,Flamengo,Atletico-MG,3.0,2.0,True
+1270051055,BRA,2026-10-26,Coritiba,Gremio,0.0,1.0,True
+1270056161,BRA,2026-10-24,Santos,Bahia,1.0,1.0,True
+1270050204,BRA,2026-10-24,Chapecoense,Fluminense,2.0,1.0,True
+1270057012,BRA,2026-10-24,Vasco DA Gama,Corinthians,3.0,2.0,True
+1270055310,BRA,2026-10-24,Palmeiras,RB Bragantino,2.0,0.0,True
+1270057863,BRA,2026-10-24,Vitoria,Athletico Paranaense,1.0,1.0,True
+1270054459,BRA,2026-10-24,Mirassol,São Paulo FC,1.0,1.0,True
+1270053608,BRA,2026-10-24,Internacional,Botafogo,3.0,0.0,True
+1270051906,BRA,2026-10-23,Cruzeiro,Remo,1.0,0.0,True
+1270045098,BRA,2026-10-19,Corinthians,Vitoria,1.0,1.0,True
+1270048502,BRA,2026-10-18,Remo,RB Bragantino,1.0,1.0,True
+1270043396,BRA,2026-10-18,Bahia,Flamengo,0.0,3.0,True
+1270046800,BRA,2026-10-18,Gremio,Cruzeiro,2.0,4.0,True
+1270045949,BRA,2026-10-18,Fluminense,Santos,1.0,2.0,True
+1270049353,BRA,2026-10-17,São Paulo FC,Vasco DA Gama,1.0,0.0,True
+1270041694,BRA,2026-10-17,Athletico Paranaense,Palmeiras,0.0,2.0,True
+1270042545,BRA,2026-10-17,Atletico-MG,Coritiba,1.0,0.0,True
+1270044247,BRA,2026-10-17,Botafogo,Chapecoense,1.0,0.0,True
+1270047651,BRA,2026-10-16,Mirassol,Internacional,2.0,0.0,True
+1270034886,BRA,2026-10-12,RB Bragantino,Cruzeiro,4.0,2.0,True
+1270035737,BRA,2026-10-12,Chapecoense,Athletico Paranaense,1.0,4.0,True
+1270036588,BRA,2026-10-12,Coritiba,Botafogo,1.0,1.0,True
+1270034035,BRA,2026-10-11,Bahia,Mirassol,1.0,0.0,True
+1270039141,BRA,2026-10-11,Palmeiras,Corinthians,4.0,1.0,True
+1270038290,BRA,2026-10-11,Gremio,Internacional,1.0,1.0,True
+1270037439,BRA,2026-10-11,Flamengo,Fluminense,1.0,0.0,True
+1270033184,BRA,2026-10-11,Atletico-MG,Santos,2.0,1.0,True
+1270039992,BRA,2026-10-10,São Paulo FC,Vitoria,2.0,1.0,True
+1270040843,BRA,2026-10-10,Vasco DA Gama,Remo,0.0,0.0,True
+1270029780,BRA,2026-10-08,Palmeiras,Bahia,1.0,0.0,True
+1270028078,BRA,2026-10-08,Fluminense,Coritiba,4.0,0.0,True
+1270024674,BRA,2026-10-08,Athletico Paranaense,Atletico-MG,2.0,2.0,True
+1270031482,BRA,2026-10-08,Santos,Flamengo,2.0,2.0,True
+1270027227,BRA,2026-10-07,Cruzeiro,São Paulo FC,2.0,0.0,True
+1270025525,BRA,2026-10-07,Botafogo,Vasco DA Gama,1.0,2.0,True
+1270032333,BRA,2026-10-07,Vitoria,Chapecoense,4.0,0.0,True
+1270030631,BRA,2026-10-07,Remo,Gremio,1.0,1.0,True
+1270028929,BRA,2026-10-07,Internacional,Corinthians,2.0,1.0,True
+1270026376,BRA,2026-10-07,RB Bragantino,Mirassol,1.0,1.0,True
+1269956594,BRA,2026-10-03,Atletico-MG,RB Bragantino,1.0,0.0,True
+1269963402,BRA,2026-10-02,São Paulo FC,Santos,1.0,2.0,True
+1270016164,BRA,2026-09-20,Athletico Paranaense,Bahia,2.0,1.0,True
+1270018717,BRA,2026-09-20,Flamengo,RB Bragantino,2.0,1.0,True
+1270023823,BRA,2026-09-20,Vitoria,Cruzeiro,1.0,3.0,True
+1270017866,BRA,2026-09-20,Corinthians,Fluminense,1.0,3.0,True
+1270019568,BRA,2026-09-20,Gremio,Palmeiras,0.0,0.0,True
+1270022121,BRA,2026-09-19,São Paulo FC,Internacional,1.0,0.0,True
+1270022972,BRA,2026-09-19,Vasco DA Gama,Coritiba,5.0,0.0,True
+1270021270,BRA,2026-09-19,Remo,Santos,1.0,2.0,True
+1270020419,BRA,2026-09-19,Mirassol,Botafogo,2.0,0.0,True
+1270017015,BRA,2026-09-19,Atletico-MG,Chapecoense,1.0,1.0,True
+1269957445,BRA,2026-09-16,Botafogo,Gremio,3.0,2.0,True
+1270008505,BRA,2026-09-14,Bahia,Remo,2.0,1.0,True
+1270011909,BRA,2026-09-13,Flamengo,Corinthians,2.0,1.0,True
+1270013611,BRA,2026-09-13,Mirassol,Vitoria,2.0,2.0,True
+1270015313,BRA,2026-09-12,Santos,Cruzeiro,2.0,1.0,True
+1270009356,BRA,2026-09-12,Botafogo,RB Bragantino,1.0,1.0,True
+1270014462,BRA,2026-09-12,Palmeiras,São Paulo FC,2.0,0.0,True
+1270010207,BRA,2026-09-12,Chapecoense,Internacional,1.0,2.0,True
+1270012760,BRA,2026-09-12,Gremio,Vasco DA Gama,1.0,2.0,True
+1270007654,BRA,2026-09-12,Atletico-MG,Fluminense,3.0,1.0,True
+1270011058,BRA,2026-09-11,Coritiba,Athletico Paranaense,3.0,3.0,True
+1270006803,BRA,2026-09-07,Vitoria,Gremio,1.0,0.0,True
+1270000846,BRA,2026-09-06,Corinthians,Chapecoense,1.0,2.0,True
+1269999144,BRA,2026-09-06,Botafogo,Palmeiras,0.0,0.0,True
+1270005101,BRA,2026-09-06,Remo,Flamengo,0.0,1.0,True
+1270004250,BRA,2026-09-06,Internacional,Santos,2.0,3.0,True
+1270002548,BRA,2026-09-06,Cruzeiro,Athletico Paranaense,3.0,1.0,True
+1270001697,BRA,2026-09-06,Coritiba,Mirassol,1.0,2.0,True
+1270003399,BRA,2026-09-05,Fluminense,Vasco DA Gama,1.0,0.0,True
+1270005952,BRA,2026-09-05,São Paulo FC,Atletico-MG,2.0,0.0,True
+1269999995,BRA,2026-09-05,RB Bragantino,Bahia,2.0,3.0,True
+1269816179,BRA,2026-09-02,Flamengo,Mirassol,2.0,0.0,True
+1269996591,BRA,2026-08-31,Remo,Coritiba,2.0,3.0,True
+1269992336,BRA,2026-08-30,Bahia,Internacional,3.0,2.0,True
+1269995740,BRA,2026-08-30,Mirassol,Palmeiras,1.0,1.0,True
+1269994889,BRA,2026-08-30,Gremio,Chapecoense,3.0,1.0,True
+1269994038,BRA,2026-08-30,Flamengo,Botafogo,3.0,0.0,True
+1269993187,BRA,2026-08-30,Corinthians,Santos,0.0,1.0,True
+1269990634,BRA,2026-08-30,Athletico Paranaense,Fluminense,3.0,3.0,True
+1269998293,BRA,2026-08-29,Vasco DA Gama,Cruzeiro,3.0,1.0,True
+1269997442,BRA,2026-08-29,São Paulo FC,RB Bragantino,2.0,1.0,True
+1269991485,BRA,2026-08-29,Atletico-MG,Vitoria,2.0,1.0,True
+1269982124,BRA,2026-08-24,Botafogo,Athletico Paranaense,2.0,3.0,True
+1269984677,BRA,2026-08-23,Coritiba,Corinthians,2.0,1.0,True
+1269988932,BRA,2026-08-23,Santos,Mirassol,1.0,1.0,True
+1269983826,BRA,2026-08-23,Chapecoense,São Paulo FC,1.0,0.0,True
+1269989783,BRA,2026-08-23,Vitoria,Bahia,0.0,2.0,True
+1269988081,BRA,2026-08-23,Palmeiras,Vasco DA Gama,4.0,1.0,True
+1269982975,BRA,2026-08-23,RB Bragantino,Gremio,1.0,0.0,True
+1269985528,BRA,2026-08-22,Cruzeiro,Flamengo,2.0,1.0,True
+1269987230,BRA,2026-08-22,Internacional,Atletico-MG,0.0,0.0,True
+1269986379,BRA,2026-08-22,Fluminense,Remo,2.0,1.0,True
+1269977869,BRA,2026-08-17,Internacional,Remo,1.0,1.0,True
+1269976167,BRA,2026-08-16,Corinthians,Cruzeiro,1.0,2.0,True
+1269981273,BRA,2026-08-16,Vitoria,Botafogo,1.0,0.0,True
+1269978720,BRA,2026-08-16,Mirassol,Flamengo,1.0,5.0,True
+1269980422,BRA,2026-08-16,Vasco DA Gama,Santos,0.0,3.0,True
+1269974465,BRA,2026-08-16,Atletico-MG,Gremio,3.0,0.0,True
+1269975316,BRA,2026-08-16,Chapecoense,Bahia,3.0,3.0,True
+1269979571,BRA,2026-08-15,São Paulo FC,Coritiba,1.0,1.0,True
+1269973614,BRA,2026-08-15,Athletico Paranaense,RB Bragantino,1.0,1.0,True
+1269977018,BRA,2026-08-15,Fluminense,Palmeiras,3.0,2.0,True
+1269969359,BRA,2026-08-09,Flamengo,Vitoria,2.0,0.0,True
+1269972763,BRA,2026-08-09,Santos,Athletico Paranaense,0.0,2.0,True
+1269966806,BRA,2026-08-09,RB Bragantino,Corinthians,0.0,2.0,True
+1269971061,BRA,2026-08-09,Palmeiras,Internacional,0.0,0.0,True
+1269965104,BRA,2026-08-09,Bahia,Vasco DA Gama,0.0,0.0,True
+1269968508,BRA,2026-08-09,Cruzeiro,Mirassol,3.0,1.0,True
+1269965955,BRA,2026-08-08,Botafogo,Fluminense,1.0,1.0,True
+1269967657,BRA,2026-08-08,Coritiba,Chapecoense,2.0,1.0,True
+1269971912,BRA,2026-08-08,Remo,Atletico-MG,2.0,2.0,True
+1269970210,BRA,2026-08-08,Gremio,São Paulo FC,2.0,1.0,True
+1269959998,BRA,2026-07-30,Coritiba,Cruzeiro,0.0,1.0,True
+1269959147,BRA,2026-07-30,Corinthians,Athletico Paranaense,0.0,0.0,True
+1269964253,BRA,2026-07-29,Vitoria,Palmeiras,0.0,4.0,True
+1269960849,BRA,2026-07-29,Fluminense,Bahia,0.0,0.0,True
+1269962551,BRA,2026-07-29,Mirassol,Remo,2.0,1.0,True
+1269961700,BRA,2026-07-29,Internacional,Flamengo,1.0,1.0,True
+1269954041,BRA,2026-07-26,Remo,Vitoria,2.0,0.0,True
+1269953190,BRA,2026-07-26,Palmeiras,Atletico-MG,1.0,2.0,True
+1269952339,BRA,2026-07-26,Gremio,Fluminense,1.0,1.0,True
+1269951488,BRA,2026-07-26,Flamengo,São Paulo FC,1.0,1.0,True
+1269949786,BRA,2026-07-26,RB Bragantino,Coritiba,0.0,0.0,True
+1269950637,BRA,2026-07-26,Cruzeiro,Botafogo,0.0,1.0,True
+1269948935,BRA,2026-07-26,Bahia,Corinthians,1.0,1.0,True
+1269955743,BRA,2026-07-25,Vasco DA Gama,Mirassol,1.0,1.0,True
+1269954892,BRA,2026-07-25,Santos,Chapecoense,2.0,2.0,True
+1269948084,BRA,2026-07-25,Athletico Paranaense,Internacional,2.0,0.0,True
+1269942127,BRA,2026-07-23,Corinthians,Remo,3.0,0.0,True
+1269812775,BRA,2026-07-23,Botafogo,Vitoria,0.0,0.0,True
+1269946382,BRA,2026-07-22,São Paulo FC,Athletico Paranaense,1.0,2.0,True
+1269944680,BRA,2026-07-22,Internacional,Cruzeiro,1.0,2.0,True
+1269941276,BRA,2026-07-22,Chapecoense,Flamengo,0.0,4.0,True
+1269942978,BRA,2026-07-22,Coritiba,Palmeiras,1.0,3.0,True
+1269939574,BRA,2026-07-21,Atletico-MG,Bahia,1.0,1.0,True
+1269945531,BRA,2026-07-17,Mirassol,Gremio,2.0,1.0,True
+1269943829,BRA,2026-07-17,Fluminense,RB Bragantino,1.0,1.0,True
+1269811924,BRA,2026-07-17,Bahia,Chapecoense,2.0,0.0,True
+1269947233,BRA,2026-07-16,Vitoria,Vasco DA Gama,1.0,0.0,True
+1269940425,BRA,2026-07-16,Botafogo,Santos,2.0,1.0,True
+1269937021,BRA,2026-05-31,Remo,São Paulo FC,1.0,0.0,True
+1269933617,BRA,2026-05-31,Cruzeiro,Fluminense,1.0,1.0,True
+1269938723,BRA,2026-05-31,Vasco DA Gama,Atletico-MG,0.0,1.0,True
+1269936170,BRA,2026-05-31,Palmeiras,Chapecoense,1.0,0.0,True
+1269932766,BRA,2026-05-31,RB Bragantino,Internacional,3.0,1.0,True
+1269937872,BRA,2026-05-30,Santos,Vitoria,3.0,1.0,True
+1269935319,BRA,2026-05-30,Gremio,Corinthians,1.0,3.0,True
+1269931915,BRA,2026-05-30,Bahia,Botafogo,2.0,1.0,True
+1269934468,BRA,2026-05-30,Flamengo,Coritiba,3.0,0.0,True
+1269931064,BRA,2026-05-30,Athletico Paranaense,Mirassol,1.0,0.0,True
+1269923405,BRA,2026-05-25,Coritiba,Bahia,3.0,2.0,True
+1269929362,BRA,2026-05-24,Vasco DA Gama,RB Bragantino,0.0,3.0,True
+1269922554,BRA,2026-05-24,Corinthians,Atletico-MG,1.0,0.0,True
+1269927660,BRA,2026-05-24,Remo,Athletico Paranaense,1.0,2.0,True
+1269924256,BRA,2026-05-24,Cruzeiro,Chapecoense,2.0,1.0,True
+1269925107,BRA,2026-05-23,Flamengo,Palmeiras,0.0,3.0,True
+1269926809,BRA,2026-05-23,Mirassol,Fluminense,1.0,0.0,True
+1269925958,BRA,2026-05-23,Gremio,Santos,3.0,2.0,True
+1269930213,BRA,2026-05-23,Vitoria,Internacional,2.0,0.0,True
+1269928511,BRA,2026-05-23,São Paulo FC,Botafogo,1.0,1.0,True
+1269914044,BRA,2026-05-17,Athletico Paranaense,Flamengo,1.0,1.0,True
+1269918299,BRA,2026-05-17,Chapecoense,Remo,2.0,3.0,True
+1269917448,BRA,2026-05-17,RB Bragantino,Vitoria,2.0,0.0,True
+1269916597,BRA,2026-05-17,Botafogo,Corinthians,3.0,1.0,True
+1269915746,BRA,2026-05-17,Bahia,Gremio,1.0,1.0,True
+1269921703,BRA,2026-05-17,Santos,Coritiba,0.0,3.0,True
+1269920852,BRA,2026-05-16,Palmeiras,Cruzeiro,1.0,1.0,True
+1269919150,BRA,2026-05-16,Fluminense,São Paulo FC,2.0,1.0,True
+1269920001,BRA,2026-05-16,Internacional,Vasco DA Gama,4.0,1.0,True
+1269914895,BRA,2026-05-16,Atletico-MG,Mirassol,3.0,1.0,True
+1269913193,BRA,2026-05-10,Vasco DA Gama,Athletico Paranaense,1.0,0.0,True
+1269909789,BRA,2026-05-10,Gremio,Flamengo,0.0,1.0,True
+1269912342,BRA,2026-05-10,Santos,RB Bragantino,2.0,0.0,True
+1269910640,BRA,2026-05-10,Mirassol,Chapecoense,1.0,1.0,True
+1269907236,BRA,2026-05-10,Corinthians,São Paulo FC,3.0,2.0,True
+1269911491,BRA,2026-05-10,Remo,Palmeiras,1.0,1.0,True
+1269905534,BRA,2026-05-10,Atletico-MG,Botafogo,1.0,1.0,True
+1269906385,BRA,2026-05-09,Bahia,Cruzeiro,1.0,2.0,True
+1269908938,BRA,2026-05-09,Fluminense,Vitoria,2.0,2.0,True
+1269908087,BRA,2026-05-09,Coritiba,Internacional,2.0,2.0,True
+1269902130,BRA,2026-05-03,Mirassol,Corinthians,2.0,1.0,True
+1269901279,BRA,2026-05-03,Internacional,Fluminense,2.0,0.0,True
+1269898726,BRA,2026-05-03,Chapecoense,RB Bragantino,1.0,2.0,True
+1269903832,BRA,2026-05-03,São Paulo FC,Bahia,2.0,2.0,True
+1269900428,BRA,2026-05-03,Flamengo,Vasco DA Gama,2.0,2.0,True
+1269899577,BRA,2026-05-02,Cruzeiro,Atletico-MG,1.0,3.0,True
+1269897024,BRA,2026-05-02,Athletico Paranaense,Gremio,0.0,0.0,True
+1269904683,BRA,2026-05-02,Vitoria,Coritiba,4.0,1.0,True
+1269902981,BRA,2026-05-02,Palmeiras,Santos,1.0,1.0,True
+1269897875,BRA,2026-05-02,Botafogo,Remo,1.0,2.0,True
+1269893620,BRA,2026-04-26,Fluminense,Chapecoense,2.0,1.0,True
+1269889365,BRA,2026-04-26,Atletico-MG,Flamengo,0.0,4.0,True
+1269891918,BRA,2026-04-26,RB Bragantino,Palmeiras,0.0,1.0,True
+1269888514,BRA,2026-04-26,Athletico Paranaense,Vitoria,3.0,1.0,True
+1269894471,BRA,2026-04-26,Gremio,Coritiba,1.0,0.0,True
+1269892769,BRA,2026-04-26,Corinthians,Vasco DA Gama,1.0,0.0,True
+1269896173,BRA,2026-04-25,São Paulo FC,Mirassol,1.0,0.0,True
+1269895322,BRA,2026-04-25,Remo,Cruzeiro,0.0,1.0,True
+1269891067,BRA,2026-04-25,Botafogo,Internacional,2.0,2.0,True
+1269890216,BRA,2026-04-25,Bahia,Santos,2.0,2.0,True
+1269883408,BRA,2026-04-19,Flamengo,Bahia,2.0,0.0,True
+1269885110,BRA,2026-04-19,Palmeiras,Athletico Paranaense,1.0,0.0,True
+1269880004,BRA,2026-04-19,RB Bragantino,Remo,4.0,2.0,True
+1269885961,BRA,2026-04-19,Santos,Fluminense,2.0,3.0,True
+1269881706,BRA,2026-04-19,Coritiba,Atletico-MG,2.0,0.0,True
+1269884259,BRA,2026-04-19,Internacional,Mirassol,1.0,2.0,True
+1269882557,BRA,2026-04-18,Cruzeiro,Gremio,2.0,0.0,True
+1269887663,BRA,2026-04-18,Vitoria,Corinthians,0.0,0.0,True
+1269886812,BRA,2026-04-18,Vasco DA Gama,São Paulo FC,2.0,1.0,True
+1269880855,BRA,2026-04-18,Chapecoense,Botafogo,1.0,4.0,True
+1269874047,BRA,2026-04-12,Cruzeiro,RB Bragantino,2.0,1.0,True
+1269873196,BRA,2026-04-12,Corinthians,Palmeiras,0.0,0.0,True
+1269874898,BRA,2026-04-12,Fluminense,Flamengo,1.0,2.0,True
+1269872345,BRA,2026-04-12,Botafogo,Coritiba,2.0,2.0,True
+1269871494,BRA,2026-04-12,Athletico Paranaense,Chapecoense,2.0,0.0,True
+1269875749,BRA,2026-04-11,Internacional,Gremio,0.0,0.0,True
+1269878302,BRA,2026-04-11,Santos,Atletico-MG,1.0,0.0,True
+1269876600,BRA,2026-04-11,Mirassol,Bahia,1.0,2.0,True
+1269879153,BRA,2026-04-11,Vitoria,São Paulo FC,2.0,0.0,True
+1269877451,BRA,2026-04-11,Remo,Vasco DA Gama,1.0,1.0,True
+1269868090,BRA,2026-04-05,Gremio,Remo,0.0,0.0,True
+1269868941,BRA,2026-04-05,Mirassol,RB Bragantino,0.0,1.0,True
+1269865537,BRA,2026-04-05,Corinthians,Internacional,0.0,1.0,True
+1269863835,BRA,2026-04-05,Bahia,Palmeiras,1.0,2.0,True
+1269867239,BRA,2026-04-05,Flamengo,Santos,3.0,1.0,True
+1269862984,BRA,2026-04-05,Atletico-MG,Athletico Paranaense,2.0,1.0,True
+1269864686,BRA,2026-04-05,Chapecoense,Vitoria,1.0,1.0,True
+1269870643,BRA,2026-04-04,Vasco DA Gama,Botafogo,1.0,2.0,True
+1269866388,BRA,2026-04-04,Coritiba,Fluminense,1.0,1.0,True
+1269869792,BRA,2026-04-04,São Paulo FC,Cruzeiro,4.0,1.0,True
+1269861282,BRA,2026-04-02,Palmeiras,Gremio,2.0,1.0,True
+1269856176,BRA,2026-04-02,RB Bragantino,Flamengo,3.0,0.0,True
+1269862133,BRA,2026-04-02,Santos,Remo,2.0,0.0,True
+1269857027,BRA,2026-04-02,Chapecoense,Atletico-MG,0.0,4.0,True
+1269859580,BRA,2026-04-01,Fluminense,Corinthians,3.0,1.0,True
+1269857878,BRA,2026-04-01,Coritiba,Vasco DA Gama,1.0,1.0,True
+1269858729,BRA,2026-04-01,Cruzeiro,Vitoria,3.0,0.0,True
+1269854474,BRA,2026-04-01,Bahia,Athletico Paranaense,3.0,0.0,True
+1269860431,BRA,2026-04-01,Internacional,São Paulo FC,1.0,1.0,True
+1269855325,BRA,2026-04-01,Botafogo,Mirassol,3.0,2.0,True
+1269820434,BRA,2026-03-29,Athletico Paranaense,Botafogo,4.0,1.0,True
+1269847666,BRA,2026-03-22,Corinthians,Flamengo,1.0,1.0,True
+1269853623,BRA,2026-03-22,Vitoria,Mirassol,1.0,0.0,True
+1269850219,BRA,2026-03-22,Internacional,Chapecoense,2.0,0.0,True
+1269852772,BRA,2026-03-22,Vasco DA Gama,Gremio,2.0,1.0,True
+1269851070,BRA,2026-03-22,Remo,Bahia,4.0,1.0,True
+1269848517,BRA,2026-03-22,Cruzeiro,Santos,0.0,0.0,True
+1269845964,BRA,2026-03-22,Athletico Paranaense,Coritiba,2.0,0.0,True
+1269851921,BRA,2026-03-21,São Paulo FC,Palmeiras,0.0,1.0,True
+1269849368,BRA,2026-03-21,Fluminense,Atletico-MG,1.0,0.0,True
+1269846815,BRA,2026-03-21,RB Bragantino,Botafogo,1.0,2.0,True
+1269840007,BRA,2026-03-19,Chapecoense,Corinthians,0.0,0.0,True
+1269840858,BRA,2026-03-19,Flamengo,Remo,3.0,0.0,True
+1269841709,BRA,2026-03-19,Gremio,Vitoria,2.0,0.0,True
+1269845113,BRA,2026-03-18,Vasco DA Gama,Fluminense,3.0,2.0,True
+1269844262,BRA,2026-03-18,Santos,Internacional,1.0,2.0,True
+1269842560,BRA,2026-03-18,Mirassol,Coritiba,0.0,1.0,True
+1269838305,BRA,2026-03-18,Atletico-MG,São Paulo FC,1.0,0.0,True
+1269837454,BRA,2026-03-18,Athletico Paranaense,Cruzeiro,2.0,1.0,True
+1269843411,BRA,2026-03-18,Palmeiras,Botafogo,2.0,1.0,True
+1269839156,BRA,2026-03-18,Bahia,RB Bragantino,2.0,0.0,True
+1269830646,BRA,2026-03-16,Chapecoense,Gremio,1.0,1.0,True
+1269832348,BRA,2026-03-15,Cruzeiro,Vasco DA Gama,3.0,3.0,True
+1269829795,BRA,2026-03-15,RB Bragantino,São Paulo FC,1.0,2.0,True
+1269834901,BRA,2026-03-15,Palmeiras,Mirassol,1.0,0.0,True
+1269831497,BRA,2026-03-15,Coritiba,Remo,1.0,0.0,True
+1269835752,BRA,2026-03-15,Santos,Corinthians,1.0,1.0,True
+1269834050,BRA,2026-03-15,Internacional,Bahia,0.0,1.0,True
+1269833199,BRA,2026-03-15,Fluminense,Athletico Paranaense,3.0,2.0,True
+1269828944,BRA,2026-03-14,Botafogo,Flamengo,0.0,3.0,True
+1269836603,BRA,2026-03-14,Vitoria,Atletico-MG,2.0,0.0,True
+1269824689,BRA,2026-03-12,Gremio,RB Bragantino,1.0,1.0,True
+1269827242,BRA,2026-03-12,São Paulo FC,Chapecoense,2.0,0.0,True
+1269828093,BRA,2026-03-12,Vasco DA Gama,Palmeiras,2.0,1.0,True
+1269826391,BRA,2026-03-12,Remo,Fluminense,0.0,2.0,True
+1269823838,BRA,2026-03-11,Flamengo,Cruzeiro,2.0,0.0,True
+1269822987,BRA,2026-03-11,Corinthians,Coritiba,0.0,2.0,True
+1269822136,BRA,2026-03-11,Bahia,Vitoria,1.0,1.0,True
+1269821285,BRA,2026-03-11,Atletico-MG,Internacional,1.0,0.0,True
+1269825540,BRA,2026-03-10,Mirassol,Santos,2.0,2.0,True
+1269819583,BRA,2026-02-26,Santos,Vasco DA Gama,2.0,1.0,True
+1269817881,BRA,2026-02-25,Palmeiras,Fluminense,2.0,1.0,True
+1269817030,BRA,2026-02-25,Gremio,Atletico-MG,2.0,1.0,True
+1269815328,BRA,2026-02-25,Cruzeiro,Corinthians,1.0,1.0,True
+1269814477,BRA,2026-02-25,Coritiba,São Paulo FC,0.0,1.0,True
+1269818732,BRA,2026-02-25,Remo,Internacional,1.0,1.0,True
+1269813626,BRA,2026-02-25,RB Bragantino,Athletico Paranaense,1.0,1.0,True
+1269794904,BRA,2026-02-19,Athletico Paranaense,Corinthians,0.0,1.0,True
+1269807669,BRA,2026-02-12,Internacional,Palmeiras,1.0,3.0,True
+1269805967,BRA,2026-02-12,Corinthians,RB Bragantino,2.0,0.0,True
+1269806818,BRA,2026-02-12,Fluminense,Botafogo,1.0,0.0,True
+1269803414,BRA,2026-02-12,Athletico Paranaense,Santos,2.0,1.0,True
+1269810222,BRA,2026-02-11,Vasco DA Gama,Bahia,0.0,1.0,True
+1269809371,BRA,2026-02-11,São Paulo FC,Gremio,2.0,0.0,True
+1269804265,BRA,2026-02-11,Atletico-MG,Remo,3.0,3.0,True
+1269808520,BRA,2026-02-11,Mirassol,Cruzeiro,2.0,2.0,True
+1269805116,BRA,2026-02-11,Chapecoense,Coritiba,3.0,3.0,True
+1269811073,BRA,2026-02-10,Vitoria,Flamengo,1.0,2.0,True
+1269797457,BRA,2026-02-05,Cruzeiro,Coritiba,1.0,2.0,True
+1269802563,BRA,2026-02-05,Vasco DA Gama,Chapecoense,1.0,1.0,True
+1269795755,BRA,2026-02-05,Bahia,Fluminense,1.0,1.0,True
+1269800010,BRA,2026-02-04,Palmeiras,Vitoria,5.0,1.0,True
+1269799159,BRA,2026-02-04,Gremio,Botafogo,5.0,3.0,True
+1269801712,BRA,2026-02-04,Santos,São Paulo FC,1.0,1.0,True
+1269800861,BRA,2026-02-04,Remo,Mirassol,2.0,2.0,True
+1269798308,BRA,2026-02-04,Flamengo,Internacional,1.0,1.0,True
+1269796606,BRA,2026-02-04,RB Bragantino,Atletico-MG,1.0,0.0,True
+1269787245,BRA,2026-01-29,Botafogo,Cruzeiro,4.0,0.0,True
+1269792351,BRA,2026-01-29,Mirassol,Vasco DA Gama,2.0,1.0,True
+1269793202,BRA,2026-01-28,São Paulo FC,Flamengo,2.0,1.0,True
+1269788947,BRA,2026-01-28,Corinthians,Bahia,1.0,2.0,True
+1269788096,BRA,2026-01-28,Chapecoense,Santos,4.0,2.0,True
+1269790649,BRA,2026-01-28,Fluminense,Gremio,2.0,1.0,True
+1269794053,BRA,2026-01-28,Vitoria,Remo,2.0,0.0,True
+1269791500,BRA,2026-01-28,Internacional,Athletico Paranaense,0.0,1.0,True
+1269789798,BRA,2026-01-28,Coritiba,RB Bragantino,0.0,1.0,True
+1269786394,BRA,2026-01-28,Atletico-MG,Palmeiras,2.0,2.0,True
+1407536062,COL,2026-12-08,Millonarios,Deportivo Cali,2.0,2.0,True
+1407535211,COL,2026-12-08,America de Cali,Bucaramanga,1.0,2.0,True
+1257826440,BRA,2025-12-07,Vitoria,São Paulo FC,1.0,0.0,True
+1257825589,BRA,2025-12-07,Sport Recife,Gremio,0.0,4.0,True
+1257824738,BRA,2025-12-07,Santos,Cruzeiro,3.0,0.0,True
+1257823036,BRA,2025-12-07,Internacional,RB Bragantino,3.0,1.0,True
+1257822185,BRA,2025-12-07,Fluminense,Bahia,2.0,0.0,True
+1257821334,BRA,2025-12-07,Corinthians,Juventude,1.0,1.0,True
+1257820483,BRA,2025-12-07,Ceará,Palmeiras,1.0,3.0,True
+1257819632,BRA,2025-12-07,Botafogo,Fortaleza,4.0,2.0,True
+1257818781,BRA,2025-12-07,Atletico-MG,Vasco DA Gama,5.0,0.0,True
+1257823887,BRA,2025-12-06,Mirassol,Flamengo,3.0,3.0,True
+1257811973,BRA,2025-12-04,Cruzeiro,Botafogo,2.0,2.0,True
+1257812824,BRA,2025-12-03,Flamengo,Ceará,1.0,0.0,True
+1257784741,BRA,2025-12-03,Atletico-MG,Palmeiras,0.0,3.0,True
+1257817079,BRA,2025-12-03,São Paulo FC,Internacional,3.0,0.0,True
+1257810271,BRA,2025-12-03,Bahia,Sport Recife,2.0,0.0,True
+1257815377,BRA,2025-12-03,Juventude,Santos,0.0,3.0,True
+1257813675,BRA,2025-12-03,Fortaleza,Corinthians,2.0,1.0,True
+1257787294,BRA,2025-12-03,RB Bragantino,Vitoria,4.0,0.0,True
+1257814526,BRA,2025-12-02,Gremio,Fluminense,1.0,2.0,True
+1257817930,BRA,2025-12-02,Vasco DA Gama,Mirassol,0.0,2.0,True
+1257796655,BRA,2025-11-30,Fortaleza,Atletico-MG,1.0,0.0,True
+1257804314,BRA,2025-11-30,Corinthians,Botafogo,2.0,2.0,True
+1257803463,BRA,2025-11-29,Ceará,Cruzeiro,1.0,1.0,True
+1257809420,BRA,2025-11-29,Vitoria,Mirassol,2.0,0.0,True
+1257807718,BRA,2025-11-28,Santos,Sport Recife,3.0,0.0,True
+1257808569,BRA,2025-11-28,Vasco DA Gama,Internacional,5.0,1.0,True
+1257806867,BRA,2025-11-28,Juventude,Bahia,1.0,1.0,True
+1257805165,BRA,2025-11-27,Fluminense,São Paulo FC,6.0,0.0,True
+1257802612,BRA,2025-11-26,RB Bragantino,Fortaleza,0.0,1.0,True
+1257806016,BRA,2025-11-25,Gremio,Palmeiras,3.0,2.0,True
+1257801761,BRA,2025-11-25,Atletico-MG,Flamengo,1.0,1.0,True
+1257797506,BRA,2025-11-24,Internacional,Santos,1.0,1.0,True
+1257798357,BRA,2025-11-24,Mirassol,Ceará,3.0,0.0,True
+1257794953,BRA,2025-11-23,Cruzeiro,Corinthians,3.0,0.0,True
+1257800910,BRA,2025-11-23,Sport Recife,Vitoria,1.0,3.0,True
+1257800059,BRA,2025-11-23,São Paulo FC,Juventude,2.0,1.0,True
+1257793251,BRA,2025-11-23,Bahia,Vasco DA Gama,1.0,0.0,True
+1257799208,BRA,2025-11-22,Palmeiras,Fluminense,0.0,0.0,True
+1257795804,BRA,2025-11-22,Flamengo,RB Bragantino,3.0,0.0,True
+1257794102,BRA,2025-11-22,Botafogo,Gremio,3.0,2.0,True
+1257788145,BRA,2025-11-20,Ceará,Internacional,1.0,2.0,True
+1257788996,BRA,2025-11-20,Corinthians,São Paulo FC,3.0,1.0,True
+1257785592,BRA,2025-11-20,Bahia,Fortaleza,2.0,3.0,True
+1257791549,BRA,2025-11-20,Juventude,Cruzeiro,3.0,3.0,True
+1257792400,BRA,2025-11-19,Santos,Mirassol,1.0,1.0,True
+1257790698,BRA,2025-11-19,Gremio,Vasco DA Gama,2.0,0.0,True
+1257789847,BRA,2025-11-19,Fluminense,Flamengo,2.0,1.0,True
+1257816228,BRA,2025-11-19,Palmeiras,Vitoria,0.0,0.0,True
+1257786443,BRA,2025-11-18,Botafogo,Sport Recife,3.0,2.0,True
+1257811122,BRA,2025-11-16,RB Bragantino,Atletico-MG,2.0,0.0,True
+1149843050,BRA,2025-11-15,Santos,Palmeiras,1.0,0.0,True
+1149839646,BRA,2025-11-15,Sport Recife,Flamengo,1.0,5.0,True
+1149870282,BRA,2025-11-12,Atletico-MG,Fortaleza,3.0,3.0,True
+1150017505,BRA,2025-11-09,Fortaleza,Gremio,2.0,2.0,True
+1150014101,BRA,2025-11-09,Mirassol,Palmeiras,2.0,1.0,True
+1150010697,BRA,2025-11-09,Flamengo,Santos,3.0,2.0,True
+1150016654,BRA,2025-11-09,Vitoria,Botafogo,0.0,0.0,True
+1150014952,BRA,2025-11-09,Cruzeiro,Fluminense,0.0,0.0,True
+1150012399,BRA,2025-11-09,Corinthians,Ceará,0.0,1.0,True
+1150013250,BRA,2025-11-08,São Paulo FC,RB Bragantino,0.0,1.0,True
+1150015803,BRA,2025-11-08,Internacional,Bahia,2.0,2.0,True
+1150011548,BRA,2025-11-08,Vasco DA Gama,Juventude,1.0,3.0,True
+1150018356,BRA,2025-11-08,Sport Recife,Atletico-MG,2.0,4.0,True
+1150003889,BRA,2025-11-06,Palmeiras,Santos,2.0,0.0,True
+1150008995,BRA,2025-11-06,Ceará,Fortaleza,1.0,1.0,True
+1150002187,BRA,2025-11-06,Fluminense,Mirassol,1.0,0.0,True
+1150004740,BRA,2025-11-05,São Paulo FC,Flamengo,2.0,2.0,True
+1150007293,BRA,2025-11-05,Gremio,Cruzeiro,0.0,1.0,True
+1150006442,BRA,2025-11-05,Atletico-MG,Bahia,3.0,0.0,True
+1150003038,BRA,2025-11-05,Botafogo,Vasco DA Gama,3.0,0.0,True
+1150009846,BRA,2025-11-05,Sport Recife,Juventude,0.0,2.0,True
+1150008144,BRA,2025-11-05,Vitoria,Internacional,1.0,0.0,True
+1150005591,BRA,2025-11-05,RB Bragantino,Corinthians,2.0,1.0,True
+1149994528,BRA,2025-11-02,Vasco DA Gama,São Paulo FC,0.0,2.0,True
+1150001336,BRA,2025-11-02,Juventude,Palmeiras,0.0,2.0,True
+1149998783,BRA,2025-11-02,Internacional,Atletico-MG,0.0,0.0,True
+1150000485,BRA,2025-11-02,Ceará,Fluminense,2.0,0.0,True
+1149999634,BRA,2025-11-02,Bahia,RB Bragantino,2.0,1.0,True
+1149995379,BRA,2025-11-02,Corinthians,Gremio,2.0,0.0,True
+1149993677,BRA,2025-11-01,Flamengo,Sport Recife,3.0,0.0,True
+1149997081,BRA,2025-11-01,Mirassol,Botafogo,0.0,0.0,True
+1149997932,BRA,2025-11-01,Cruzeiro,Vitoria,3.0,1.0,True
+1149996230,BRA,2025-11-01,Santos,Fortaleza,1.0,1.0,True
+1149831987,BRA,2025-10-29,Fluminense,Ceará,1.0,0.0,True
+1149986869,BRA,2025-10-26,Palmeiras,Cruzeiro,0.0,0.0,True
+1149988571,BRA,2025-10-26,RB Bragantino,Vasco DA Gama,0.0,3.0,True
+1149990273,BRA,2025-10-26,Gremio,Juventude,3.0,1.0,True
+1149986018,BRA,2025-10-26,Botafogo,Santos,2.0,2.0,True
+1149987720,BRA,2025-10-25,São Paulo FC,Bahia,2.0,0.0,True
+1149991975,BRA,2025-10-25,Fortaleza,Flamengo,1.0,0.0,True
+1149992826,BRA,2025-10-25,Sport Recife,Mirassol,1.0,2.0,True
+1149985167,BRA,2025-10-25,Fluminense,Internacional,1.0,0.0,True
+1149991124,BRA,2025-10-25,Vitoria,Corinthians,0.0,1.0,True
+1149989422,BRA,2025-10-25,Atletico-MG,Ceará,1.0,0.0,True
+1149854964,BRA,2025-10-22,Bahia,Internacional,1.0,0.0,True
+1149979210,BRA,2025-10-20,Santos,Vitoria,0.0,1.0,True
+1149977508,BRA,2025-10-20,Vasco DA Gama,Fluminense,2.0,0.0,True
+1149984316,BRA,2025-10-20,Juventude,RB Bragantino,1.0,0.0,True
+1149982614,BRA,2025-10-19,Bahia,Gremio,4.0,0.0,True
+1149983465,BRA,2025-10-19,Ceará,Botafogo,0.0,2.0,True
+1149981763,BRA,2025-10-19,Internacional,Sport Recife,2.0,0.0,True
+1149980061,BRA,2025-10-19,Mirassol,São Paulo FC,3.0,0.0,True
+1149976657,BRA,2025-10-19,Flamengo,Palmeiras,3.0,2.0,True
+1149980912,BRA,2025-10-18,Cruzeiro,Fortaleza,1.0,0.0,True
+1149978359,BRA,2025-10-18,Corinthians,Atletico-MG,1.0,0.0,True
+1149974104,BRA,2025-10-16,Vitoria,Bahia,2.0,1.0,True
+1149968147,BRA,2025-10-16,Fluminense,Juventude,1.0,0.0,True
+1149973253,BRA,2025-10-16,Gremio,São Paulo FC,2.0,0.0,True
+1149974955,BRA,2025-10-15,Fortaleza,Vasco DA Gama,0.0,2.0,True
+1149972402,BRA,2025-10-15,Atletico-MG,Cruzeiro,1.0,1.0,True
+1149970700,BRA,2025-10-15,Santos,Corinthians,3.0,1.0,True
+1149975806,BRA,2025-10-15,Sport Recife,Ceará,1.0,1.0,True
+1149971551,BRA,2025-10-15,Mirassol,Internacional,3.0,1.0,True
+1149968998,BRA,2025-10-15,Botafogo,Flamengo,0.0,3.0,True
+1149969849,BRA,2025-10-15,Palmeiras,RB Bragantino,5.0,1.0,True
+1149833689,BRA,2025-10-11,Palmeiras,Juventude,4.0,1.0,True
+1149843901,BRA,2025-10-08,Mirassol,Fluminense,2.0,1.0,True
+1149853262,BRA,2025-10-08,Atletico-MG,Sport Recife,3.0,1.0,True
+1149966445,BRA,2025-10-05,Ceará,Santos,3.0,0.0,True
+1149963892,BRA,2025-10-05,Cruzeiro,Sport Recife,1.0,1.0,True
+1149967296,BRA,2025-10-05,Juventude,Fortaleza,1.0,2.0,True
+1149965594,BRA,2025-10-05,Bahia,Flamengo,1.0,0.0,True
+1149962190,BRA,2025-10-05,São Paulo FC,Palmeiras,2.0,3.0,True
+1149960488,BRA,2025-10-05,Vasco DA Gama,Vitoria,4.0,3.0,True
+1149961339,BRA,2025-10-04,Corinthians,Mirassol,3.0,0.0,True
+1149964743,BRA,2025-10-04,Internacional,Botafogo,2.0,0.0,True
+1149963041,BRA,2025-10-04,RB Bragantino,Gremio,1.0,0.0,True
+1149959637,BRA,2025-10-04,Fluminense,Atletico-MG,3.0,0.0,True
+1149951127,BRA,2025-10-02,Flamengo,Cruzeiro,0.0,0.0,True
+1149957935,BRA,2025-10-02,Fortaleza,São Paulo FC,0.0,2.0,True
+1149957084,BRA,2025-10-02,Vitoria,Ceará,1.0,0.0,True
+1149953680,BRA,2025-10-01,Santos,Gremio,1.0,1.0,True
+1149951978,BRA,2025-10-01,Botafogo,Bahia,2.0,1.0,True
+1149956233,BRA,2025-10-01,Internacional,Corinthians,1.0,1.0,True
+1149958786,BRA,2025-10-01,Sport Recife,Fluminense,2.0,2.0,True
+1149954531,BRA,2025-10-01,Mirassol,RB Bragantino,1.0,1.0,True
+1149952829,BRA,2025-10-01,Palmeiras,Vasco DA Gama,3.0,0.0,True
+1149955382,BRA,2025-09-30,Atletico-MG,Juventude,0.0,0.0,True
+1149945170,BRA,2025-09-29,São Paulo FC,Ceará,0.0,1.0,True
+1149944319,BRA,2025-09-28,Corinthians,Flamengo,1.0,2.0,True
+1149946021,BRA,2025-09-28,RB Bragantino,Santos,2.0,2.0,True
+1149948574,BRA,2025-09-28,Bahia,Palmeiras,1.0,0.0,True
+1149942617,BRA,2025-09-28,Fluminense,Botafogo,2.0,0.0,True
+1149947723,BRA,2025-09-28,Gremio,Vitoria,3.0,1.0,True
+1149946872,BRA,2025-09-27,Atletico-MG,Mirassol,1.0,0.0,True
+1149950276,BRA,2025-09-27,Juventude,Internacional,1.0,1.0,True
+1149943468,BRA,2025-09-27,Vasco DA Gama,Cruzeiro,2.0,0.0,True
+1149949425,BRA,2025-09-27,Fortaleza,Sport Recife,1.0,0.0,True
+1149871133,BRA,2025-09-24,Gremio,Botafogo,1.0,1.0,True
+1149866878,BRA,2025-09-24,Vasco DA Gama,Bahia,3.0,1.0,True
+1149938362,BRA,2025-09-21,Cruzeiro,RB Bragantino,2.0,1.0,True
+1149936660,BRA,2025-09-21,Santos,São Paulo FC,1.0,0.0,True
+1149941766,BRA,2025-09-21,Sport Recife,Corinthians,1.0,0.0,True
+1149939213,BRA,2025-09-21,Internacional,Gremio,2.0,3.0,True
+1149934107,BRA,2025-09-21,Flamengo,Vasco DA Gama,1.0,1.0,True
+1149937511,BRA,2025-09-21,Mirassol,Juventude,2.0,0.0,True
+1149935809,BRA,2025-09-20,Palmeiras,Fortaleza,4.0,1.0,True
+1149940915,BRA,2025-09-20,Ceará,Bahia,1.0,1.0,True
+1149934958,BRA,2025-09-20,Botafogo,Atletico-MG,1.0,0.0,True
+1149940064,BRA,2025-09-20,Vitoria,Fluminense,0.0,1.0,True
+1149832838,BRA,2025-09-17,Botafogo,Mirassol,3.0,3.0,True
+1149931554,BRA,2025-09-15,Bahia,Cruzeiro,1.0,2.0,True
+1149926448,BRA,2025-09-14,Vasco DA Gama,Ceará,2.0,2.0,True
+1149928150,BRA,2025-09-14,São Paulo FC,Botafogo,1.0,0.0,True
+1149933256,BRA,2025-09-14,Juventude,Flamengo,0.0,2.0,True
+1149929852,BRA,2025-09-14,Atletico-MG,Santos,1.0,1.0,True
+1149929001,BRA,2025-09-14,RB Bragantino,Sport Recife,1.0,1.0,True
+1149925597,BRA,2025-09-13,Fluminense,Corinthians,0.0,1.0,True
+1149927299,BRA,2025-09-13,Palmeiras,Internacional,4.0,1.0,True
+1149932405,BRA,2025-09-13,Fortaleza,Vitoria,2.0,0.0,True
+1149930703,BRA,2025-09-13,Gremio,Mirassol,0.0,1.0,True
+1149924746,BRA,2025-08-31,Sport Recife,Vasco DA Gama,2.0,3.0,True
+1149922193,BRA,2025-08-31,Internacional,Fortaleza,2.0,1.0,True
+1149923044,BRA,2025-08-31,Vitoria,Atletico-MG,1.0,0.0,True
+1149920491,BRA,2025-08-31,Mirassol,Bahia,5.0,1.0,True
+1149918789,BRA,2025-08-31,Corinthians,Palmeiras,1.0,1.0,True
+1149919640,BRA,2025-08-31,Santos,Fluminense,0.0,0.0,True
+1149917087,BRA,2025-08-31,Flamengo,Gremio,1.0,1.0,True
+1149921342,BRA,2025-08-30,Cruzeiro,São Paulo FC,1.0,0.0,True
+1149917938,BRA,2025-08-30,Botafogo,RB Bragantino,4.0,1.0,True
+1149923895,BRA,2025-08-30,Ceará,Juventude,0.0,1.0,True
+1149908577,BRA,2025-08-25,Flamengo,Vitoria,8.0,0.0,True
+1149910279,BRA,2025-08-25,Palmeiras,Sport Recife,3.0,0.0,True
+1149911130,BRA,2025-08-24,São Paulo FC,Atletico-MG,2.0,0.0,True
+1149916236,BRA,2025-08-24,Juventude,Botafogo,1.0,3.0,True
+1149915385,BRA,2025-08-24,Fortaleza,Mirassol,0.0,1.0,True
+1149914534,BRA,2025-08-24,Bahia,Santos,2.0,0.0,True
+1149909428,BRA,2025-08-24,Vasco DA Gama,Corinthians,2.0,3.0,True
+1149913683,BRA,2025-08-23,Gremio,Ceará,0.0,0.0,True
+1149912832,BRA,2025-08-23,Cruzeiro,Internacional,2.0,1.0,True
+1149911981,BRA,2025-08-23,RB Bragantino,Fluminense,4.0,2.0,True
+1149856666,BRA,2025-08-20,Juventude,Vasco DA Gama,2.0,0.0,True
+1149903471,BRA,2025-08-18,Mirassol,Cruzeiro,1.0,1.0,True
+1149900918,BRA,2025-08-17,Botafogo,Palmeiras,0.0,1.0,True
+1149905173,BRA,2025-08-17,Internacional,Flamengo,1.0,3.0,True
+1149904322,BRA,2025-08-17,Atletico-MG,Gremio,1.0,3.0,True
+1149902620,BRA,2025-08-17,Santos,Vasco DA Gama,0.0,6.0,True
+1149901769,BRA,2025-08-16,Corinthians,Bahia,1.0,2.0,True
+1149907726,BRA,2025-08-16,Sport Recife,São Paulo FC,2.0,2.0,True
+1149906024,BRA,2025-08-16,Vitoria,Juventude,2.0,2.0,True
+1149906875,BRA,2025-08-16,Ceará,RB Bragantino,1.0,0.0,True
+1149900067,BRA,2025-08-16,Fluminense,Fortaleza,2.0,1.0,True
+1149899216,BRA,2025-08-11,Juventude,Corinthians,2.0,1.0,True
+1149896663,BRA,2025-08-10,Gremio,Sport Recife,0.0,1.0,True
+1149895812,BRA,2025-08-10,Cruzeiro,Santos,1.0,2.0,True
+1149893259,BRA,2025-08-10,Palmeiras,Ceará,2.0,1.0,True
+1149892408,BRA,2025-08-10,Vasco DA Gama,Atletico-MG,1.0,1.0,True
+1149897514,BRA,2025-08-09,Bahia,Fluminense,3.0,3.0,True
+1149898365,BRA,2025-08-09,Fortaleza,Botafogo,0.0,5.0,True
+1149894961,BRA,2025-08-09,RB Bragantino,Internacional,1.0,3.0,True
+1149894110,BRA,2025-08-09,São Paulo FC,Vitoria,2.0,0.0,True
+1149891557,BRA,2025-08-09,Flamengo,Mirassol,2.0,1.0,True
+1149885600,BRA,2025-08-04,Santos,Juventude,3.0,1.0,True
+1149888153,BRA,2025-08-03,Internacional,São Paulo FC,1.0,2.0,True
+1149889004,BRA,2025-08-03,Vitoria,Palmeiras,2.0,2.0,True
+1149889855,BRA,2025-08-03,Ceará,Flamengo,1.0,1.0,True
+1149887302,BRA,2025-08-03,Atletico-MG,RB Bragantino,2.0,1.0,True
+1149884749,BRA,2025-08-03,Corinthians,Fortaleza,1.0,1.0,True
+1149883898,BRA,2025-08-03,Botafogo,Cruzeiro,0.0,2.0,True
+1149883047,BRA,2025-08-02,Fluminense,Gremio,1.0,0.0,True
+1149886451,BRA,2025-08-02,Mirassol,Vasco DA Gama,3.0,2.0,True
+1149890706,BRA,2025-08-02,Sport Recife,Bahia,0.0,0.0,True
+1149854113,BRA,2025-07-29,Gremio,Fortaleza,2.0,1.0,True
+1149874537,BRA,2025-07-27,Flamengo,Atletico-MG,1.0,0.0,True
+1149880494,BRA,2025-07-27,Bahia,Juventude,3.0,0.0,True
+1149879643,BRA,2025-07-27,Internacional,Vasco DA Gama,1.0,1.0,True
+1149878792,BRA,2025-07-27,Cruzeiro,Ceará,1.0,2.0,True
+1149877090,BRA,2025-07-27,São Paulo FC,Fluminense,3.0,1.0,True
+1149876239,BRA,2025-07-26,Palmeiras,Gremio,1.0,0.0,True
+1149882196,BRA,2025-07-26,Sport Recife,Santos,2.0,2.0,True
+1149881345,BRA,2025-07-26,Fortaleza,RB Bragantino,3.0,1.0,True
+1149877941,BRA,2025-07-26,Mirassol,Vitoria,1.0,1.0,True
+1149875388,BRA,2025-07-26,Botafogo,Corinthians,1.0,1.0,True
+1149873686,BRA,2025-07-24,Juventude,São Paulo FC,0.0,1.0,True
+1149871984,BRA,2025-07-23,Vitoria,Sport Recife,2.0,2.0,True
+1149869431,BRA,2025-07-23,RB Bragantino,Flamengo,1.0,2.0,True
+1149868580,BRA,2025-07-23,Santos,Internacional,1.0,2.0,True
+1149867729,BRA,2025-07-23,Corinthians,Cruzeiro,0.0,0.0,True
+1149872835,BRA,2025-07-23,Ceará,Mirassol,0.0,2.0,True
+1149866027,BRA,2025-07-23,Fluminense,Palmeiras,1.0,2.0,True
+1149857517,BRA,2025-07-20,Flamengo,Fluminense,1.0,0.0,True
+1149865176,BRA,2025-07-20,Sport Recife,Botafogo,0.0,1.0,True
+1149859219,BRA,2025-07-20,Palmeiras,Atletico-MG,3.0,2.0,True
+1149863474,BRA,2025-07-20,Vitoria,RB Bragantino,1.0,0.0,True
+1149861772,BRA,2025-07-20,Cruzeiro,Juventude,4.0,0.0,True
+1149862623,BRA,2025-07-20,Internacional,Ceará,1.0,0.0,True
+1149860070,BRA,2025-07-19,São Paulo FC,Corinthians,2.0,0.0,True
+1149860921,BRA,2025-07-19,Mirassol,Santos,3.0,0.0,True
+1149858368,BRA,2025-07-19,Vasco DA Gama,Gremio,1.0,1.0,True
+1149864325,BRA,2025-07-19,Fortaleza,Bahia,1.0,1.0,True
+1149849007,BRA,2025-07-17,Fluminense,Cruzeiro,0.0,2.0,True
+1149852411,BRA,2025-07-16,RB Bragantino,São Paulo FC,2.0,2.0,True
+1149849858,BRA,2025-07-16,Botafogo,Vitoria,0.0,0.0,True
+1149851560,BRA,2025-07-16,Santos,Flamengo,1.0,0.0,True
+1149855815,BRA,2025-07-16,Ceará,Corinthians,0.0,1.0,True
+1149850709,BRA,2025-07-16,Palmeiras,Mirassol,1.0,1.0,True
+1149848156,BRA,2025-07-14,Juventude,Sport Recife,2.0,0.0,True
+1149847305,BRA,2025-07-13,Fortaleza,Ceará,0.0,1.0,True
+1149844752,BRA,2025-07-13,Cruzeiro,Gremio,4.0,1.0,True
+1149842199,BRA,2025-07-13,Corinthians,RB Bragantino,1.0,2.0,True
+1149846454,BRA,2025-07-12,Bahia,Atletico-MG,2.0,1.0,True
+1149841348,BRA,2025-07-12,Vasco DA Gama,Botafogo,0.0,2.0,True
+1149845603,BRA,2025-07-12,Internacional,Vitoria,1.0,0.0,True
+1149840497,BRA,2025-07-12,Flamengo,São Paulo FC,2.0,0.0,True
+1149836242,BRA,2025-06-12,Atletico-MG,Internacional,2.0,0.0,True
+1149834540,BRA,2025-06-12,São Paulo FC,Vasco DA Gama,1.0,3.0,True
+1149837093,BRA,2025-06-12,Gremio,Corinthians,1.0,1.0,True
+1149838795,BRA,2025-06-12,Fortaleza,Santos,2.0,3.0,True
+1149837944,BRA,2025-06-12,Vitoria,Cruzeiro,0.0,0.0,True
+1149835391,BRA,2025-06-12,RB Bragantino,Bahia,0.0,3.0,True
+1149815818,BRA,2025-06-04,Botafogo,Ceará,3.0,2.0,True
+1149828583,BRA,2025-06-01,Internacional,Fluminense,0.0,2.0,True
+1149827732,BRA,2025-06-01,Cruzeiro,Palmeiras,2.0,1.0,True
+1149830285,BRA,2025-06-01,Ceará,Atletico-MG,0.0,1.0,True
+1149825179,BRA,2025-06-01,Corinthians,Vitoria,0.0,0.0,True
+1149823477,BRA,2025-06-01,Flamengo,Fortaleza,5.0,0.0,True
+1149831136,BRA,2025-06-01,Juventude,Gremio,0.0,2.0,True
+1149826030,BRA,2025-06-01,Santos,Botafogo,0.0,1.0,True
+1149826881,BRA,2025-06-01,Mirassol,Sport Recife,1.0,0.0,True
+1149824328,BRA,2025-05-31,Vasco DA Gama,RB Bragantino,0.0,2.0,True
+1149829434,BRA,2025-05-31,Bahia,São Paulo FC,2.0,1.0,True
+1149818371,BRA,2025-05-26,RB Bragantino,Juventude,1.0,0.0,True
+1149821775,BRA,2025-05-25,Fortaleza,Cruzeiro,0.0,2.0,True
+1149820924,BRA,2025-05-25,Vitoria,Santos,0.0,1.0,True
+1149822626,BRA,2025-05-25,Sport Recife,Internacional,1.0,1.0,True
+1149816669,BRA,2025-05-25,Palmeiras,Flamengo,0.0,2.0,True
+1149820073,BRA,2025-05-25,Gremio,Bahia,1.0,0.0,True
+1149819222,BRA,2025-05-24,Atletico-MG,Corinthians,0.0,0.0,True
+1149817520,BRA,2025-05-24,São Paulo FC,Mirassol,0.0,2.0,True
+1149814967,BRA,2025-05-24,Fluminense,Vasco DA Gama,2.0,1.0,True
+1149811563,BRA,2025-05-18,Internacional,Mirassol,1.0,1.0,True
+1149810712,BRA,2025-05-18,Cruzeiro,Atletico-MG,0.0,0.0,True
+1149809861,BRA,2025-05-18,RB Bragantino,Palmeiras,1.0,2.0,True
+1149806457,BRA,2025-05-18,Flamengo,Botafogo,0.0,0.0,True
+1149814116,BRA,2025-05-18,Juventude,Fluminense,1.0,1.0,True
+1149812414,BRA,2025-05-18,Bahia,Vitoria,2.0,1.0,True
+1149808159,BRA,2025-05-18,Corinthians,Santos,1.0,0.0,True
+1149809010,BRA,2025-05-17,São Paulo FC,Gremio,2.0,1.0,True
+1149807308,BRA,2025-05-17,Vasco DA Gama,Fortaleza,3.0,0.0,True
+1149813265,BRA,2025-05-17,Ceará,Sport Recife,2.0,0.0,True
+1149800500,BRA,2025-05-12,Santos,Ceará,0.0,0.0,True
+1149798798,BRA,2025-05-11,Botafogo,Internacional,4.0,0.0,True
+1149802202,BRA,2025-05-11,Atletico-MG,Fluminense,3.0,2.0,True
+1149799649,BRA,2025-05-11,Palmeiras,São Paulo FC,1.0,0.0,True
+1149805606,BRA,2025-05-11,Sport Recife,Cruzeiro,0.0,4.0,True
+1149797947,BRA,2025-05-10,Flamengo,Bahia,1.0,0.0,True
+1149803904,BRA,2025-05-10,Vitoria,Vasco DA Gama,2.0,1.0,True
+1149803053,BRA,2025-05-10,Gremio,RB Bragantino,1.0,1.0,True
+1149801351,BRA,2025-05-10,Mirassol,Corinthians,2.0,1.0,True
+1149804755,BRA,2025-05-10,Fortaleza,Juventude,5.0,0.0,True
+1149797096,BRA,2025-05-05,Juventude,Atletico-MG,0.0,1.0,True
+1149792841,BRA,2025-05-05,RB Bragantino,Mirassol,1.0,0.0,True
+1149793692,BRA,2025-05-04,Cruzeiro,Flamengo,2.0,1.0,True
+1149794543,BRA,2025-05-04,Gremio,Santos,1.0,0.0,True
+1149790288,BRA,2025-05-04,Vasco DA Gama,Palmeiras,0.0,1.0,True
+1149795394,BRA,2025-05-03,Bahia,Botafogo,1.0,0.0,True
+1149796245,BRA,2025-05-03,Ceará,Vitoria,1.0,0.0,True
+1149791139,BRA,2025-05-03,Corinthians,Internacional,4.0,2.0,True
+1149789437,BRA,2025-05-03,Fluminense,Sport Recife,2.0,1.0,True
+1149791990,BRA,2025-05-02,São Paulo FC,Fortaleza,0.0,0.0,True
+1149783480,BRA,2025-04-27,Santos,RB Bragantino,1.0,2.0,True
+1149786884,BRA,2025-04-27,Vitoria,Gremio,1.0,1.0,True
+1149785182,BRA,2025-04-27,Cruzeiro,Vasco DA Gama,1.0,0.0,True
+1149782629,BRA,2025-04-27,Palmeiras,Bahia,0.0,1.0,True
+1149780927,BRA,2025-04-27,Flamengo,Corinthians,4.0,0.0,True
+1149781778,BRA,2025-04-26,Botafogo,Fluminense,2.0,0.0,True
+1149788586,BRA,2025-04-26,Sport Recife,Fortaleza,0.0,0.0,True
+1149787735,BRA,2025-04-26,Ceará,São Paulo FC,1.0,1.0,True
+1149784331,BRA,2025-04-26,Mirassol,Atletico-MG,2.0,2.0,True
+1149786033,BRA,2025-04-26,Internacional,Juventude,3.0,1.0,True
+1149778374,BRA,2025-04-21,Bahia,Ceará,1.0,0.0,True
+1149775821,BRA,2025-04-20,RB Bragantino,Cruzeiro,1.0,0.0,True
+1149779225,BRA,2025-04-20,Fortaleza,Palmeiras,1.0,2.0,True
+1149772417,BRA,2025-04-20,Fluminense,Vitoria,1.0,1.0,True
+1149776672,BRA,2025-04-20,Atletico-MG,Botafogo,1.0,0.0,True
+1149774970,BRA,2025-04-20,São Paulo FC,Santos,2.0,1.0,True
+1149780076,BRA,2025-04-20,Juventude,Mirassol,2.0,2.0,True
+1149777523,BRA,2025-04-19,Gremio,Internacional,1.0,1.0,True
+1149773268,BRA,2025-04-19,Vasco DA Gama,Flamengo,0.0,0.0,True
+1149774119,BRA,2025-04-19,Corinthians,Sport Recife,2.0,1.0,True
+1149768162,BRA,2025-04-17,Cruzeiro,Bahia,3.0,0.0,True
+1149769864,BRA,2025-04-16,Vitoria,Fortaleza,2.0,1.0,True
+1149766460,BRA,2025-04-16,Santos,Atletico-MG,2.0,0.0,True
+1149763907,BRA,2025-04-16,Flamengo,Juventude,6.0,0.0,True
+1149769013,BRA,2025-04-16,Internacional,Palmeiras,0.0,1.0,True
+1149765609,BRA,2025-04-16,Corinthians,Fluminense,0.0,2.0,True
+1149771566,BRA,2025-04-16,Sport Recife,RB Bragantino,0.0,1.0,True
+1149767311,BRA,2025-04-16,Mirassol,Gremio,4.0,1.0,True
+1149764758,BRA,2025-04-16,Botafogo,São Paulo FC,2.0,2.0,True
+1149770715,BRA,2025-04-15,Ceará,Vasco DA Gama,2.0,1.0,True
+1149759652,BRA,2025-04-13,Atletico-MG,Vitoria,2.0,2.0,True
+1149762205,BRA,2025-04-13,Fortaleza,Internacional,0.0,0.0,True
+1149755397,BRA,2025-04-13,Fluminense,Santos,1.0,0.0,True
+1149760503,BRA,2025-04-13,Gremio,Flamengo,0.0,2.0,True
+1149757950,BRA,2025-04-13,São Paulo FC,Cruzeiro,1.0,1.0,True
+1149761354,BRA,2025-04-13,Bahia,Mirassol,1.0,1.0,True
+1149756248,BRA,2025-04-12,Vasco DA Gama,Sport Recife,3.0,1.0,True
+1149757099,BRA,2025-04-12,Palmeiras,Corinthians,2.0,0.0,True
+1149763056,BRA,2025-04-12,Juventude,Ceará,2.0,1.0,True
+1149758801,BRA,2025-04-12,RB Bragantino,Botafogo,1.0,0.0,True
+1149749440,BRA,2025-04-06,Santos,Bahia,2.0,2.0,True
+1149754546,BRA,2025-04-06,Sport Recife,Palmeiras,1.0,2.0,True
+1149752844,BRA,2025-04-06,Vitoria,Flamengo,1.0,2.0,True
+1149751993,BRA,2025-04-06,Internacional,Cruzeiro,3.0,0.0,True
+1149750291,BRA,2025-04-06,Mirassol,Fortaleza,1.0,1.0,True
+1149751142,BRA,2025-04-06,Atletico-MG,São Paulo FC,0.0,0.0,True
+1149746887,BRA,2025-04-06,Fluminense,RB Bragantino,2.0,1.0,True
+1149747738,BRA,2025-04-05,Botafogo,Juventude,2.0,0.0,True
+1149753695,BRA,2025-04-05,Ceará,Gremio,2.0,0.0,True
+1149748589,BRA,2025-04-05,Corinthians,Vasco DA Gama,3.0,0.0,True
+1149741781,BRA,2025-03-31,RB Bragantino,Ceará,2.0,2.0,True
+1149744334,BRA,2025-03-30,Bahia,Corinthians,1.0,1.0,True
+1149739228,BRA,2025-03-30,Vasco DA Gama,Santos,2.0,1.0,True
+1149740079,BRA,2025-03-30,Palmeiras,Botafogo,0.0,0.0,True
+1149738377,BRA,2025-03-29,Flamengo,Internacional,1.0,1.0,True
+1149746036,BRA,2025-03-29,Juventude,Vitoria,2.0,0.0,True
+1149745185,BRA,2025-03-29,Fortaleza,Fluminense,2.0,0.0,True
+1149743483,BRA,2025-03-29,Gremio,Atletico-MG,2.0,1.0,True
+1149742632,BRA,2025-03-29,Cruzeiro,Mirassol,2.0,1.0,True
+1149740930,BRA,2025-03-29,São Paulo FC,Sport Recife,0.0,0.0,True
+1407537764,COL,2026-12-09,Santa Fe,Independiente Medellin,2.0,0.0,True
+1407536913,COL,2026-12-09,Atlético Nacional,Once Caldas,2.0,2.0,True
+1408049215,MEX,2026-12-13,Guadalajara Chivas,Cruz Azul,,,False
+1407091840,MEX,2026-12-06,Guadalajara Chivas,Monterrey,1.0,1.0,True
+1407090989,MEX,2026-12-06,Cruz Azul,Toluca,2.0,0.0,True
+1407089287,MEX,2026-12-04,Monterrey,Guadalajara Chivas,0.0,0.0,True
+1407090138,MEX,2026-12-02,Toluca,Cruz Azul,2.0,1.0,True
+1405434092,MEX,2026-11-30,Cruz Azul,León FC,2.0,2.0,True
+1405434943,MEX,2026-11-29,Guadalajara Chivas,Pachuca,4.0,1.0,True
+1405433241,MEX,2026-11-29,Club América,Monterrey,0.0,2.0,True
+1405432390,MEX,2026-11-28,Atlas,Toluca,2.0,2.0,True
+1405428986,MEX,2026-11-27,León FC,Cruz Azul,0.0,4.0,True
+1405430688,MEX,2026-11-26,Pachuca,Guadalajara Chivas,2.0,1.0,True
+1405429837,MEX,2026-11-26,Monterrey,Club América,0.0,0.0,True
+1405431539,MEX,2026-11-25,Toluca,Atlas,2.0,0.0,True
+1319940930,MEX,2026-11-22,Querétaro,Necaxa,2.0,2.0,True
+1319940079,MEX,2026-11-22,Guadalajara Chivas,Cruz Azul,1.0,0.0,True
+1319939228,MEX,2026-11-22,Tigres UANL,Club América,1.0,0.0,True
+1319938377,MEX,2026-11-21,U.N.A.M. - Pumas,Monterrey,0.0,2.0,True
+1319937526,MEX,2026-11-21,Santos Laguna,León FC,1.0,2.0,True
+1319936675,MEX,2026-11-21,Pachuca,Toluca,2.0,0.0,True
+1319934122,MEX,2026-11-21,Club Tijuana,Atlante FC,1.0,0.0,True
+1319935824,MEX,2026-11-21,FC Juarez,Atlas,3.0,3.0,True
+1319934973,MEX,2026-11-20,Puebla,Atletico San Luis,1.0,1.0,True
+1319860085,MEX,2026-11-14,Querétaro,Monterrey,0.0,1.0,True
+1319933271,MEX,2026-11-08,León FC,Guadalajara Chivas,1.0,1.0,True
+1319932420,MEX,2026-11-08,Querétaro,Puebla,0.0,2.0,True
+1319931569,MEX,2026-11-08,U.N.A.M. - Pumas,Club América,2.0,2.0,True
+1319930718,MEX,2026-11-07,Toluca,Monterrey,4.0,0.0,True
+1319929867,MEX,2026-11-07,Tigres UANL,Cruz Azul,2.0,3.0,True
+1319929016,MEX,2026-11-07,Atlas,Pachuca,1.0,4.0,True
+1319928165,MEX,2026-11-07,Atlante FC,Santos Laguna,0.0,2.0,True
+1319927314,MEX,2026-11-06,Necaxa,Club Tijuana,1.0,0.0,True
+1319926463,MEX,2026-11-06,Atletico San Luis,FC Juarez,0.0,1.0,True
+1319925612,MEX,2026-11-01,Cruz Azul,León FC,2.0,1.0,True
+1319924761,MEX,2026-11-01,Santos Laguna,Necaxa,1.0,0.0,True
+1319923910,MEX,2026-11-01,Club América,Toluca,2.0,2.0,True
+1319922208,MEX,2026-10-31,Guadalajara Chivas,Atlante FC,4.0,2.0,True
+1319923059,MEX,2026-10-31,Monterrey,Club Tijuana,3.0,3.0,True
+1319921357,MEX,2026-10-31,Pachuca,Tigres UANL,3.0,0.0,True
+1319920506,MEX,2026-10-31,Puebla,U.N.A.M. - Pumas,1.0,2.0,True
+1319919655,MEX,2026-10-30,FC Juarez,Querétaro,3.0,1.0,True
+1319918804,MEX,2026-10-30,Atletico San Luis,Atlas,0.0,1.0,True
+1319860936,MEX,2026-10-29,Club América,Club Tijuana,1.0,1.0,True
+1319917953,MEX,2026-10-26,Club Tijuana,Santos Laguna,4.0,1.0,True
+1319916251,MEX,2026-10-25,Club América,Pachuca,1.0,2.0,True
+1319917102,MEX,2026-10-25,Querétaro,Cruz Azul,1.0,3.0,True
+1319915400,MEX,2026-10-25,Atlas,Puebla,4.0,3.0,True
+1319914549,MEX,2026-10-25,U.N.A.M. - Pumas,Tigres UANL,1.0,1.0,True
+1319913698,MEX,2026-10-24,Monterrey,Guadalajara Chivas,0.0,1.0,True
+1319912847,MEX,2026-10-24,León FC,Toluca,1.0,1.0,True
+1319911996,MEX,2026-10-24,Atlante FC,Atletico San Luis,0.0,1.0,True
+1319911145,MEX,2026-10-23,Necaxa,FC Juarez,1.0,1.0,True
+1319910294,MEX,2026-10-22,Santos Laguna,U.N.A.M. - Pumas,2.0,0.0,True
+1319909443,MEX,2026-10-22,Pachuca,Cruz Azul,1.0,2.0,True
+1319908592,MEX,2026-10-21,Toluca,Club Tijuana,2.0,2.0,True
+1319907741,MEX,2026-10-21,Puebla,Monterrey,1.0,4.0,True
+1319906890,MEX,2026-10-21,Atlas,Club América,2.0,5.0,True
+1319906039,MEX,2026-10-21,Tigres UANL,León FC,0.0,2.0,True
+1319904337,MEX,2026-10-20,FC Juarez,Atlante FC,0.0,1.0,True
+1319903486,MEX,2026-10-20,Atletico San Luis,Querétaro,2.0,1.0,True
+1319905188,MEX,2026-10-20,Guadalajara Chivas,Necaxa,1.0,0.0,True
+1319902635,MEX,2026-10-18,Monterrey,Pachuca,2.0,1.0,True
+1319901784,MEX,2026-10-18,Cruz Azul,FC Juarez,5.0,0.0,True
+1319900933,MEX,2026-10-17,Toluca,Atletico San Luis,1.0,1.0,True
+1319900082,MEX,2026-10-17,León FC,Club América,3.0,5.0,True
+1319898380,MEX,2026-10-17,Guadalajara Chivas,Tigres UANL,1.0,1.0,True
+1319899231,MEX,2026-10-17,Santos Laguna,Querétaro,5.0,0.0,True
+1319896678,MEX,2026-10-17,Club Tijuana,Puebla,0.0,0.0,True
+1319897529,MEX,2026-10-17,Atlante FC,U.N.A.M. - Pumas,1.0,2.0,True
+1319895827,MEX,2026-10-16,Necaxa,Atlas,0.0,2.0,True
+1319894976,MEX,2026-10-11,U.N.A.M. - Pumas,Cruz Azul,3.0,3.0,True
+1319894125,MEX,2026-10-11,Pachuca,Necaxa,3.0,3.0,True
+1319893274,MEX,2026-10-11,Atletico San Luis,Santos Laguna,1.0,2.0,True
+1319892423,MEX,2026-10-11,Club América,Monterrey,1.0,1.0,True
+1319891572,MEX,2026-10-10,Atlas,Guadalajara Chivas,1.0,1.0,True
+1319890721,MEX,2026-10-10,FC Juarez,Club Tijuana,1.0,1.0,True
+1319889019,MEX,2026-10-10,Querétaro,Atlante FC,2.0,0.0,True
+1319889870,MEX,2026-10-10,Tigres UANL,Toluca,3.0,2.0,True
+1319888168,MEX,2026-10-09,Puebla,León FC,1.0,1.0,True
+1319887317,MEX,2026-09-28,Necaxa,Club América,2.0,4.0,True
+1319886466,MEX,2026-09-27,León FC,FC Juarez,2.0,1.0,True
+1319885615,MEX,2026-09-27,U.N.A.M. - Pumas,Atletico San Luis,2.0,3.0,True
+1319883913,MEX,2026-09-27,Tigres UANL,Puebla,1.0,0.0,True
+1319883062,MEX,2026-09-27,Santos Laguna,Pachuca,1.0,0.0,True
+1319882211,MEX,2026-09-26,Guadalajara Chivas,Querétaro,0.0,2.0,True
+1319884764,MEX,2026-09-26,Cruz Azul,Toluca,3.0,3.0,True
+1319881360,MEX,2026-09-26,Club Tijuana,Atlas,2.0,3.0,True
+1319880509,MEX,2026-09-25,Atlante FC,Monterrey,4.0,2.0,True
+1319879658,MEX,2026-09-20,Querétaro,León FC,1.0,1.0,True
+1319878807,MEX,2026-09-20,Toluca,Santos Laguna,2.0,3.0,True
+1319877956,MEX,2026-09-20,Pachuca,Club Tijuana,2.0,2.0,True
+1319877105,MEX,2026-09-20,Club América,Guadalajara Chivas,2.0,2.0,True
+1319876254,MEX,2026-09-19,Monterrey,Cruz Azul,1.0,0.0,True
+1319875403,MEX,2026-09-19,Atletico San Luis,Necaxa,3.0,1.0,True
+1319874552,MEX,2026-09-19,Atlas,U.N.A.M. - Pumas,1.0,1.0,True
+1319873701,MEX,2026-09-19,FC Juarez,Tigres UANL,2.0,0.0,True
+1319872850,MEX,2026-09-18,Puebla,Atlante FC,1.0,1.0,True
+1319857532,MEX,2026-09-15,Puebla,Toluca,0.0,1.0,True
+1319867744,MEX,2026-09-14,León FC,Atletico San Luis,2.0,0.0,True
+1319870297,MEX,2026-09-13,Guadalajara Chivas,U.N.A.M. - Pumas,3.0,0.0,True
+1319871148,MEX,2026-09-13,Santos Laguna,FC Juarez,2.0,1.0,True
+1319868595,MEX,2026-09-13,Cruz Azul,Club América,4.0,3.0,True
+1319871999,MEX,2026-09-12,Monterrey,Tigres UANL,0.0,0.0,True
+1319869446,MEX,2026-09-12,Toluca,Atlas,5.0,2.0,True
+1319866042,MEX,2026-09-12,Club Tijuana,Querétaro,0.0,1.0,True
+1319866893,MEX,2026-09-12,Atlante FC,Pachuca,0.0,3.0,True
+1319865191,MEX,2026-09-11,Necaxa,Puebla,0.0,1.0,True
+1319863489,MEX,2026-09-11,U.N.A.M. - Pumas,León FC,3.0,1.0,True
+1319864340,MEX,2026-09-06,Cruz Azul,Santos Laguna,1.0,0.0,True
+1319862638,MEX,2026-09-06,Atlas,Atlante FC,1.0,1.0,True
+1319861787,MEX,2026-09-05,Tigres UANL,Necaxa,1.0,1.0,True
+1319859234,MEX,2026-09-05,Atletico San Luis,Guadalajara Chivas,0.0,3.0,True
+1319858383,MEX,2026-09-05,FC Juarez,Pachuca,0.0,2.0,True
+1319856681,MEX,2026-08-30,Monterrey,Atletico San Luis,1.0,3.0,True
+1319855830,MEX,2026-08-30,Toluca,FC Juarez,4.0,0.0,True
+1319854979,MEX,2026-08-30,Santos Laguna,Tigres UANL,0.0,0.0,True
+1319854128,MEX,2026-08-29,Club América,Puebla,2.0,0.0,True
+1319853277,MEX,2026-08-29,Pachuca,Guadalajara Chivas,1.0,1.0,True
+1319852426,MEX,2026-08-29,Atlas,Querétaro,1.0,3.0,True
+1319851575,MEX,2026-08-29,Club Tijuana,U.N.A.M. - Pumas,2.0,0.0,True
+1319850724,MEX,2026-08-28,Necaxa,Cruz Azul,1.0,3.0,True
+1319849873,MEX,2026-08-28,Atlante FC,León FC,1.0,1.0,True
+1319849022,MEX,2026-08-23,U.N.A.M. - Pumas,Necaxa,1.0,1.0,True
+1319848171,MEX,2026-08-23,Atletico San Luis,Pachuca,1.0,1.0,True
+1319846469,MEX,2026-08-23,Cruz Azul,Atlas,0.0,2.0,True
+1319842214,MEX,2026-08-22,Puebla,Santos Laguna,3.0,2.0,True
+1319843916,MEX,2026-08-22,Guadalajara Chivas,Club Tijuana,5.0,2.0,True
+1319844767,MEX,2026-08-22,Querétaro,Toluca,1.0,2.0,True
+1319843065,MEX,2026-08-22,FC Juarez,Club América,1.0,2.0,True
+1319847320,MEX,2026-08-21,Tigres UANL,Atlante FC,2.0,0.0,True
+1319845618,MEX,2026-08-21,León FC,Monterrey,2.0,0.0,True
+1319841363,MEX,2026-08-18,Pachuca,Puebla,2.0,3.0,True
+1319840512,MEX,2026-08-17,Necaxa,León FC,1.0,2.0,True
+1319839661,MEX,2026-08-17,Club Tijuana,Cruz Azul,2.0,1.0,True
+1319838810,MEX,2026-08-16,Santos Laguna,Guadalajara Chivas,0.0,1.0,True
+1319837959,MEX,2026-08-16,Club América,Atletico San Luis,3.0,0.0,True
+1319837108,MEX,2026-08-16,U.N.A.M. - Pumas,Querétaro,0.0,0.0,True
+1319836257,MEX,2026-08-16,Atlas,Tigres UANL,2.0,1.0,True
+1319835406,MEX,2026-08-15,Monterrey,FC Juarez,6.0,1.0,True
+1319834555,MEX,2026-08-15,Atlante FC,Toluca,0.0,0.0,True
+1319833704,MEX,2026-08-02,Toluca,Necaxa,3.0,1.0,True
+1319832853,MEX,2026-08-02,Club América,Santos Laguna,3.0,0.0,True
+1319832002,MEX,2026-08-02,Cruz Azul,Atlante FC,2.0,3.0,True
+1319830300,MEX,2026-08-01,Atlas,Monterrey,0.0,2.0,True
+1319831151,MEX,2026-08-01,León FC,Pachuca,1.0,0.0,True
+1319829449,MEX,2026-08-01,Querétaro,Tigres UANL,3.0,2.0,True
+1319828598,MEX,2026-08-01,FC Juarez,U.N.A.M. - Pumas,1.0,5.0,True
+1319827747,MEX,2026-08-01,Atletico San Luis,Club Tijuana,0.0,0.0,True
+1319826896,MEX,2026-07-31,Puebla,Guadalajara Chivas,1.0,1.0,True
+1319826045,MEX,2026-07-26,Pachuca,Querétaro,1.0,2.0,True
+1319825194,MEX,2026-07-26,Necaxa,Monterrey,2.0,1.0,True
+1319824343,MEX,2026-07-26,Santos Laguna,Atlas,0.0,1.0,True
+1319820939,MEX,2026-07-26,Tigres UANL,Atletico San Luis,2.0,2.0,True
+1319823492,MEX,2026-07-25,Guadalajara Chivas,FC Juarez,1.0,0.0,True
+1319822641,MEX,2026-07-25,Atlante FC,Club América,1.0,1.0,True
+1319821790,MEX,2026-07-25,Club Tijuana,León FC,1.0,0.0,True
+1319820088,MEX,2026-07-22,Toluca,U.N.A.M. - Pumas,1.0,2.0,True
+1319819237,MEX,2026-07-21,Cruz Azul,Puebla,2.0,1.0,True
+1319818386,MEX,2026-07-19,Querétaro,Club América,0.0,1.0,True
+1319816684,MEX,2026-07-18,Guadalajara Chivas,Toluca,0.0,2.0,True
+1319817535,MEX,2026-07-18,Monterrey,Santos Laguna,3.0,2.0,True
+1319815833,MEX,2026-07-18,U.N.A.M. - Pumas,Pachuca,0.0,3.0,True
+1319814982,MEX,2026-07-18,FC Juarez,Puebla,0.0,1.0,True
+1319814131,MEX,2026-07-17,León FC,Atlas,2.0,3.0,True
+1319813280,MEX,2026-07-17,Atletico San Luis,Cruz Azul,2.0,3.0,True
+1319812429,MEX,2026-07-17,Club Tijuana,Tigres UANL,3.0,1.0,True
+1319811578,MEX,2026-07-16,Necaxa,Atlante FC,2.0,1.0,True
+1408048364,MEX,2026-12-10,Cruz Azul,Guadalajara Chivas,2.0,1.0,True
+1409004037,COL,2026-12-12,Santa Fe,Bucaramanga,,,False
+1315179585,MEX,2026-05-24,U.N.A.M. - Pumas,Cruz Azul,1.0,2.0,True
+1315180436,MEX,2026-05-21,Cruz Azul,U.N.A.M. - Pumas,0.0,0.0,True
+1314673240,MEX,2026-05-17,U.N.A.M. - Pumas,Pachuca,1.0,0.0,True
+1314672389,MEX,2026-05-16,Guadalajara Chivas,Cruz Azul,1.0,2.0,True
+1314671538,MEX,2026-05-14,Pachuca,U.N.A.M. - Pumas,1.0,0.0,True
+1314670687,MEX,2026-05-13,Cruz Azul,Guadalajara Chivas,2.0,2.0,True
+1313024853,MEX,2026-05-10,U.N.A.M. - Pumas,Club América,3.0,3.0,True
+1313024002,MEX,2026-05-10,Pachuca,Toluca,2.0,0.0,True
+1313023151,MEX,2026-05-10,Cruz Azul,Atlas,1.0,0.0,True
+1313022300,MEX,2026-05-09,Guadalajara Chivas,Tigres UANL,2.0,0.0,True
+1313021449,MEX,2026-05-03,Toluca,Pachuca,0.0,1.0,True
+1313020598,MEX,2026-05-03,Club América,U.N.A.M. - Pumas,3.0,3.0,True
+1313019747,MEX,2026-05-03,Atlas,Cruz Azul,2.0,3.0,True
+1313018896,MEX,2026-05-02,Tigres UANL,Guadalajara Chivas,3.0,1.0,True
+1270216149,MEX,2026-04-26,Cruz Azul,Necaxa,4.0,1.0,True
+1270215298,MEX,2026-04-26,Santos Laguna,Monterrey,3.0,0.0,True
+1270213596,MEX,2026-04-26,Club América,Atlas,0.0,1.0,True
+1270214447,MEX,2026-04-26,FC Juarez,Atletico San Luis,2.0,1.0,True
+1270211894,MEX,2026-04-25,Guadalajara Chivas,Club Tijuana,0.0,0.0,True
+1270212745,MEX,2026-04-25,Toluca,León FC,4.0,1.0,True
+1270211043,MEX,2026-04-25,Tigres UANL,Mazatlán FC,5.0,1.0,True
+1270210192,MEX,2026-04-25,Pachuca,U.N.A.M. - Pumas,0.0,2.0,True
+1270209341,MEX,2026-04-25,Puebla,Querétaro,1.0,2.0,True
+1270208490,MEX,2026-04-23,Necaxa,Guadalajara Chivas,0.0,0.0,True
+1270207639,MEX,2026-04-23,Club Tijuana,Pachuca,3.0,1.0,True
+1270206788,MEX,2026-04-22,Mazatlán FC,Toluca,4.0,3.0,True
+1270205937,MEX,2026-04-22,Atletico San Luis,Santos Laguna,2.0,0.0,True
+1270205086,MEX,2026-04-22,Atlas,Tigres UANL,0.0,0.0,True
+1270203384,MEX,2026-04-22,León FC,Club América,2.0,3.0,True
+1270204235,MEX,2026-04-22,Monterrey,Puebla,2.0,1.0,True
+1270202533,MEX,2026-04-21,U.N.A.M. - Pumas,FC Juarez,4.0,2.0,True
+1270201682,MEX,2026-04-21,Querétaro,Cruz Azul,1.0,1.0,True
+1270200831,MEX,2026-04-19,Santos Laguna,Atlas,0.0,1.0,True
+1270199129,MEX,2026-04-19,Club América,Toluca,2.0,1.0,True
+1270199980,MEX,2026-04-19,León FC,FC Juarez,3.0,1.0,True
+1270197427,MEX,2026-04-18,Guadalajara Chivas,Puebla,5.0,0.0,True
+1270198278,MEX,2026-04-18,Monterrey,Pachuca,1.0,3.0,True
+1270196576,MEX,2026-04-18,Cruz Azul,Club Tijuana,1.0,1.0,True
+1270195725,MEX,2026-04-18,Necaxa,Tigres UANL,1.0,1.0,True
+1270194874,MEX,2026-04-17,Mazatlán FC,Querétaro,1.0,1.0,True
+1270194023,MEX,2026-04-17,Atletico San Luis,U.N.A.M. - Pumas,0.0,2.0,True
+1270193172,MEX,2026-04-12,Toluca,Atletico San Luis,1.0,1.0,True
+1270192321,MEX,2026-04-12,U.N.A.M. - Pumas,Mazatlán FC,3.0,1.0,True
+1270191470,MEX,2026-04-12,Club América,Cruz Azul,1.0,1.0,True
+1270190619,MEX,2026-04-11,Pachuca,Santos Laguna,4.0,2.0,True
+1270189768,MEX,2026-04-11,Atlas,Monterrey,0.0,0.0,True
+1270188917,MEX,2026-04-11,Tigres UANL,Guadalajara Chivas,4.0,1.0,True
+1270188066,MEX,2026-04-11,Querétaro,Necaxa,3.0,1.0,True
+1270187215,MEX,2026-04-11,FC Juarez,Club Tijuana,1.0,2.0,True
+1270186364,MEX,2026-04-10,Puebla,León FC,0.0,1.0,True
+1270138708,MEX,2026-04-07,Querétaro,FC Juarez,1.0,1.0,True
+1270185513,MEX,2026-04-05,Guadalajara Chivas,U.N.A.M. - Pumas,2.0,2.0,True
+1270183811,MEX,2026-04-05,Santos Laguna,Club América,1.0,1.0,True
+1270182109,MEX,2026-04-04,León FC,Atlas,2.0,0.0,True
+1270182960,MEX,2026-04-04,Cruz Azul,Pachuca,1.0,2.0,True
+1270184662,MEX,2026-04-04,Querétaro,Toluca,1.0,0.0,True
+1270181258,MEX,2026-04-04,Monterrey,Atletico San Luis,1.0,2.0,True
+1270179556,MEX,2026-04-04,Club Tijuana,Tigres UANL,1.0,0.0,True
+1270180407,MEX,2026-04-04,Necaxa,Mazatlán FC,2.0,1.0,True
+1270178705,MEX,2026-04-03,Puebla,FC Juarez,1.0,1.0,True
+1270177854,MEX,2026-03-22,FC Juarez,Tigres UANL,2.0,1.0,True
+1270177003,MEX,2026-03-22,Santos Laguna,Puebla,2.0,1.0,True
+1270173599,MEX,2026-03-22,Pachuca,Toluca,1.0,1.0,True
+1270176152,MEX,2026-03-22,U.N.A.M. - Pumas,Club América,1.0,0.0,True
+1270175301,MEX,2026-03-21,Monterrey,Guadalajara Chivas,2.0,3.0,True
+1270174450,MEX,2026-03-21,Atletico San Luis,León FC,1.0,2.0,True
+1270172748,MEX,2026-03-21,Atlas,Querétaro,0.0,0.0,True
+1270171897,MEX,2026-03-21,Mazatlán FC,Cruz Azul,1.0,1.0,True
+1270171046,MEX,2026-03-20,Necaxa,Club Tijuana,3.0,0.0,True
+1270154877,MEX,2026-03-18,Guadalajara Chivas,León FC,5.0,0.0,True
+1270170195,MEX,2026-03-15,Club América,Mazatlán FC,2.0,0.0,True
+1270164238,MEX,2026-03-15,Tigres UANL,Querétaro,0.0,0.0,True
+1270169344,MEX,2026-03-15,U.N.A.M. - Pumas,Cruz Azul,2.0,2.0,True
+1270168493,MEX,2026-03-14,Toluca,Atlas,1.0,1.0,True
+1270167642,MEX,2026-03-14,León FC,Club Tijuana,0.0,3.0,True
+1270166791,MEX,2026-03-14,Guadalajara Chivas,Santos Laguna,3.0,0.0,True
+1270165940,MEX,2026-03-14,Atletico San Luis,Pachuca,1.0,1.0,True
+1270165089,MEX,2026-03-14,FC Juarez,Monterrey,2.0,2.0,True
+1270163387,MEX,2026-03-13,Puebla,Necaxa,0.0,0.0,True
+1270162536,MEX,2026-03-09,Club Tijuana,Santos Laguna,1.0,2.0,True
+1270161685,MEX,2026-03-08,Toluca,FC Juarez,3.0,1.0,True
+1270159983,MEX,2026-03-08,Tigres UANL,Monterrey,1.0,0.0,True
+1270158281,MEX,2026-03-07,Pachuca,Puebla,2.0,1.0,True
+1270159132,MEX,2026-03-07,Atlas,Guadalajara Chivas,1.0,2.0,True
+1270160834,MEX,2026-03-07,Querétaro,Club América,1.0,2.0,True
+1270157430,MEX,2026-03-07,Cruz Azul,Atletico San Luis,3.0,0.0,True
+1270156579,MEX,2026-03-07,Necaxa,U.N.A.M. - Pumas,0.0,1.0,True
+1270155728,MEX,2026-03-06,Mazatlán FC,León FC,4.0,2.0,True
+1270154026,MEX,2026-03-05,Club América,FC Juarez,1.0,2.0,True
+1270153175,MEX,2026-03-05,Atlas,Club Tijuana,2.0,1.0,True
+1270152324,MEX,2026-03-04,Puebla,Tigres UANL,3.0,1.0,True
+1270151473,MEX,2026-03-04,Monterrey,Querétaro,4.0,0.0,True
+1270150622,MEX,2026-03-04,U.N.A.M. - Pumas,Toluca,2.0,3.0,True
+1270149771,MEX,2026-03-04,Atletico San Luis,Mazatlán FC,4.0,1.0,True
+1270148920,MEX,2026-03-03,Santos Laguna,Cruz Azul,1.0,2.0,True
+1270148069,MEX,2026-03-03,Pachuca,Necaxa,2.0,1.0,True
+1270147218,MEX,2026-03-01,Club América,Tigres UANL,1.0,4.0,True
+1270145516,MEX,2026-02-28,León FC,Necaxa,2.0,1.0,True
+1270146367,MEX,2026-02-28,Monterrey,Cruz Azul,0.0,2.0,True
+1270144665,MEX,2026-02-28,Toluca,Guadalajara Chivas,2.0,0.0,True
+1270143814,MEX,2026-02-28,Atletico San Luis,Puebla,0.0,1.0,True
+1270142112,MEX,2026-02-28,Club Tijuana,U.N.A.M. - Pumas,1.0,1.0,True
+1270142963,MEX,2026-02-28,FC Juarez,Atlas,3.0,1.0,True
+1270141261,MEX,2026-02-27,Querétaro,Santos Laguna,2.0,2.0,True
+1270140410,MEX,2026-02-27,Mazatlán FC,Pachuca,1.0,0.0,True
+1270137857,MEX,2026-02-22,U.N.A.M. - Pumas,Monterrey,2.0,0.0,True
+1270139559,MEX,2026-02-22,Club Tijuana,Mazatlán FC,1.0,1.0,True
+1270137006,MEX,2026-02-22,Cruz Azul,Guadalajara Chivas,2.0,1.0,True
+1270136155,MEX,2026-02-21,Necaxa,Toluca,0.0,3.0,True
+1270135304,MEX,2026-02-21,León FC,Santos Laguna,2.0,1.0,True
+1270134453,MEX,2026-02-21,Atlas,Atletico San Luis,3.0,2.0,True
+1270133602,MEX,2026-02-21,Puebla,Club América,0.0,4.0,True
+1270132751,MEX,2026-02-20,Tigres UANL,Pachuca,1.0,2.0,True
+1270131049,MEX,2026-02-15,Santos Laguna,Mazatlán FC,1.0,2.0,True
+1270131900,MEX,2026-02-15,Cruz Azul,Tigres UANL,2.0,1.0,True
+1270130198,MEX,2026-02-15,Guadalajara Chivas,Club América,1.0,0.0,True
+1270125943,MEX,2026-02-14,FC Juarez,Necaxa,1.0,2.0,True
+1270128496,MEX,2026-02-14,Monterrey,León FC,1.0,0.0,True
+1270129347,MEX,2026-02-14,Pachuca,Atlas,3.0,1.0,True
+1270127645,MEX,2026-02-14,Atletico San Luis,Querétaro,3.0,0.0,True
+1270126794,MEX,2026-02-14,Toluca,Club Tijuana,1.0,0.0,True
+1270125092,MEX,2026-02-13,Puebla,U.N.A.M. - Pumas,2.0,3.0,True
+1270124241,MEX,2026-02-08,Club América,Monterrey,1.0,0.0,True
+1270123390,MEX,2026-02-07,Pachuca,FC Juarez,2.0,0.0,True
+1270122539,MEX,2026-02-07,Atlas,U.N.A.M. - Pumas,2.0,2.0,True
+1270121688,MEX,2026-02-07,Toluca,Cruz Azul,1.0,1.0,True
+1270120837,MEX,2026-02-07,Querétaro,León FC,2.0,0.0,True
+1270119986,MEX,2026-02-07,Mazatlán FC,Guadalajara Chivas,1.0,2.0,True
+1270119135,MEX,2026-02-07,Club Tijuana,Puebla,0.0,0.0,True
+1270118284,MEX,2026-02-06,Tigres UANL,Santos Laguna,5.0,1.0,True
+1270117433,MEX,2026-02-06,Necaxa,Atletico San Luis,4.0,1.0,True
+1270115731,MEX,2026-02-01,Querétaro,Pachuca,0.0,0.0,True
+1270113178,MEX,2026-01-31,León FC,Tigres UANL,1.0,2.0,True
+1270114029,MEX,2026-01-31,Monterrey,Club Tijuana,2.0,2.0,True
+1270116582,MEX,2026-01-31,Atletico San Luis,Guadalajara Chivas,2.0,3.0,True
+1270112327,MEX,2026-01-31,Atlas,Mazatlán FC,1.0,0.0,True
+1270114880,MEX,2026-01-31,Club América,Necaxa,2.0,0.0,True
+1270110625,MEX,2026-01-31,FC Juarez,Cruz Azul,3.0,4.0,True
+1270111476,MEX,2026-01-31,U.N.A.M. - Pumas,Santos Laguna,4.0,0.0,True
+1270109774,MEX,2026-01-30,Puebla,Toluca,0.0,0.0,True
+1269537051,MEX,2026-01-18,Pachuca,Club América,0.0,0.0,True
+1269536200,MEX,2026-01-18,Santos Laguna,FC Juarez,2.0,2.0,True
+1269535349,MEX,2026-01-18,U.N.A.M. - Pumas,León FC,1.0,1.0,True
+1269533647,MEX,2026-01-18,Club Tijuana,Atletico San Luis,1.0,1.0,True
+1269534498,MEX,2026-01-18,Cruz Azul,Puebla,1.0,0.0,True
+1269532796,MEX,2026-01-17,Tigres UANL,Toluca,0.0,0.0,True
+1269531094,MEX,2026-01-17,Guadalajara Chivas,Querétaro,2.0,1.0,True
+1269531945,MEX,2026-01-17,Necaxa,Atlas,0.0,1.0,True
+1269530243,MEX,2026-01-17,Mazatlán FC,Monterrey,1.0,5.0,True
+1269529392,MEX,2026-01-15,Toluca,Santos Laguna,3.0,1.0,True
+1269528541,MEX,2026-01-15,Tigres UANL,U.N.A.M. - Pumas,0.0,1.0,True
+1269526839,MEX,2026-01-14,Club América,Atletico San Luis,0.0,2.0,True
+1269527690,MEX,2026-01-14,Querétaro,Club Tijuana,1.0,2.0,True
+1269525137,MEX,2026-01-14,Cruz Azul,Atlas,2.0,0.0,True
+1269525988,MEX,2026-01-14,FC Juarez,Guadalajara Chivas,0.0,1.0,True
+1269523435,MEX,2026-01-13,Pachuca,León FC,2.0,1.0,True
+1269522584,MEX,2026-01-13,Necaxa,Monterrey,0.0,2.0,True
+1269524286,MEX,2026-01-13,Puebla,Mazatlán FC,2.0,1.0,True
+1269521733,MEX,2026-01-11,Atletico San Luis,Tigres UANL,1.0,2.0,True
+1269520882,MEX,2026-01-11,U.N.A.M. - Pumas,Querétaro,1.0,1.0,True
+1269520031,MEX,2026-01-11,Monterrey,Toluca,0.0,1.0,True
+1269519180,MEX,2026-01-10,Santos Laguna,Necaxa,1.0,3.0,True
+1269518329,MEX,2026-01-10,León FC,Cruz Azul,2.0,1.0,True
+1269517478,MEX,2026-01-10,Guadalajara Chivas,Pachuca,2.0,0.0,True
+1269515776,MEX,2026-01-10,Club Tijuana,Club América,0.0,0.0,True
+1269514925,MEX,2026-01-10,Atlas,Puebla,1.0,0.0,True
+1269516627,MEX,2026-01-09,Mazatlán FC,FC Juarez,1.0,2.0,True
+1267520181,MEX,2025-12-14,Toluca,Tigres UANL,2.0,1.0,True
+1267519330,MEX,2025-12-11,Tigres UANL,Toluca,1.0,0.0,True
+1266944905,MEX,2025-12-07,Tigres UANL,Cruz Azul,1.0,1.0,True
+1266945756,MEX,2025-12-06,Toluca,Monterrey,3.0,2.0,True
+1266944054,MEX,2025-12-04,Monterrey,Toluca,1.0,0.0,True
+1266946607,MEX,2025-12-03,Cruz Azul,Tigres UANL,1.0,1.0,True
+1264588486,MEX,2025-11-30,Cruz Azul,Guadalajara Chivas,3.0,2.0,True
+1266204535,MEX,2025-11-30,Tigres UANL,Club Tijuana,5.0,0.0,True
+1266454729,MEX,2025-11-29,Toluca,FC Juarez,0.0,0.0,True
+1264587635,MEX,2025-11-29,Club América,Monterrey,2.0,1.0,True
+1264585933,MEX,2025-11-27,Guadalajara Chivas,Cruz Azul,0.0,0.0,True
+1266203684,MEX,2025-11-27,Club Tijuana,Tigres UANL,3.0,0.0,True
+1264586784,MEX,2025-11-27,Monterrey,Club América,2.0,0.0,True
+1266453878,MEX,2025-11-26,FC Juarez,Toluca,1.0,2.0,True
+1266202833,MEX,2025-11-23,FC Juarez,Pachuca,2.0,1.0,True
+1264584231,MEX,2025-11-21,Club Tijuana,FC Juarez,3.0,1.0,True
+1264585082,MEX,2025-11-20,Pachuca,U.N.A.M. - Pumas,3.0,1.0,True
+1174068467,MEX,2025-11-09,Santos Laguna,Pachuca,1.0,0.0,True
+1174067616,MEX,2025-11-09,Cruz Azul,U.N.A.M. - Pumas,2.0,3.0,True
+1174066765,MEX,2025-11-08,Toluca,Club América,2.0,0.0,True
+1174065914,MEX,2025-11-08,León FC,Puebla,1.0,2.0,True
+1174064212,MEX,2025-11-08,Guadalajara Chivas,Monterrey,4.0,2.0,True
+1174065063,MEX,2025-11-08,Tigres UANL,Atletico San Luis,3.0,1.0,True
+1174063361,MEX,2025-11-08,Mazatlán FC,Necaxa,1.0,1.0,True
+1174062510,MEX,2025-11-08,Club Tijuana,Atlas,2.0,0.0,True
+1174061659,MEX,2025-11-07,FC Juarez,Querétaro,1.0,2.0,True
+1174060808,MEX,2025-11-02,Pachuca,Guadalajara Chivas,0.0,1.0,True
+1174059957,MEX,2025-11-02,Querétaro,Mazatlán FC,1.0,0.0,True
+1174059106,MEX,2025-11-02,U.N.A.M. - Pumas,Club Tijuana,4.0,1.0,True
+1174058255,MEX,2025-11-02,Club América,León FC,2.0,0.0,True
+1174057404,MEX,2025-11-01,Monterrey,Tigres UANL,1.0,1.0,True
+1174056553,MEX,2025-11-01,Atlas,Toluca,0.0,0.0,True
+1174055702,MEX,2025-11-01,Puebla,Cruz Azul,0.0,3.0,True
+1174054851,MEX,2025-11-01,Atletico San Luis,FC Juarez,1.0,2.0,True
+1174054000,MEX,2025-10-31,Necaxa,Santos Laguna,4.0,1.0,True
+1174053149,MEX,2025-10-26,Atletico San Luis,Necaxa,3.0,4.0,True
+1174049745,MEX,2025-10-26,Toluca,Pachuca,2.0,2.0,True
+1174052298,MEX,2025-10-26,Santos Laguna,Querétaro,3.0,1.0,True
+1174050596,MEX,2025-10-26,Cruz Azul,Monterrey,2.0,0.0,True
+1174051447,MEX,2025-10-25,Guadalajara Chivas,Atlas,4.0,1.0,True
+1174048894,MEX,2025-10-25,León FC,U.N.A.M. - Pumas,1.0,1.0,True
+1174048043,MEX,2025-10-25,Tigres UANL,Club Tijuana,2.0,0.0,True
+1174047192,MEX,2025-10-25,Mazatlán FC,Club América,2.0,2.0,True
+1174046341,MEX,2025-10-24,FC Juarez,Puebla,4.0,4.0,True
+1174045490,MEX,2025-10-23,U.N.A.M. - Pumas,Atletico San Luis,0.0,1.0,True
+1174044639,MEX,2025-10-23,Club Tijuana,Toluca,0.0,0.0,True
+1174043788,MEX,2025-10-23,Atlas,León FC,2.0,0.0,True
+1174042937,MEX,2025-10-22,Querétaro,Guadalajara Chivas,1.0,0.0,True
+1174042086,MEX,2025-10-22,Pachuca,Tigres UANL,1.0,2.0,True
+1174041235,MEX,2025-10-22,Monterrey,FC Juarez,4.0,2.0,True
+1174040384,MEX,2025-10-22,Mazatlán FC,Santos Laguna,2.0,2.0,True
+1174039533,MEX,2025-10-21,Necaxa,Cruz Azul,1.0,1.0,True
+1174038682,MEX,2025-10-21,Club América,Puebla,2.0,1.0,True
+1174036980,MEX,2025-10-19,Cruz Azul,Club América,2.0,1.0,True
+1174035278,MEX,2025-10-18,Guadalajara Chivas,Mazatlán FC,2.0,0.0,True
+1174036129,MEX,2025-10-18,Monterrey,U.N.A.M. - Pumas,1.0,1.0,True
+1174037831,MEX,2025-10-18,Toluca,Querétaro,4.0,0.0,True
+1174034427,MEX,2025-10-18,Santos Laguna,León FC,2.0,0.0,True
+1174033576,MEX,2025-10-18,FC Juarez,Pachuca,2.0,2.0,True
+1174032725,MEX,2025-10-18,Tigres UANL,Necaxa,5.0,3.0,True
+1174031874,MEX,2025-10-18,Atletico San Luis,Atlas,2.0,0.0,True
+1174031023,MEX,2025-10-17,Puebla,Club Tijuana,4.0,3.0,True
+1174030172,MEX,2025-10-06,Club Tijuana,Monterrey,2.0,2.0,True
+1174029321,MEX,2025-10-05,U.N.A.M. - Pumas,Guadalajara Chivas,1.0,2.0,True
+1174028470,MEX,2025-10-05,Club América,Santos Laguna,3.0,0.0,True
+1174027619,MEX,2025-10-04,Tigres UANL,Cruz Azul,1.0,1.0,True
+1174026768,MEX,2025-10-04,León FC,Toluca,2.0,4.0,True
+1174025917,MEX,2025-10-04,Querétaro,Puebla,3.0,1.0,True
+1174025066,MEX,2025-10-04,Atlas,FC Juarez,3.0,1.0,True
+1174024215,MEX,2025-10-04,Mazatlán FC,Atletico San Luis,2.0,1.0,True
+1174023364,MEX,2025-10-03,Necaxa,Pachuca,0.0,1.0,True
+1174022513,MEX,2025-09-29,Club Tijuana,Cruz Azul,2.0,0.0,True
+1174020811,MEX,2025-09-28,Querétaro,Tigres UANL,0.0,2.0,True
+1174019960,MEX,2025-09-28,Club América,U.N.A.M. - Pumas,4.0,1.0,True
+1174021662,MEX,2025-09-27,Toluca,Mazatlán FC,3.0,1.0,True
+1174019109,MEX,2025-09-27,Monterrey,Santos Laguna,1.0,0.0,True
+1174018258,MEX,2025-09-27,Pachuca,Atletico San Luis,2.0,1.0,True
+1174017407,MEX,2025-09-27,Atlas,Necaxa,3.0,2.0,True
+1174016556,MEX,2025-09-27,Puebla,Guadalajara Chivas,0.0,2.0,True
+1174015705,MEX,2025-09-26,FC Juarez,León FC,2.0,0.0,True
+1174014854,MEX,2025-09-25,Santos Laguna,Club Tijuana,1.0,0.0,True
+1174014003,MEX,2025-09-25,Atletico San Luis,Club América,0.0,1.0,True
+1174013152,MEX,2025-09-24,Toluca,Monterrey,6.0,2.0,True
+1174012301,MEX,2025-09-24,Tigres UANL,Atlas,2.0,0.0,True
+1174011450,MEX,2025-09-24,Cruz Azul,Querétaro,2.0,2.0,True
+1174009748,MEX,2025-09-24,León FC,Mazatlán FC,2.0,2.0,True
+1174010599,MEX,2025-09-24,FC Juarez,U.N.A.M. - Pumas,3.0,1.0,True
+1174008046,MEX,2025-09-23,Guadalajara Chivas,Necaxa,3.0,1.0,True
+1174008897,MEX,2025-09-23,Puebla,Pachuca,2.0,2.0,True
+1174007195,MEX,2025-09-21,Santos Laguna,Atletico San Luis,1.0,4.0,True
+1174006344,MEX,2025-09-21,Monterrey,Club América,2.0,2.0,True
+1174004642,MEX,2025-09-20,Guadalajara Chivas,Toluca,0.0,3.0,True
+1174005493,MEX,2025-09-20,U.N.A.M. - Pumas,Tigres UANL,1.0,1.0,True
+1174003791,MEX,2025-09-20,Pachuca,Querétaro,0.0,2.0,True
+1174002089,MEX,2025-09-20,Club Tijuana,León FC,5.0,0.0,True
+1174002940,MEX,2025-09-20,Mazatlán FC,Atlas,1.0,1.0,True
+1174001238,MEX,2025-09-19,Necaxa,Puebla,1.0,0.0,True
+1174000387,MEX,2025-09-19,Cruz Azul,FC Juarez,3.0,2.0,True
+1173999536,MEX,2025-09-17,Guadalajara Chivas,Tigres UANL,0.0,0.0,True
+1173998685,MEX,2025-09-14,Atletico San Luis,Club Tijuana,1.0,1.0,True
+1173997834,MEX,2025-09-14,Querétaro,Monterrey,0.0,1.0,True
+1173991877,MEX,2025-09-14,Club América,Guadalajara Chivas,1.0,2.0,True
+1173996983,MEX,2025-09-14,Toluca,Puebla,3.0,1.0,True
+1173996132,MEX,2025-09-13,Tigres UANL,León FC,0.0,0.0,True
+1173995281,MEX,2025-09-13,Atlas,Santos Laguna,2.0,2.0,True
+1173994430,MEX,2025-09-13,Pachuca,Cruz Azul,0.0,1.0,True
+1173993579,MEX,2025-09-13,Mazatlán FC,U.N.A.M. - Pumas,1.0,4.0,True
+1173992728,MEX,2025-09-12,Necaxa,FC Juarez,1.0,1.0,True
+1173991026,MEX,2025-09-01,Club Tijuana,Necaxa,3.0,0.0,True
+1173990175,MEX,2025-08-31,U.N.A.M. - Pumas,Atlas,1.0,0.0,True
+1173989324,MEX,2025-08-31,Club América,Pachuca,2.0,0.0,True
+1173987622,MEX,2025-08-30,Guadalajara Chivas,Cruz Azul,1.0,2.0,True
+1173988473,MEX,2025-08-30,Santos Laguna,Tigres UANL,0.0,1.0,True
+1173986771,MEX,2025-08-30,León FC,Querétaro,3.0,0.0,True
+1173985920,MEX,2025-08-30,Puebla,Monterrey,2.0,4.0,True
+1173985069,MEX,2025-08-29,FC Juarez,Mazatlán FC,1.0,0.0,True
+1173984218,MEX,2025-08-29,Atletico San Luis,Toluca,1.0,3.0,True
+1173983367,MEX,2025-08-24,Atlas,Club América,2.0,4.0,True
+1173982516,MEX,2025-08-24,U.N.A.M. - Pumas,Puebla,0.0,0.0,True
+1173981665,MEX,2025-08-24,Cruz Azul,Toluca,1.0,0.0,True
+1173980814,MEX,2025-08-23,Monterrey,Necaxa,3.0,0.0,True
+1173979112,MEX,2025-08-23,Mazatlán FC,Tigres UANL,2.0,2.0,True
+1173979963,MEX,2025-08-23,León FC,Pachuca,1.0,1.0,True
+1173978261,MEX,2025-08-23,Club Tijuana,Guadalajara Chivas,3.0,3.0,True
+1173977410,MEX,2025-08-22,Querétaro,Atletico San Luis,3.0,2.0,True
+1173976559,MEX,2025-08-22,FC Juarez,Santos Laguna,2.0,1.0,True
+1173975708,MEX,2025-08-17,Monterrey,Mazatlán FC,3.0,2.0,True
+1173974857,MEX,2025-08-17,Querétaro,Atlas,3.0,3.0,True
+1173971453,MEX,2025-08-17,Toluca,U.N.A.M. - Pumas,1.0,1.0,True
+1173974006,MEX,2025-08-16,Cruz Azul,Santos Laguna,3.0,2.0,True
+1173973155,MEX,2025-08-16,Tigres UANL,Club América,1.0,3.0,True
+1173972304,MEX,2025-08-16,Pachuca,Club Tijuana,0.0,2.0,True
+1173970602,MEX,2025-08-16,Guadalajara Chivas,FC Juarez,1.0,2.0,True
+1173969751,MEX,2025-08-16,Necaxa,León FC,0.0,1.0,True
+1173968900,MEX,2025-08-15,Puebla,Atletico San Luis,0.0,2.0,True
+1173967198,MEX,2025-08-12,Atletico San Luis,Cruz Azul,1.0,2.0,True
+1173968049,MEX,2025-08-12,FC Juarez,Toluca,0.0,2.0,True
+1173966347,MEX,2025-08-11,León FC,Monterrey,1.0,3.0,True
+1173965496,MEX,2025-08-10,Santos Laguna,Guadalajara Chivas,1.0,0.0,True
+1173964645,MEX,2025-08-10,U.N.A.M. - Pumas,Necaxa,1.0,1.0,True
+1173962943,MEX,2025-08-10,Atlas,Pachuca,0.0,3.0,True
+1173963794,MEX,2025-08-10,Mazatlán FC,Club Tijuana,2.0,2.0,True
+1173962092,MEX,2025-08-09,Club América,Querétaro,1.0,0.0,True
+1173961241,MEX,2025-08-09,Tigres UANL,Puebla,7.0,0.0,True
+1173959539,MEX,2025-07-27,Necaxa,Club América,1.0,1.0,True
+1173960390,MEX,2025-07-26,Monterrey,Atlas,3.0,1.0,True
+1173958688,MEX,2025-07-26,Toluca,Tigres UANL,3.0,4.0,True
+1173957837,MEX,2025-07-26,Cruz Azul,León FC,4.0,1.0,True
+1173956135,MEX,2025-07-26,Guadalajara Chivas,Atletico San Luis,4.0,3.0,True
+1173956986,MEX,2025-07-26,Pachuca,Mazatlán FC,1.0,0.0,True
+1173955284,MEX,2025-07-26,Club Tijuana,FC Juarez,1.0,1.0,True
+1173954433,MEX,2025-07-25,Querétaro,U.N.A.M. - Pumas,0.0,2.0,True
+1173953582,MEX,2025-07-25,Puebla,Santos Laguna,1.0,0.0,True
+1173952731,MEX,2025-07-20,U.N.A.M. - Pumas,Pachuca,2.0,3.0,True
+1173951880,MEX,2025-07-20,Atlas,Cruz Azul,3.0,3.0,True
+1173951029,MEX,2025-07-19,Tigres UANL,FC Juarez,1.0,0.0,True
+1173950178,MEX,2025-07-19,León FC,Guadalajara Chivas,1.0,0.0,True
+1173949327,MEX,2025-07-19,Mazatlán FC,Puebla,2.0,1.0,True
+1173948476,MEX,2025-07-19,Atletico San Luis,Monterrey,0.0,1.0,True
+1173947625,MEX,2025-07-18,Necaxa,Querétaro,3.0,1.0,True
+1173946774,MEX,2025-07-17,Santos Laguna,Toluca,2.0,4.0,True
+1173945923,MEX,2025-07-16,Club América,Club Tijuana,3.0,1.0,True
+1173945072,MEX,2025-07-13,León FC,Atletico San Luis,0.0,1.0,True
+1173944221,MEX,2025-07-13,Pachuca,Monterrey,3.0,0.0,True
+1173943370,MEX,2025-07-13,Cruz Azul,Mazatlán FC,0.0,0.0,True
+1173942519,MEX,2025-07-12,Toluca,Necaxa,3.0,1.0,True
+1173941668,MEX,2025-07-12,Santos Laguna,U.N.A.M. - Pumas,3.0,0.0,True
+1173939966,MEX,2025-07-12,Club Tijuana,Querétaro,1.0,0.0,True
+1173940817,MEX,2025-07-12,FC Juarez,Club América,1.0,1.0,True
+1173939115,MEX,2025-07-11,Puebla,Atlas,2.0,3.0,True
+1407963264,USA,2026-12-12,Vancouver Whitecaps,St. Louis City SC,,,False
+1407962413,USA,2026-12-12,New England Revolution,Charlotte,,,False
+1407961562,ARG,2026-12-12,Rosario Central,River Plate,,,False

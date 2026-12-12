@@ -1,0 +1,498 @@
+id,codigo,fecha,local,visitante,goles_local,goles_visitante,arbitro,xg_local,al_arco_local,corners_local,rojas_local,faltas_local,amarillas_local,xg_visitante,al_arco_visitante,corners_visitante,rojas_visitante,faltas_visitante,amarillas_visitante,tiros_local,tiros_visitante
+1407052694,ARG,2026-12-06,River Plate,Independiente,6.0,1.0,"Mastrangelo, Hernan",1.94,7.0,4.0,0.0,14.0,1.0,0.68,4.0,2.0,0.0,10.0,2.0,10.0,10.0
+1281253619,CHL,2026-12-06,Universidad de Chile,Union La Calera,0.0,1.0,"Jona, Hector",,4.0,7.0,0.0,6.0,3.0,,4.0,3.0,0.0,18.0,3.0,17.0,9.0
+1281251917,CHL,2026-12-06,O'Higgins,Coquimbo Unido,2.0,1.0,"Garay, Cristian",,5.0,5.0,0.0,11.0,3.0,,0.0,3.0,0.0,19.0,2.0,21.0,4.0
+1281248513,CHL,2026-12-06,Cobresal,Colo-Colo,1.0,0.0,"Flores Seguel, Diego",,6.0,11.0,0.0,8.0,1.0,,2.0,2.0,1.0,6.0,1.0,25.0,7.0
+1407533509,USA,2026-12-06,FC Dallas,St. Louis City SC,0.0,2.0,"Fischer, Drew",0.74,3.0,2.0,1.0,17.0,3.0,1.82,6.0,6.0,0.0,19.0,3.0,11.0,11.0
+1407041631,USA,2026-12-06,Charlotte,FC Cincinnati,3.0,1.0,"Mendoza, Rosendo",1.3,3.0,3.0,0.0,13.0,1.0,0.8,3.0,4.0,1.0,16.0,2.0,9.0,11.0
+1281254470,CHL,2026-12-06,Universidad de Concepción,Universidad Católica,0.0,3.0,"Rissios, Dione",,6.0,6.0,0.0,10.0,1.0,,10.0,3.0,1.0,13.0,2.0,19.0,12.0
+1407090989,MEX,2026-12-06,Cruz Azul,Toluca,2.0,0.0,"Santander Aguirre, Luis Enrique",1.73,9.0,1.0,0.0,16.0,3.0,0.74,6.0,2.0,0.0,13.0,2.0,13.0,11.0
+1407532658,USA,2026-12-05,New England Revolution,Columbus Crew,2.0,1.0,"Dickerson, Joseph",1.98,2.0,1.0,0.0,17.0,5.0,1.78,6.0,6.0,0.0,11.0,1.0,10.0,20.0
+1407245020,COL,2026-12-05,Deportivo Cali,America de Cali,2.0,2.0,"Ulloa Angulo, Diego",1.93,7.0,10.0,0.0,13.0,1.0,1.05,4.0,1.0,1.0,9.0,3.0,19.0,7.0
+1407244169,COL,2026-12-05,Bucaramanga,Millonarios,1.0,0.0,"Marquez Ortega, Carlos Andres",0.6,5.0,3.0,1.0,18.0,5.0,0.62,3.0,8.0,0.0,7.0,2.0,14.0,14.0
+1281252768,CHL,2026-12-05,Palestino,Everton de Vina,0.0,3.0,"Vejar, Fernando",,5.0,4.0,1.0,13.0,2.0,,6.0,5.0,1.0,18.0,5.0,14.0,13.0
+1281251066,CHL,2026-12-05,Deportes Limache,Concepción,1.0,0.0,"Maza Gomez, Piero",,3.0,3.0,1.0,14.0,2.0,,4.0,3.0,0.0,8.0,5.0,7.0,15.0
+1281250215,CHL,2026-12-05,Deportes La Serena,A. Italiano,0.0,0.0,"Riquelme, Mathias",,1.0,3.0,1.0,12.0,3.0,,3.0,4.0,0.0,13.0,1.0,11.0,10.0
+1281249364,CHL,2026-12-05,Huachipato,Ñublense,1.0,1.0,"Molina, Rodrigo Carvajal",,4.0,4.0,0.0,6.0,2.0,,10.0,11.0,0.0,10.0,3.0,7.0,15.0
+1406607621,ARG,2026-11-29,Boca Juniors,Gimnasia La Plata,1.0,0.0,"Herrera, Dario",2.54,5.0,7.0,0.0,16.0,2.0,0.71,5.0,5.0,0.0,10.0,2.0,22.0,14.0
+1405538765,ARG,2026-11-29,Rosario Central,Barracas Central,2.0,2.0,"Dovalo, Pablo",0.92,3.0,8.0,0.0,14.0,3.0,0.42,6.0,4.0,0.0,24.0,4.0,12.0,11.0
+1405537914,ARG,2026-11-28,Instituto Cordoba,River Plate,0.0,1.0,"Arasa, Nazareno",0.19,2.0,1.0,0.0,14.0,2.0,4.32,6.0,4.0,0.0,10.0,1.0,3.0,18.0
+1405539616,ARG,2026-11-28,Vélez Sarsfield,Independiente,1.0,1.0,"Tello Figueroa, Facundo",1.25,5.0,8.0,0.0,9.0,1.0,2.6,8.0,12.0,0.0,12.0,3.0,16.0,24.0
+1403780599,ARG,2026-11-25,Boca Juniors,Independ. Rivadavia,2.0,0.0,"Lobo Medina, Luis",3.11,9.0,11.0,0.0,9.0,2.0,0.42,2.0,1.0,0.0,13.0,4.0,21.0,11.0
+1403782301,ARG,2026-11-23,Gimnasia La Plata,Newell’s Old Boys,4.0,2.0,"Ramirez, Nicolas",1.07,4.0,4.0,0.0,16.0,6.0,2.67,5.0,8.0,2.0,21.0,6.0,16.0,19.0
+1403783152,ARG,2026-11-22,Instituto Cordoba,Huracan,2.0,1.0,"Herrera, Dario",1.01,3.0,2.0,1.0,17.0,5.0,1.66,5.0,3.0,0.0,11.0,2.0,14.0,18.0
+1403784003,ARG,2026-11-22,River Plate,Lanús,3.0,1.0,"Dovalo, Pablo",2.79,7.0,5.0,0.0,13.0,3.0,1.16,5.0,4.0,0.0,11.0,2.0,21.0,14.0
+1403784854,ARG,2026-11-22,Rosario Central,Gimnasia M.,3.0,1.0,"Hilfer, Leandro Rey",1.83,5.0,4.0,0.0,13.0,0.0,1.34,8.0,1.0,0.0,13.0,1.0,18.0,19.0
+1403779748,ARG,2026-11-21,Argentinos Juniors,Independiente,1.0,2.0,"Balino, Jorge",1.66,3.0,7.0,0.0,9.0,2.0,2.4,6.0,5.0,0.0,16.0,1.0,17.0,11.0
+1403781450,ARG,2026-11-21,Defensa y Justicia,Barracas Central,0.0,1.0,"Echavarria, Pablo",0.9,3.0,4.0,0.0,12.0,2.0,0.88,5.0,3.0,0.0,12.0,2.0,13.0,13.0
+1403785705,ARG,2026-11-20,Vélez Sarsfield,Belgrano Cordoba,2.0,2.0,"Falcon Perez, Yael",1.85,8.0,6.0,0.0,18.0,4.0,1.62,7.0,8.0,0.0,18.0,3.0,25.0,17.0
+1270741216,ARG,2026-11-08,Central Cordoba de Santiago,Lanús,1.0,1.0,"Caranza, Alvaro",0.43,2.0,3.0,0.0,9.0,3.0,1.86,4.0,8.0,0.0,8.0,1.0,9.0,23.0
+1270744620,ARG,2026-11-07,Instituto Cordoba,Newell’s Old Boys,2.0,2.0,"Hilfer, Leandro Rey",1.44,3.0,1.0,0.0,14.0,1.0,1.02,4.0,3.0,0.0,11.0,0.0,8.0,11.0
+1270745471,ARG,2026-11-07,Rosario Central,Estudiantes de Rio Cuarto,2.0,0.0,"Mastrangelo, Hernan",1.05,6.0,12.0,1.0,14.0,0.0,0.03,1.0,2.0,0.0,18.0,4.0,15.0,1.0
+1270740365,ARG,2026-11-07,Boca Juniors,Defensa y Justicia,1.0,0.0,"Zunino, Sebastian",1.7,5.0,10.0,0.0,7.0,1.0,0.38,1.0,2.0,0.0,15.0,4.0,22.0,10.0
+1270737812,ARG,2026-11-07,Argentinos Juniors,Huracan,0.0,2.0,"Dovalo, Pablo",0.76,3.0,7.0,1.0,16.0,1.0,1.76,9.0,4.0,0.0,18.0,5.0,17.0,20.0
+1270747173,ARG,2026-11-07,Talleres Córdoba,Estudiantes de La Plata,1.0,1.0,"Macheroni, Maximiliano",1.06,6.0,2.0,0.0,10.0,1.0,0.25,2.0,5.0,0.0,7.0,0.0,10.0,11.0
+1270742918,ARG,2026-11-07,Gimnasia M.,Independ. Rivadavia,1.0,1.0,"Tello Figueroa, Facundo",0.48,5.0,3.0,1.0,17.0,5.0,0.76,4.0,3.0,1.0,10.0,3.0,10.0,12.0
+1270748024,ARG,2026-11-06,Tigre,Sarmiento de Junín,1.0,0.0,,1.04,3.0,4.0,0.0,12.0,2.0,1.0,3.0,4.0,2.0,11.0,1.0,13.0,10.0
+1270738663,ARG,2026-11-06,Banfield,Atlético Tucumán,2.0,2.0,"Manduca, Maximiliano",0.65,4.0,6.0,0.0,9.0,2.0,0.37,4.0,4.0,0.0,8.0,1.0,15.0,8.0
+1270748875,ARG,2026-11-06,Unión Santa Fe,Vélez Sarsfield,2.0,0.0,"Gariano, Andres",1.87,4.0,5.0,0.0,16.0,4.0,0.44,1.0,1.0,1.0,10.0,2.0,15.0,8.0
+1270746322,ARG,2026-11-06,San Lorenzo de Almagro,Platense,0.0,2.0,"Viola, Felipe",0.73,4.0,3.0,1.0,15.0,2.0,1.38,5.0,3.0,0.0,14.0,2.0,13.0,7.0
+1270743769,ARG,2026-11-06,Independiente,Deportivo Riestra,2.0,1.0,"Pafundi, Juan",1.07,3.0,7.0,0.0,12.0,1.0,1.31,4.0,5.0,0.0,17.0,2.0,10.0,16.0
+1270739514,ARG,2026-11-06,Barracas Central,Racing Club,2.0,0.0,"Herrera, Dario",2.43,4.0,1.0,0.0,8.0,1.0,0.57,2.0,7.0,0.0,11.0,2.0,17.0,10.0
+1270742067,ARG,2026-11-05,Gimnasia La Plata,Belgrano Cordoba,2.0,1.0,,1.35,4.0,2.0,0.0,10.0,3.0,1.58,6.0,7.0,0.0,18.0,4.0,12.0,20.0
+1270736961,ARG,2026-11-05,Aldosivi,River Plate,0.0,2.0,,0.03,0.0,1.0,0.0,18.0,5.0,2.71,9.0,8.0,0.0,4.0,1.0,2.0,23.0
+1270731004,ARG,2026-11-02,Independ. Rivadavia,Banfield,3.0,1.0,"Caranza, Alvaro",0.6,2.0,5.0,0.0,10.0,3.0,0.48,2.0,4.0,0.0,7.0,0.0,12.0,13.0
+1270724196,ARG,2026-11-02,Atlético Tucumán,Argentinos Juniors,1.0,2.0,"Falcon Perez, Yael",1.15,3.0,6.0,1.0,15.0,4.0,0.33,2.0,3.0,0.0,12.0,5.0,11.0,10.0
+1270733557,ARG,2026-11-02,Platense,Central Cordoba de Santiago,2.0,0.0,"Dovalo, Pablo",1.15,6.0,14.0,0.0,13.0,0.0,0.88,2.0,5.0,0.0,12.0,0.0,16.0,8.0
+1270726749,ARG,2026-11-02,Defensa y Justicia,Independiente,1.0,1.0,"Martinez, Sebastian Nicolas",0.95,8.0,5.0,0.0,7.0,1.0,1.6,6.0,7.0,0.0,14.0,5.0,16.0,12.0
+1270731855,ARG,2026-11-01,Lanús,Gimnasia M.,1.0,1.0,"Echavarria, Pablo",1.12,4.0,4.0,0.0,7.0,0.0,0.67,6.0,6.0,0.0,9.0,1.0,13.0,15.0
+1270732706,ARG,2026-11-01,Newell’s Old Boys,Unión Santa Fe,1.0,1.0,"Zamora, Daniel",0.35,2.0,5.0,0.0,12.0,4.0,1.2,5.0,3.0,0.0,15.0,4.0,6.0,12.0
+1270725047,ARG,2026-11-01,Belgrano Cordoba,Barracas Central,2.0,2.0,"Ferreyra, Brian",1.53,6.0,5.0,0.0,12.0,1.0,1.14,9.0,14.0,0.0,7.0,2.0,12.0,21.0
+1270725898,ARG,2026-11-01,Boca Juniors,River Plate,1.0,0.0,"Ramirez, Nicolas",1.19,6.0,10.0,0.0,17.0,7.0,0.11,0.0,2.0,2.0,8.0,2.0,16.0,3.0
+1270728451,ARG,2026-10-31,Estudiantes de La Plata,Instituto Cordoba,3.0,3.0,"Mastrangelo, Hernan",1.97,8.0,6.0,1.0,15.0,4.0,1.1,5.0,2.0,0.0,15.0,5.0,16.0,9.0
+1270736110,ARG,2026-10-31,Vélez Sarsfield,San Lorenzo de Almagro,2.0,2.0,"Tello Figueroa, Facundo",1.2,6.0,8.0,0.0,13.0,3.0,1.0,3.0,2.0,0.0,16.0,6.0,17.0,7.0
+1270727600,ARG,2026-10-31,Deportivo Riestra,Talleres Córdoba,0.0,3.0,"Herrera, Dario",0.91,5.0,8.0,0.0,12.0,3.0,0.22,5.0,4.0,0.0,9.0,2.0,16.0,8.0
+1270735259,ARG,2026-10-30,Sarmiento de Junín,Rosario Central,1.0,2.0,"Merlos, Andres",0.8,2.0,2.0,2.0,11.0,4.0,1.51,6.0,13.0,0.0,8.0,2.0,7.0,17.0
+1270734408,ARG,2026-10-30,Racing Club,Aldosivi,2.0,1.0,"Arasa, Nazareno",2.3,6.0,0.0,0.0,10.0,3.0,1.76,2.0,6.0,0.0,8.0,1.0,17.0,20.0
+1270730153,ARG,2026-10-30,Huracan,Tigre,0.0,2.0,,0.88,2.0,9.0,1.0,15.0,4.0,0.74,4.0,2.0,0.0,11.0,3.0,17.0,12.0
+1270729302,ARG,2026-10-30,Estudiantes de Rio Cuarto,Gimnasia La Plata,1.0,2.0,"Loustau, Juan Pablo",1.6,2.0,5.0,1.0,15.0,3.0,1.2,3.0,4.0,1.0,12.0,3.0,16.0,10.0
+1270712282,ARG,2026-10-27,Argentinos Juniors,Independ. Rivadavia,1.0,0.0,"Herrera, Dario",1.28,6.0,9.0,0.0,11.0,6.0,0.62,3.0,3.0,0.0,16.0,3.0,18.0,13.0
+1270718239,ARG,2026-10-26,Instituto Cordoba,Deportivo Riestra,1.0,0.0,"Gariano, Andres",1.85,4.0,13.0,0.0,9.0,2.0,0.13,2.0,1.0,0.0,17.0,4.0,18.0,5.0
+1270723345,ARG,2026-10-26,Unión Santa Fe,Estudiantes de La Plata,3.0,1.0,"Dovalo, Pablo",1.93,6.0,6.0,0.0,15.0,0.0,0.49,4.0,5.0,0.0,9.0,2.0,15.0,13.0
+1270714835,ARG,2026-10-25,Central Cordoba de Santiago,Vélez Sarsfield,0.0,5.0,"Echavarria, Pablo",0.57,2.0,4.0,1.0,8.0,0.0,3.24,9.0,2.0,1.0,7.0,0.0,12.0,22.0
+1270713984,ARG,2026-10-25,Barracas Central,Estudiantes de Rio Cuarto,2.0,1.0,"Merlos, Andres",1.26,12.0,12.0,0.0,4.0,0.0,0.72,3.0,2.0,1.0,11.0,1.0,21.0,9.0
+1270719090,ARG,2026-10-25,River Plate,Racing Club,1.0,0.0,,1.56,5.0,5.0,0.0,9.0,1.0,0.46,3.0,5.0,0.0,14.0,4.0,12.0,9.0
+1270717388,ARG,2026-10-25,Independiente,Boca Juniors,0.0,1.0,"Arasa, Nazareno",1.52,5.0,4.0,0.0,14.0,3.0,1.61,4.0,3.0,0.0,17.0,4.0,23.0,10.0
+1270711431,ARG,2026-10-25,Aldosivi,Belgrano Cordoba,1.0,0.0,"Zunino, Sebastian",0.91,5.0,3.0,0.0,18.0,1.0,1.27,5.0,9.0,0.0,8.0,0.0,15.0,15.0
+1270719941,ARG,2026-10-24,Rosario Central,Huracan,2.0,0.0,"Falcon Perez, Yael",2.07,6.0,5.0,0.0,15.0,1.0,0.45,4.0,6.0,0.0,15.0,2.0,17.0,11.0
+1270720792,ARG,2026-10-24,San Lorenzo de Almagro,Newell’s Old Boys,0.0,0.0,"Lobo Medina, Luis",0.52,4.0,6.0,0.0,17.0,1.0,1.0,4.0,5.0,0.0,13.0,3.0,12.0,11.0
+1270721643,ARG,2026-10-24,Talleres Córdoba,Defensa y Justicia,1.0,2.0,"Pafundi, Juan",0.77,7.0,8.0,0.0,11.0,3.0,0.78,6.0,3.0,0.0,12.0,1.0,20.0,12.0
+1270713133,ARG,2026-10-24,Banfield,Lanús,1.0,1.0,"Tello Figueroa, Facundo",0.67,1.0,6.0,0.0,15.0,4.0,0.82,3.0,6.0,0.0,13.0,3.0,13.0,10.0
+1270722494,ARG,2026-10-23,Tigre,Atlético Tucumán,0.0,1.0,"Ferreyra, Brian",1.3,5.0,10.0,0.0,8.0,1.0,1.01,3.0,4.0,1.0,16.0,3.0,17.0,11.0
+1270716537,ARG,2026-10-23,Gimnasia M.,Platense,1.0,2.0,"Mastrangelo, Hernan",1.46,2.0,2.0,0.0,12.0,1.0,2.4,10.0,9.0,0.0,10.0,1.0,14.0,24.0
+1270715686,ARG,2026-10-23,Gimnasia La Plata,Sarmiento de Junín,2.0,0.0,"Martinez, Sebastian Nicolas",0.98,5.0,3.0,0.0,7.0,1.0,0.86,3.0,7.0,0.0,20.0,4.0,11.0,13.0
+1407053545,ARG,2026-12-06,Rosario Central,Boca Juniors,2.0,0.0,"Tello Figueroa, Facundo",1.36,3.0,1.0,0.0,9.0,2.0,1.89,3.0,7.0,0.0,10.0,4.0,8.0,18.0
+1407091840,MEX,2026-12-06,Guadalajara Chivas,Monterrey,1.0,1.0,"Hernandez Gomez, Fernando",1.18,4.0,7.0,0.0,17.0,3.0,0.23,1.0,2.0,1.0,13.0,4.0,16.0,6.0
+1407534360,USA,2026-12-06,Vancouver Whitecaps,San Jose Earthquakes,4.0,2.0,"Vazquez, Rubiel",2.94,7.0,6.0,0.0,13.0,2.0,1.26,4.0,2.0,0.0,14.0,4.0,15.0,9.0
+1407246722,COL,2026-12-06,Once Caldas,Santa Fe,0.0,1.0,"Santiago Pitalua, Bismark Elias",1.14,6.0,4.0,0.0,12.0,0.0,1.63,7.0,5.0,0.0,10.0,0.0,19.0,17.0
+1407245871,COL,2026-12-06,Independiente Medellin,Atlético Nacional,2.0,0.0,"Roldan Perez, Wilmar Alexander",1.29,7.0,3.0,1.0,19.0,5.0,1.86,11.0,10.0,2.0,19.0,7.0,13.0,23.0
+1270702921,ARG,2026-10-19,Deportivo Riestra,Unión Santa Fe,1.0,1.0,"Echavarria, Pablo",0.8,3.0,3.0,0.0,13.0,1.0,0.68,5.0,4.0,0.0,13.0,1.0,13.0,12.0
+1270709729,ARG,2026-10-19,Sarmiento de Junín,Barracas Central,1.0,1.0,"Zamora, Daniel",0.74,2.0,1.0,0.0,17.0,2.0,2.7,6.0,4.0,0.0,12.0,1.0,7.0,21.0
+1270707176,ARG,2026-10-19,Newell’s Old Boys,Central Cordoba de Santiago,2.0,1.0,"Mastrangelo, Hernan",1.92,7.0,6.0,0.0,14.0,3.0,0.38,2.0,3.0,0.0,14.0,5.0,19.0,6.0
+1270700368,ARG,2026-10-18,Belgrano Cordoba,River Plate,0.0,3.0,"Dovalo, Pablo",1.04,4.0,4.0,0.0,11.0,3.0,1.14,7.0,7.0,0.0,19.0,2.0,12.0,14.0
+1270704623,ARG,2026-10-18,Estudiantes de Rio Cuarto,Aldosivi,2.0,1.0,"Gariano, Andres",2.12,5.0,7.0,0.0,14.0,4.0,1.23,4.0,0.0,0.0,12.0,1.0,22.0,10.0
+1270703772,ARG,2026-10-18,Estudiantes de La Plata,San Lorenzo de Almagro,1.0,2.0,"Martinez, Sebastian Nicolas",0.97,2.0,6.0,0.0,13.0,5.0,0.92,6.0,5.0,0.0,18.0,3.0,11.0,13.0
+1270708878,ARG,2026-10-18,Racing Club,Independiente,1.0,1.0,"Tello Figueroa, Facundo",1.24,3.0,8.0,0.0,16.0,5.0,1.06,3.0,4.0,0.0,9.0,2.0,9.0,10.0
+1270710580,ARG,2026-10-17,Vélez Sarsfield,Gimnasia M.,1.0,0.0,"Herrera, Dario",1.5,6.0,12.0,0.0,9.0,4.0,0.73,2.0,2.0,0.0,11.0,3.0,20.0,11.0
+1270698666,ARG,2026-10-17,Atlético Tucumán,Rosario Central,2.0,3.0,"Caranza, Alvaro",1.39,5.0,5.0,0.0,11.0,3.0,0.74,9.0,6.0,0.0,7.0,2.0,15.0,16.0
+1270708027,ARG,2026-10-17,Platense,Lanús,0.0,1.0,"Hilfer, Leandro Rey",1.64,3.0,12.0,0.0,8.0,2.0,1.08,3.0,5.0,0.0,9.0,2.0,16.0,9.0
+1270706325,ARG,2026-10-17,Independ. Rivadavia,Tigre,2.0,2.0,,1.01,2.0,2.0,0.0,8.0,2.0,1.08,4.0,7.0,0.0,11.0,3.0,11.0,11.0
+1270699517,ARG,2026-10-17,Banfield,Argentinos Juniors,0.0,1.0,"Zunino, Sebastian",0.75,1.0,3.0,0.0,13.0,1.0,1.98,5.0,6.0,0.0,8.0,4.0,14.0,13.0
+1270701219,ARG,2026-10-16,Boca Juniors,Talleres Córdoba,2.0,1.0,"Lobo Medina, Luis",0.92,5.0,5.0,0.0,7.0,1.0,0.39,1.0,3.0,0.0,12.0,1.0,13.0,11.0
+1270702070,ARG,2026-10-16,Defensa y Justicia,Instituto Cordoba,0.0,1.0,"Merlos, Andres",1.67,3.0,6.0,0.0,14.0,2.0,0.34,3.0,5.0,0.0,8.0,0.0,20.0,7.0
+1270705474,ARG,2026-10-15,Huracan,Gimnasia La Plata,1.0,2.0,"Ramirez, Nicolas",1.9,4.0,11.0,0.0,15.0,6.0,1.33,6.0,3.0,0.0,11.0,1.0,17.0,11.0
+1270683348,ARG,2026-10-14,Sarmiento de Junín,River Plate,1.0,1.0,"Zunino, Sebastian",1.24,4.0,5.0,0.0,20.0,3.0,1.78,8.0,9.0,0.0,8.0,2.0,11.0,22.0
+1270689305,ARG,2026-10-12,Gimnasia M.,Newell’s Old Boys,1.0,0.0,"Robledo, Juan Cruz",0.29,2.0,1.0,0.0,15.0,2.0,2.32,1.0,7.0,0.0,16.0,2.0,9.0,14.0
+1270691007,ARG,2026-10-12,Lanús,Vélez Sarsfield,2.0,0.0,"Martinez, Sebastian Nicolas",1.57,6.0,5.0,0.0,8.0,2.0,0.56,3.0,6.0,0.0,13.0,3.0,16.0,10.0
+1270696113,ARG,2026-10-11,Talleres Córdoba,Independiente,0.0,0.0,"Zunino, Sebastian",0.32,3.0,3.0,0.0,14.0,0.0,0.78,2.0,2.0,0.0,6.0,2.0,10.0,15.0
+1270692709,ARG,2026-10-11,Racing Club,Belgrano Cordoba,0.0,2.0,,1.24,4.0,3.0,0.0,12.0,1.0,1.44,8.0,3.0,0.0,16.0,4.0,13.0,13.0
+1270694411,ARG,2026-10-11,Rosario Central,Independ. Rivadavia,5.0,0.0,"Tello Figueroa, Facundo",3.3,9.0,9.0,0.0,9.0,1.0,0.36,3.0,5.0,1.0,15.0,3.0,21.0,6.0
+1270691858,ARG,2026-10-11,Platense,Argentinos Juniors,1.0,1.0,"Ramirez, Nicolas",1.55,4.0,8.0,0.0,13.0,3.0,0.41,2.0,4.0,0.0,9.0,2.0,15.0,5.0
+1270695262,ARG,2026-10-11,San Lorenzo de Almagro,Deportivo Riestra,1.0,0.0,"Amiconi, Bruno",1.43,4.0,3.0,0.0,11.0,3.0,1.4,3.0,1.0,0.0,18.0,4.0,13.0,11.0
+1270693560,ARG,2026-10-10,River Plate,Estudiantes de Rio Cuarto,1.0,0.0,"Arasa, Nazareno",1.78,8.0,12.0,0.0,13.0,0.0,0.04,0.0,2.0,0.0,15.0,2.0,28.0,1.0
+1270696964,ARG,2026-10-10,Tigre,Banfield,1.0,2.0,"Echavarria, Pablo",2.42,8.0,9.0,0.0,7.0,2.0,0.64,2.0,3.0,0.0,14.0,3.0,26.0,10.0
+1270687603,ARG,2026-10-10,Central Cordoba de Santiago,Estudiantes de La Plata,2.0,2.0,"Gariano, Andres",2.93,8.0,8.0,0.0,15.0,1.0,2.41,6.0,2.0,0.0,10.0,1.0,22.0,15.0
+1270686752,ARG,2026-10-10,Barracas Central,Huracan,2.0,0.0,"Mastrangelo, Hernan",1.29,3.0,6.0,0.0,10.0,1.0,0.35,0.0,5.0,0.0,13.0,2.0,12.0,8.0
+1270697815,ARG,2026-10-09,Unión Santa Fe,Defensa y Justicia,0.0,2.0,"Herrera, Dario",2.29,7.0,6.0,0.0,16.0,5.0,2.03,10.0,3.0,1.0,9.0,2.0,26.0,21.0
+1270690156,ARG,2026-10-09,Instituto Cordoba,Boca Juniors,2.0,2.0,"Hilfer, Leandro Rey",0.72,4.0,4.0,0.0,15.0,4.0,1.72,3.0,2.0,0.0,7.0,3.0,12.0,11.0
+1270688454,ARG,2026-10-09,Gimnasia La Plata,Atlético Tucumán,1.0,1.0,"Dovalo, Pablo",1.78,6.0,10.0,0.0,8.0,2.0,0.3,2.0,4.0,0.0,14.0,4.0,26.0,8.0
+1270685901,ARG,2026-10-09,Aldosivi,Sarmiento de Junín,1.0,3.0,"Lobo Medina, Luis",0.79,3.0,6.0,0.0,17.0,5.0,1.71,3.0,1.0,0.0,15.0,3.0,14.0,14.0
+1270674838,ARG,2026-10-05,Banfield,Rosario Central,1.0,1.0,"Hilfer, Leandro Rey",1.58,5.0,7.0,0.0,11.0,2.0,0.91,2.0,3.0,0.0,13.0,2.0,21.0,13.0
+1270685050,ARG,2026-10-05,Vélez Sarsfield,Platense,2.0,2.0,"Zunino, Sebastian",1.52,6.0,4.0,0.0,8.0,0.0,2.41,4.0,4.0,0.0,5.0,2.0,10.0,15.0
+1270678242,ARG,2026-10-05,Estudiantes de La Plata,Gimnasia M.,3.0,0.0,"Falcon Perez, Yael",2.82,5.0,4.0,0.0,14.0,1.0,1.05,2.0,5.0,0.0,19.0,3.0,17.0,10.0
+1270677391,ARG,2026-10-05,Deportivo Riestra,Central Cordoba de Santiago,1.0,1.0,"Merlos, Andres",0.3,4.0,3.0,0.0,11.0,1.0,0.49,3.0,3.0,0.0,10.0,3.0,7.0,10.0
+1270679093,ARG,2026-10-04,Estudiantes de Rio Cuarto,Racing Club,1.0,2.0,"Viola, Felipe",0.71,2.0,9.0,0.0,12.0,2.0,1.44,5.0,8.0,0.0,15.0,1.0,10.0,9.0
+1270673136,ARG,2026-10-04,Argentinos Juniors,Tigre,2.0,1.0,"Gariano, Andres",0.66,5.0,4.0,0.0,14.0,2.0,1.68,4.0,3.0,0.0,11.0,2.0,13.0,13.0
+1270684199,ARG,2026-10-04,Talleres Córdoba,Belgrano Cordoba,0.0,1.0,"Tello Figueroa, Facundo",0.74,6.0,4.0,0.0,12.0,3.0,0.75,2.0,5.0,0.0,11.0,3.0,15.0,11.0
+1270679944,ARG,2026-10-04,Huracan,Aldosivi,1.0,0.0,"Arasa, Nazareno",1.51,7.0,6.0,0.0,10.0,2.0,0.81,4.0,5.0,1.0,10.0,4.0,18.0,12.0
+1270682497,ARG,2026-10-03,Newell’s Old Boys,Lanús,0.0,0.0,"Herrera, Dario",0.61,3.0,3.0,0.0,11.0,0.0,0.67,3.0,5.0,0.0,13.0,3.0,8.0,11.0
+1270673987,ARG,2026-10-03,Atlético Tucumán,Barracas Central,2.0,3.0,"Ramirez, Nicolas",0.7,8.0,4.0,0.0,12.0,2.0,1.35,5.0,4.0,0.0,6.0,3.0,10.0,9.0
+1270676540,ARG,2026-10-03,Defensa y Justicia,San Lorenzo de Almagro,3.0,0.0,"Lobo Medina, Luis",2.79,4.0,3.0,0.0,13.0,2.0,0.64,5.0,8.0,0.0,10.0,3.0,18.0,19.0
+1270681646,ARG,2026-10-02,Independ. Rivadavia,Gimnasia La Plata,1.0,1.0,"Ferreyra, Brian",1.61,6.0,5.0,0.0,8.0,2.0,1.69,4.0,3.0,0.0,6.0,2.0,21.0,15.0
+1270675689,ARG,2026-10-02,Boca Juniors,Unión Santa Fe,3.0,0.0,"Martinez, Sebastian Nicolas",3.02,7.0,2.0,0.0,7.0,2.0,0.17,1.0,1.0,0.0,11.0,5.0,25.0,4.0
+1270680795,ARG,2026-10-02,Independiente,Instituto Cordoba,1.0,4.0,"Mastrangelo, Hernan",0.44,2.0,3.0,1.0,13.0,3.0,1.56,6.0,7.0,0.0,9.0,3.0,8.0,13.0
+1270666328,ARG,2026-09-21,Lanús,Estudiantes de La Plata,2.0,1.0,"Ramirez, Nicolas",1.21,3.0,1.0,0.0,11.0,2.0,1.59,5.0,8.0,0.0,10.0,2.0,6.0,24.0
+1270661222,ARG,2026-09-21,Barracas Central,Independ. Rivadavia,0.0,1.0,"Lamolina, Nicolas",0.19,2.0,7.0,0.0,11.0,6.0,1.1,7.0,5.0,0.0,11.0,1.0,8.0,14.0
+1270660371,ARG,2026-09-21,Aldosivi,Atlético Tucumán,1.0,0.0,"Zunino, Sebastian",1.06,3.0,3.0,0.0,10.0,1.0,0.67,1.0,6.0,0.0,11.0,0.0,13.0,13.0
+1270672285,ARG,2026-09-20,Vélez Sarsfield,Tigre,3.0,2.0,"Falcon Perez, Yael",1.32,8.0,2.0,0.0,9.0,0.0,1.54,9.0,7.0,0.0,9.0,0.0,23.0,13.0
+1270662073,ARG,2026-09-20,Belgrano Cordoba,Estudiantes de Rio Cuarto,2.0,1.0,"Merlos, Andres",1.01,6.0,6.0,0.0,11.0,2.0,1.17,5.0,5.0,0.0,15.0,2.0,15.0,16.0
+1270669732,ARG,2026-09-20,Rosario Central,Argentinos Juniors,1.0,0.0,"Dovalo, Pablo",0.78,6.0,6.0,0.0,10.0,2.0,0.4,3.0,9.0,0.0,8.0,1.0,12.0,11.0
+1270667179,ARG,2026-09-20,Platense,Newell’s Old Boys,0.0,1.0,"Martinez, Sebastian Nicolas",0.24,2.0,6.0,1.0,13.0,4.0,0.91,4.0,1.0,0.0,11.0,2.0,5.0,9.0
+1270670583,ARG,2026-09-20,San Lorenzo de Almagro,Boca Juniors,0.0,2.0,"Arasa, Nazareno",0.21,1.0,2.0,1.0,15.0,2.0,2.15,7.0,8.0,0.0,13.0,3.0,4.0,16.0
+1270665477,ARG,2026-09-19,Instituto Cordoba,Talleres Córdoba,3.0,1.0,"Herrera, Dario",1.22,6.0,4.0,0.0,12.0,4.0,0.43,1.0,2.0,1.0,14.0,3.0,17.0,6.0
+1270668881,ARG,2026-09-19,River Plate,Huracan,1.0,2.0,"Tello Figueroa, Facundo",1.62,3.0,5.0,0.0,7.0,1.0,0.23,2.0,0.0,0.0,14.0,3.0,20.0,7.0
+1270671434,ARG,2026-09-19,Unión Santa Fe,Independiente,1.0,2.0,"Lobo Medina, Luis",1.51,4.0,6.0,0.0,11.0,2.0,0.34,4.0,1.0,0.0,12.0,4.0,21.0,8.0
+1270664626,ARG,2026-09-19,Gimnasia M.,Deportivo Riestra,0.0,0.0,"Gariano, Andres",0.79,3.0,4.0,1.0,10.0,3.0,0.38,2.0,2.0,0.0,10.0,2.0,16.0,9.0
+1270663775,ARG,2026-09-19,Gimnasia La Plata,Banfield,2.0,2.0,"Balino, Jorge",3.54,7.0,5.0,0.0,9.0,0.0,0.51,5.0,2.0,0.0,16.0,2.0,23.0,11.0
+1270668030,ARG,2026-09-18,Racing Club,Sarmiento de Junín,3.0,1.0,,1.64,6.0,7.0,0.0,7.0,1.0,0.63,1.0,2.0,0.0,13.0,4.0,16.0,9.0
+1270662924,ARG,2026-09-18,Central Cordoba de Santiago,Defensa y Justicia,2.0,2.0,"Echavarria, Pablo",1.6,6.0,8.0,0.0,4.0,2.0,1.99,7.0,1.0,0.0,19.0,4.0,17.0,17.0
+1270656116,ARG,2026-09-14,Instituto Cordoba,Estudiantes de Rio Cuarto,2.0,1.0,"Lobo Medina, Luis",0.62,4.0,2.0,0.0,10.0,3.0,0.92,5.0,3.0,0.0,12.0,2.0,13.0,11.0
+1270651861,ARG,2026-09-14,Deportivo Riestra,Lanús,0.0,3.0,"Hilfer, Leandro Rey",1.83,6.0,4.0,0.0,18.0,2.0,1.67,6.0,4.0,0.0,8.0,1.0,23.0,11.0
+1270649308,ARG,2026-09-14,Banfield,Barracas Central,1.0,1.0,"Zunino, Sebastian",0.53,4.0,1.0,0.0,17.0,2.0,1.28,3.0,6.0,0.0,5.0,0.0,8.0,10.0
+1270653563,ARG,2026-09-13,Huracan,Racing Club,2.0,1.0,,3.17,6.0,3.0,0.0,11.0,2.0,1.3,9.0,5.0,0.0,10.0,2.0,21.0,15.0
+1270654414,ARG,2026-09-13,Independiente,San Lorenzo de Almagro,1.0,1.0,"Tello Figueroa, Facundo",1.16,5.0,8.0,0.0,12.0,2.0,0.43,3.0,6.0,0.0,17.0,3.0,23.0,8.0
+1270647606,ARG,2026-09-13,Argentinos Juniors,Gimnasia La Plata,1.0,1.0,"Martinez, Sebastian Nicolas",0.68,2.0,6.0,1.0,6.0,1.0,1.65,2.0,3.0,0.0,16.0,4.0,14.0,9.0
+1270659520,ARG,2026-09-13,Tigre,Rosario Central,0.0,1.0,,1.37,3.0,4.0,0.0,13.0,3.0,2.02,6.0,4.0,1.0,8.0,2.0,13.0,12.0
+1270657818,ARG,2026-09-13,Sarmiento de Junín,Belgrano Cordoba,1.0,1.0,"Viola, Felipe",1.53,4.0,3.0,0.0,13.0,4.0,2.18,7.0,7.0,0.0,10.0,1.0,9.0,17.0
+1270658669,ARG,2026-09-12,Talleres Córdoba,Unión Santa Fe,2.0,1.0,,2.18,8.0,11.0,0.0,12.0,2.0,0.75,4.0,4.0,0.0,10.0,3.0,23.0,17.0
+1270648457,ARG,2026-09-12,Atlético Tucumán,River Plate,1.0,2.0,"Gariano, Andres",0.62,1.0,1.0,1.0,7.0,2.0,1.01,5.0,5.0,0.0,7.0,2.0,6.0,18.0
+1270655265,ARG,2026-09-12,Independ. Rivadavia,Aldosivi,4.0,3.0,"Herrera, Dario",2.61,8.0,2.0,0.0,13.0,3.0,2.1,9.0,7.0,0.0,10.0,2.0,15.0,25.0
+1270652712,ARG,2026-09-12,Estudiantes de La Plata,Platense,2.0,1.0,"Macheroni, Maximiliano",1.08,10.0,2.0,0.0,15.0,4.0,0.78,2.0,2.0,0.0,19.0,3.0,16.0,12.0
+1270650159,ARG,2026-09-11,Boca Juniors,Central Cordoba de Santiago,3.0,1.0,"Falcon Perez, Yael",1.74,6.0,2.0,0.0,15.0,3.0,1.06,1.0,6.0,0.0,10.0,2.0,9.0,15.0
+1270651010,ARG,2026-09-11,Defensa y Justicia,Gimnasia M.,2.0,0.0,"Balino, Jorge",1.06,6.0,5.0,0.0,18.0,1.0,0.76,1.0,6.0,0.0,9.0,3.0,10.0,16.0
+1407536062,COL,2026-12-08,Millonarios,Deportivo Cali,2.0,2.0,"Ortiz Novoa, Jose Alexander",1.62,5.0,8.0,0.0,11.0,1.0,0.7,2.0,1.0,0.0,13.0,3.0,22.0,10.0
+1407535211,COL,2026-12-08,America de Cali,Bucaramanga,1.0,2.0,"Santiago Pitalua, Bismark Elias",1.59,6.0,4.0,1.0,14.0,2.0,1.05,6.0,2.0,0.0,16.0,5.0,16.0,12.0
+1270108923,BRA,2026-12-02,Vasco DA Gama,Vitoria,3.0,0.0,"Sampaio, Savio Pereira",1.76,6.0,7.0,0.0,19.0,2.0,0.71,5.0,3.0,0.0,4.0,1.0,18.0,8.0
+1270108072,BRA,2026-12-02,Santos,Botafogo,4.0,0.0,"Pereira de Lima, Rodrigo Jose",1.63,11.0,4.0,0.0,8.0,0.0,0.81,4.0,9.0,0.0,22.0,3.0,16.0,22.0
+1270107221,BRA,2026-12-02,Remo,Corinthians,0.0,3.0,"Zanovelli da Silva, Paulo Cesar",0.31,1.0,3.0,0.0,12.0,2.0,1.78,7.0,4.0,0.0,14.0,0.0,6.0,18.0
+1270106370,BRA,2026-12-02,Palmeiras,Coritiba,1.0,1.0,"Straub Deretti, Charly Wendy",2.24,3.0,9.0,0.0,11.0,1.0,0.14,2.0,2.0,0.0,12.0,1.0,28.0,6.0
+1270105519,BRA,2026-12-02,Gremio,Mirassol,1.0,0.0,"Abatti Abel, Ramon",0.81,4.0,5.0,0.0,8.0,1.0,0.23,0.0,0.0,0.0,7.0,1.0,11.0,8.0
+1270104668,BRA,2026-12-02,Flamengo,Chapecoense,0.0,0.0,"Alves Batista, Edina",1.41,7.0,14.0,0.0,9.0,0.0,0.53,1.0,0.0,0.0,4.0,1.0,22.0,5.0
+1270103817,BRA,2026-12-02,Cruzeiro,Internacional,3.0,2.0,"de Oliveira Lacerda, Davi",2.36,5.0,4.0,0.0,11.0,1.0,1.02,4.0,10.0,0.0,16.0,1.0,18.0,19.0
+1270102966,BRA,2026-12-02,RB Bragantino,Fluminense,2.0,1.0,"Casagrande, Lucas",2.96,12.0,7.0,0.0,12.0,1.0,3.04,7.0,1.0,0.0,8.0,1.0,24.0,18.0
+1270102115,BRA,2026-12-02,Bahia,Atletico-MG,2.0,1.0,"Daronco, Anderson",1.12,2.0,7.0,0.0,11.0,1.0,0.4,4.0,4.0,0.0,18.0,3.0,12.0,14.0
+1270101264,BRA,2026-12-02,Athletico Paranaense,São Paulo FC,1.0,1.0,"Pereira Sampaio, Wilton",1.45,5.0,1.0,0.0,16.0,2.0,0.33,2.0,3.0,0.0,17.0,4.0,15.0,8.0
+1270092754,BRA,2026-11-29,Atletico-MG,Vasco DA Gama,0.0,2.0,"Klein, Rafael Rodrigo",1.42,7.0,10.0,0.0,14.0,2.0,1.07,2.0,4.0,0.0,15.0,2.0,17.0,7.0
+1270098711,BRA,2026-11-29,Mirassol,Athletico Paranaense,3.0,0.0,"Sampaio, Savio Pereira",1.35,5.0,3.0,0.0,17.0,3.0,0.84,5.0,4.0,0.0,6.0,1.0,10.0,13.0
+1270097860,BRA,2026-11-29,Internacional,RB Bragantino,1.0,0.0,"Pereira de Lima, Rodrigo Jose",0.78,3.0,7.0,0.0,12.0,2.0,0.57,3.0,9.0,1.0,23.0,3.0,11.0,7.0
+1270095307,BRA,2026-11-29,Corinthians,Gremio,3.0,1.0,"de Oliveira Lacerda, Davi",0.75,4.0,4.0,0.0,13.0,3.0,0.21,2.0,2.0,1.0,9.0,3.0,9.0,4.0
+1270100413,BRA,2026-11-29,Vitoria,Santos,2.0,3.0,"Pereira Sampaio, Wilton",1.86,6.0,5.0,0.0,17.0,2.0,1.89,5.0,6.0,0.0,17.0,3.0,18.0,12.0
+1270096158,BRA,2026-11-29,Coritiba,Flamengo,2.0,2.0,"Mendes de Salles Nascimento Filho, Fernando Antonio",0.83,7.0,2.0,0.0,16.0,3.0,2.71,7.0,5.0,0.0,11.0,1.0,16.0,20.0
+1270093605,BRA,2026-11-28,Botafogo,Bahia,1.0,2.0,"Abatti Abel, Ramon",3.53,6.0,7.0,0.0,12.0,1.0,0.83,4.0,3.0,0.0,10.0,1.0,22.0,12.0
+1270097009,BRA,2026-11-27,Fluminense,Cruzeiro,0.0,1.0,"Candancan, Matheus Delgado",1.75,6.0,4.0,1.0,10.0,4.0,1.12,3.0,5.0,1.0,13.0,3.0,23.0,8.0
+1270099562,BRA,2026-11-26,São Paulo FC,Remo,3.0,1.0,"de Araujo, Bruno Arleu",1.35,4.0,4.0,0.0,18.0,1.0,0.95,1.0,3.0,0.0,14.0,3.0,9.0,6.0
+1270085095,BRA,2026-11-25,Atletico-MG,Corinthians,1.0,1.0,"da Silva Machado, Braulio",1.08,4.0,14.0,1.0,16.0,3.0,1.25,3.0,0.0,0.0,9.0,1.0,23.0,15.0
+1270094456,BRA,2026-11-24,Chapecoense,Palmeiras,3.0,0.0,"Casagrande, Lucas",1.66,8.0,5.0,0.0,18.0,3.0,1.18,6.0,10.0,0.0,12.0,1.0,10.0,26.0
+1270091903,BRA,2026-11-23,Santos,Gremio,0.0,2.0,"Abatti Abel, Ramon",1.11,7.0,9.0,0.0,15.0,2.0,1.61,5.0,2.0,0.0,14.0,2.0,22.0,8.0
+1270086797,BRA,2026-11-23,Botafogo,São Paulo FC,1.0,1.0,"Policarpo Bento, Andre Luis Skettino",1.62,7.0,6.0,1.0,22.0,1.0,1.25,7.0,3.0,1.0,19.0,4.0,23.0,13.0
+1270090201,BRA,2026-11-23,Internacional,Vitoria,2.0,5.0,"de Oliveira Lacerda, Davi",2.31,4.0,11.0,0.0,19.0,3.0,2.29,8.0,5.0,0.0,14.0,5.0,23.0,12.0
+1270087648,BRA,2026-11-22,RB Bragantino,Vasco DA Gama,1.0,0.0,"da Silva Machado, Braulio",1.68,4.0,5.0,0.0,10.0,4.0,1.39,2.0,4.0,1.0,15.0,2.0,20.0,11.0
+1270089350,BRA,2026-11-22,Fluminense,Mirassol,1.0,0.0,"Mendes de Salles Nascimento Filho, Fernando Antonio",1.7,9.0,8.0,0.0,16.0,1.0,0.23,0.0,1.0,0.0,5.0,2.0,18.0,5.0
+1270084244,BRA,2026-11-22,Athletico Paranaense,Remo,4.0,2.0,"Pereira Sampaio, Wilton",2.06,8.0,4.0,0.0,10.0,3.0,1.15,7.0,4.0,0.0,17.0,6.0,14.0,14.0
+1270088499,BRA,2026-11-21,Chapecoense,Cruzeiro,1.0,2.0,"Claus, Raphael",0.64,3.0,4.0,0.0,14.0,2.0,1.12,9.0,7.0,0.0,12.0,1.0,13.0,20.0
+1270085946,BRA,2026-11-21,Bahia,Coritiba,0.0,1.0,"Sampaio, Savio Pereira",2.17,4.0,8.0,1.0,13.0,2.0,1.6,5.0,9.0,0.0,14.0,2.0,14.0,11.0
+1270091052,BRA,2026-11-21,Palmeiras,Flamengo,1.0,1.0,"Pereira de Lima, Rodrigo Jose",0.54,6.0,2.0,0.0,24.0,4.0,1.48,7.0,10.0,0.0,11.0,2.0,13.0,17.0
+1270081691,BRA,2026-11-19,São Paulo FC,Fluminense,0.0,1.0,"Casagrande, Lucas",0.95,0.0,8.0,0.0,13.0,1.0,0.78,4.0,6.0,0.0,16.0,1.0,12.0,9.0
+1270083393,BRA,2026-11-19,Vitoria,RB Bragantino,2.0,1.0,"Abatti Abel, Ramon",1.28,5.0,7.0,0.0,15.0,2.0,1.42,7.0,8.0,0.0,23.0,6.0,12.0,20.0
+1270082542,BRA,2026-11-19,Vasco DA Gama,Internacional,2.0,1.0,"Zanovelli da Silva, Paulo Cesar",0.52,4.0,12.0,0.0,19.0,3.0,1.54,3.0,8.0,0.0,16.0,4.0,9.0,15.0
+1270079138,BRA,2026-11-18,Gremio,Bahia,0.0,0.0,"de Oliveira Lacerda, Davi",1.61,6.0,7.0,0.0,13.0,2.0,1.1,3.0,4.0,0.0,14.0,2.0,25.0,14.0
+1270075734,BRA,2026-11-18,Corinthians,Botafogo,4.0,0.0,"Pereira Sampaio, Wilton",1.57,4.0,2.0,0.0,12.0,3.0,0.12,0.0,2.0,0.0,13.0,2.0,16.0,5.0
+1270078287,BRA,2026-11-18,Flamengo,Athletico Paranaense,2.0,1.0,"Klein, Rafael Rodrigo",1.29,4.0,5.0,0.0,12.0,2.0,0.14,3.0,4.0,0.0,8.0,3.0,10.0,5.0
+1270077436,BRA,2026-11-18,Cruzeiro,Palmeiras,2.0,1.0,"Daronco, Anderson",0.76,5.0,7.0,0.0,14.0,4.0,0.85,3.0,1.0,0.0,19.0,4.0,16.0,9.0
+1270080840,BRA,2026-11-18,Remo,Chapecoense,2.0,0.0,"Gomes Stefano, Alex",2.44,8.0,4.0,0.0,16.0,3.0,0.88,4.0,5.0,0.0,12.0,3.0,18.0,11.0
+1270076585,BRA,2026-11-18,Coritiba,Santos,0.0,1.0,"da Silva Machado, Braulio",0.65,4.0,5.0,0.0,19.0,5.0,1.69,6.0,3.0,0.0,8.0,2.0,14.0,13.0
+1269958296,BRA,2026-11-14,Chapecoense,Vasco DA Gama,0.0,2.0,"Pereira de Lima, Rodrigo Jose",0.49,2.0,6.0,0.0,9.0,3.0,2.67,6.0,4.0,0.0,9.0,1.0,13.0,17.0
+1270079989,BRA,2026-11-14,Mirassol,Atletico-MG,0.0,0.0,"Sampaio, Savio Pereira",0.7,2.0,4.0,1.0,12.0,3.0,1.13,1.0,3.0,0.0,7.0,1.0,11.0,16.0
+1270074883,BRA,2026-11-06,Vitoria,Fluminense,0.0,3.0,"Pereira de Lima, Rodrigo Jose",0.82,5.0,9.0,0.0,13.0,2.0,1.9,7.0,6.0,0.0,19.0,0.0,11.0,14.0
+1270070628,BRA,2026-11-05,Cruzeiro,Bahia,3.0,2.0,"Klein, Rafael Rodrigo",3.52,8.0,5.0,0.0,13.0,3.0,0.76,5.0,7.0,0.0,11.0,2.0,22.0,13.0
+1270073181,BRA,2026-11-05,Palmeiras,Remo,6.0,1.0,"Pereira Sampaio, Wilton",4.78,9.0,5.0,0.0,11.0,0.0,0.32,5.0,3.0,0.0,16.0,4.0,19.0,11.0
+1270074032,BRA,2026-11-04,São Paulo FC,Corinthians,0.0,0.0,"Claus, Raphael",1.87,5.0,6.0,0.0,13.0,5.0,1.24,4.0,8.0,2.0,16.0,3.0,20.0,18.0
+1270068075,BRA,2026-11-04,Botafogo,Atletico-MG,1.0,0.0,"Casagrande, Lucas",1.6,3.0,4.0,0.0,17.0,2.0,0.34,3.0,4.0,0.0,9.0,2.0,13.0,13.0
+1270071479,BRA,2026-11-04,Flamengo,Gremio,3.0,1.0,"Zanovelli da Silva, Paulo Cesar",2.43,8.0,7.0,0.0,7.0,0.0,0.31,4.0,4.0,0.0,6.0,2.0,17.0,7.0
+1270067224,BRA,2026-11-04,Athletico Paranaense,Vasco DA Gama,1.0,3.0,"Abatti Abel, Ramon",0.39,4.0,7.0,1.0,11.0,3.0,0.71,3.0,0.0,0.0,17.0,1.0,15.0,7.0
+1270072330,BRA,2026-11-03,Internacional,Coritiba,1.0,0.0,"Mendes de Salles Nascimento Filho, Fernando Antonio",1.59,6.0,15.0,1.0,14.0,3.0,0.64,1.0,2.0,0.0,18.0,4.0,19.0,6.0
+1270069777,BRA,2026-11-03,Chapecoense,Mirassol,1.0,2.0,"Torezin, Lucas Paulo",0.54,4.0,4.0,0.0,19.0,3.0,2.19,4.0,5.0,0.0,14.0,1.0,11.0,15.0
+1270068926,BRA,2026-11-02,RB Bragantino,Santos,2.0,1.0,"Alves Batista, Edina",0.99,5.0,7.0,0.0,15.0,1.0,1.21,5.0,5.0,0.0,5.0,3.0,15.0,17.0
+1270062118,BRA,2026-10-31,Coritiba,Vitoria,2.0,0.0,"Benkenstein Pinheiro, Jonathan",2.3,7.0,7.0,0.0,20.0,1.0,0.53,1.0,5.0,0.0,12.0,1.0,20.0,7.0
+1270061267,BRA,2026-10-30,Corinthians,Mirassol,2.0,0.0,"Candancan, Matheus Delgado",2.52,8.0,4.0,0.0,13.0,2.0,0.03,0.0,2.0,1.0,8.0,1.0,35.0,1.0
+1270063820,BRA,2026-10-29,Gremio,Athletico Paranaense,2.0,0.0,"Gomes Stefano, Alex",1.47,5.0,6.0,0.0,13.0,4.0,1.37,4.0,8.0,0.0,17.0,3.0,19.0,16.0
+1270066373,BRA,2026-10-29,Vasco DA Gama,Flamengo,1.0,4.0,"de Araujo, Bruno Arleu",1.24,2.0,6.0,0.0,14.0,0.0,1.66,6.0,4.0,0.0,8.0,2.0,15.0,14.0
+1270058714,BRA,2026-10-29,Atletico-MG,Cruzeiro,0.0,1.0,"Claus, Raphael",1.65,2.0,7.0,0.0,14.0,2.0,2.6,6.0,2.0,0.0,10.0,5.0,17.0,17.0
+1270064671,BRA,2026-10-28,Remo,Botafogo,2.0,1.0,"Torezin, Lucas Paulo",0.58,4.0,3.0,0.0,11.0,0.0,0.94,2.0,8.0,0.0,16.0,1.0,11.0,15.0
+1270059565,BRA,2026-10-28,Bahia,São Paulo FC,3.0,2.0,"Daronco, Anderson",1.13,4.0,7.0,0.0,12.0,2.0,0.89,6.0,11.0,0.0,13.0,3.0,13.0,14.0
+1270065522,BRA,2026-10-28,Santos,Palmeiras,0.0,0.0,"Rodrigues de Souza, Flavio",1.6,5.0,1.0,0.0,8.0,3.0,1.85,5.0,3.0,0.0,17.0,4.0,16.0,14.0
+1270062969,BRA,2026-10-28,Fluminense,Internacional,2.0,1.0,"Casagrande, Lucas",1.49,6.0,8.0,0.0,15.0,2.0,1.05,5.0,5.0,0.0,21.0,2.0,16.0,13.0
+1270060416,BRA,2026-10-28,RB Bragantino,Chapecoense,3.0,0.0,"do Nascimento Magalhaes, Wagner",2.55,11.0,7.0,0.0,11.0,0.0,0.77,3.0,4.0,0.0,6.0,0.0,23.0,9.0
+1270052757,BRA,2026-10-26,Flamengo,Atletico-MG,3.0,2.0,"Pereira de Lima, Rodrigo Jose",2.86,9.0,14.0,0.0,9.0,2.0,0.95,4.0,0.0,0.0,15.0,1.0,29.0,5.0
+1270051055,BRA,2026-10-26,Coritiba,Gremio,0.0,1.0,"Abatti Abel, Ramon",1.17,4.0,5.0,0.0,10.0,1.0,1.85,6.0,10.0,0.0,16.0,0.0,12.0,17.0
+1270056161,BRA,2026-10-24,Santos,Bahia,1.0,1.0,"Sampaio, Savio Pereira",2.06,11.0,14.0,1.0,13.0,2.0,1.47,2.0,8.0,0.0,23.0,2.0,23.0,16.0
+1270050204,BRA,2026-10-24,Chapecoense,Fluminense,2.0,1.0,"Daronco, Anderson",0.52,3.0,3.0,0.0,12.0,2.0,1.38,4.0,6.0,0.0,12.0,1.0,6.0,16.0
+1270057012,BRA,2026-10-24,Vasco DA Gama,Corinthians,3.0,2.0,"Pereira Sampaio, Wilton",1.75,8.0,3.0,0.0,11.0,1.0,0.75,4.0,3.0,0.0,14.0,3.0,25.0,12.0
+1270055310,BRA,2026-10-24,Palmeiras,RB Bragantino,2.0,0.0,"da Silva Machado, Braulio",3.35,7.0,9.0,0.0,7.0,2.0,0.42,2.0,9.0,0.0,10.0,4.0,24.0,11.0
+1270057863,BRA,2026-10-24,Vitoria,Athletico Paranaense,1.0,1.0,"Policarpo Bento, Andre Luis Skettino",1.6,4.0,3.0,1.0,11.0,2.0,0.52,0.0,5.0,0.0,19.0,4.0,11.0,10.0
+1270054459,BRA,2026-10-24,Mirassol,São Paulo FC,1.0,1.0,"Casagrande, Lucas",1.28,4.0,7.0,0.0,13.0,3.0,1.12,3.0,7.0,0.0,13.0,2.0,18.0,14.0
+1270053608,BRA,2026-10-24,Internacional,Botafogo,3.0,0.0,"de Oliveira Lacerda, Davi",2.76,7.0,9.0,0.0,15.0,1.0,0.6,4.0,7.0,0.0,14.0,2.0,17.0,11.0
+1270051906,BRA,2026-10-23,Cruzeiro,Remo,1.0,0.0,"de Araujo, Bruno Arleu",0.85,4.0,7.0,0.0,14.0,0.0,0.26,2.0,6.0,0.0,17.0,3.0,9.0,9.0
+1270045098,BRA,2026-10-19,Corinthians,Vitoria,1.0,1.0,"Sampaio, Savio Pereira",1.61,6.0,9.0,0.0,10.0,1.0,0.82,5.0,1.0,0.0,14.0,1.0,21.0,5.0
+1270048502,BRA,2026-10-18,Remo,RB Bragantino,1.0,1.0,,1.5,6.0,14.0,0.0,9.0,2.0,2.52,5.0,3.0,0.0,15.0,1.0,25.0,16.0
+1270043396,BRA,2026-10-18,Bahia,Flamengo,0.0,3.0,"Pereira Sampaio, Wilton",0.56,3.0,4.0,0.0,12.0,4.0,2.74,15.0,14.0,0.0,9.0,2.0,9.0,21.0
+1270046800,BRA,2026-10-18,Gremio,Cruzeiro,2.0,4.0,"Gobi, Joao Vitor",1.99,6.0,8.0,1.0,19.0,1.0,1.48,6.0,8.0,0.0,16.0,3.0,17.0,13.0
+1270045949,BRA,2026-10-18,Fluminense,Santos,1.0,2.0,"Abatti Abel, Ramon",0.91,2.0,4.0,0.0,18.0,2.0,2.2,5.0,5.0,0.0,18.0,1.0,8.0,17.0
+1270049353,BRA,2026-10-17,São Paulo FC,Vasco DA Gama,1.0,0.0,"Mendes de Salles Nascimento Filho, Fernando Antonio",1.23,2.0,3.0,0.0,14.0,2.0,0.9,2.0,4.0,0.0,15.0,2.0,9.0,13.0
+1270041694,BRA,2026-10-17,Athletico Paranaense,Palmeiras,0.0,2.0,"Zanovelli da Silva, Paulo Cesar",1.13,6.0,16.0,0.0,11.0,2.0,0.32,3.0,1.0,1.0,8.0,2.0,24.0,6.0
+1270042545,BRA,2026-10-17,Atletico-MG,Coritiba,1.0,0.0,"de Oliveira Lacerda, Davi",1.34,10.0,10.0,0.0,16.0,0.0,0.67,3.0,5.0,0.0,11.0,2.0,22.0,13.0
+1270044247,BRA,2026-10-17,Botafogo,Chapecoense,1.0,0.0,"Claus, Raphael",2.36,11.0,4.0,0.0,9.0,0.0,0.21,0.0,4.0,0.0,12.0,1.0,20.0,9.0
+1270047651,BRA,2026-10-16,Mirassol,Internacional,2.0,0.0,"de Araujo, Bruno Arleu",3.16,7.0,5.0,0.0,13.0,2.0,0.7,4.0,2.0,1.0,13.0,6.0,24.0,13.0
+1270034886,BRA,2026-10-12,RB Bragantino,Cruzeiro,4.0,2.0,"Sampaio, Savio Pereira",2.78,11.0,7.0,0.0,12.0,2.0,2.74,13.0,6.0,0.0,12.0,2.0,20.0,25.0
+1270035737,BRA,2026-10-12,Chapecoense,Athletico Paranaense,1.0,4.0,"Pereira Sampaio, Wilton",1.72,7.0,6.0,0.0,17.0,2.0,1.37,8.0,7.0,0.0,11.0,1.0,21.0,11.0
+1270036588,BRA,2026-10-12,Coritiba,Botafogo,1.0,1.0,"Candancan, Matheus Delgado",1.08,3.0,8.0,0.0,16.0,5.0,0.87,5.0,7.0,0.0,13.0,2.0,13.0,18.0
+1270034035,BRA,2026-10-11,Bahia,Mirassol,1.0,0.0,"Abatti Abel, Ramon",3.15,2.0,6.0,0.0,13.0,1.0,1.82,2.0,2.0,0.0,16.0,4.0,16.0,10.0
+1270039141,BRA,2026-10-11,Palmeiras,Corinthians,4.0,1.0,"Daronco, Anderson",2.66,8.0,7.0,0.0,17.0,3.0,0.7,3.0,3.0,0.0,11.0,4.0,22.0,12.0
+1270038290,BRA,2026-10-11,Gremio,Internacional,1.0,1.0,"Pereira de Lima, Rodrigo Jose",1.44,3.0,6.0,0.0,10.0,3.0,0.78,3.0,5.0,0.0,26.0,3.0,12.0,14.0
+1270037439,BRA,2026-10-11,Flamengo,Fluminense,1.0,0.0,"Klein, Rafael Rodrigo",1.68,6.0,4.0,0.0,21.0,3.0,0.97,4.0,2.0,0.0,18.0,5.0,17.0,12.0
+1270033184,BRA,2026-10-11,Atletico-MG,Santos,2.0,1.0,"Gomes Stefano, Alex",1.51,5.0,12.0,0.0,10.0,3.0,1.2,3.0,3.0,0.0,12.0,5.0,21.0,10.0
+1270039992,BRA,2026-10-10,São Paulo FC,Vitoria,2.0,1.0,"Casagrande, Lucas",1.76,6.0,6.0,0.0,13.0,5.0,0.77,2.0,2.0,0.0,13.0,3.0,21.0,12.0
+1270040843,BRA,2026-10-10,Vasco DA Gama,Remo,0.0,0.0,,0.84,5.0,6.0,0.0,18.0,2.0,0.25,3.0,5.0,0.0,15.0,2.0,17.0,9.0
+1270029780,BRA,2026-10-08,Palmeiras,Bahia,1.0,0.0,"da Silva Machado, Braulio",1.79,11.0,7.0,0.0,9.0,1.0,0.52,1.0,3.0,0.0,12.0,2.0,25.0,10.0
+1270028078,BRA,2026-10-08,Fluminense,Coritiba,4.0,0.0,"Pereira de Lima, Rodrigo Jose",1.77,10.0,3.0,0.0,9.0,0.0,1.54,0.0,2.0,0.0,8.0,1.0,22.0,8.0
+1270024674,BRA,2026-10-08,Athletico Paranaense,Atletico-MG,2.0,2.0,"Abatti Abel, Ramon",2.59,10.0,10.0,0.0,13.0,0.0,1.68,9.0,3.0,1.0,11.0,2.0,31.0,15.0
+1270031482,BRA,2026-10-08,Santos,Flamengo,2.0,2.0,"Daronco, Anderson",2.29,4.0,5.0,0.0,16.0,6.0,1.06,6.0,5.0,1.0,15.0,4.0,16.0,12.0
+1270027227,BRA,2026-10-07,Cruzeiro,São Paulo FC,2.0,0.0,"Pereira Sampaio, Wilton",3.16,9.0,8.0,0.0,12.0,2.0,1.08,3.0,8.0,0.0,20.0,1.0,23.0,19.0
+1270025525,BRA,2026-10-07,Botafogo,Vasco DA Gama,1.0,2.0,"de Araujo, Bruno Arleu",0.59,2.0,7.0,0.0,10.0,1.0,1.74,8.0,14.0,0.0,12.0,0.0,11.0,17.0
+1270032333,BRA,2026-10-07,Vitoria,Chapecoense,4.0,0.0,"Alves Batista, Edina",2.55,8.0,3.0,0.0,8.0,2.0,0.34,4.0,6.0,0.0,17.0,3.0,20.0,11.0
+1270030631,BRA,2026-10-07,Remo,Gremio,1.0,1.0,,1.52,9.0,10.0,0.0,11.0,3.0,2.98,5.0,4.0,0.0,16.0,4.0,23.0,17.0
+1270028929,BRA,2026-10-07,Internacional,Corinthians,2.0,1.0,"Fernandes de Lima, Felipe",1.57,7.0,3.0,0.0,20.0,4.0,2.18,7.0,12.0,0.0,12.0,5.0,17.0,22.0
+1270026376,BRA,2026-10-07,RB Bragantino,Mirassol,1.0,1.0,"Claus, Raphael",2.56,9.0,11.0,0.0,9.0,0.0,1.19,2.0,3.0,1.0,6.0,0.0,33.0,8.0
+1269956594,BRA,2026-10-03,Atletico-MG,RB Bragantino,1.0,0.0,"Casagrande, Lucas",0.5,3.0,5.0,0.0,16.0,1.0,1.27,7.0,10.0,0.0,9.0,1.0,8.0,23.0
+1269963402,BRA,2026-10-02,São Paulo FC,Santos,1.0,2.0,"Candancan, Matheus Delgado",1.83,8.0,14.0,0.0,13.0,1.0,0.6,4.0,1.0,0.0,10.0,2.0,20.0,9.0
+1270016164,BRA,2026-09-20,Athletico Paranaense,Bahia,2.0,1.0,"Daronco, Anderson",0.64,6.0,6.0,0.0,8.0,3.0,1.19,3.0,3.0,0.0,13.0,3.0,11.0,10.0
+1270018717,BRA,2026-09-20,Flamengo,RB Bragantino,2.0,1.0,"Pereira de Lima, Rodrigo Jose",2.94,6.0,2.0,0.0,9.0,3.0,0.76,5.0,5.0,0.0,15.0,3.0,11.0,15.0
+1270023823,BRA,2026-09-20,Vitoria,Cruzeiro,1.0,3.0,"Candancan, Matheus Delgado",0.59,8.0,8.0,0.0,10.0,0.0,0.95,5.0,2.0,0.0,19.0,3.0,21.0,13.0
+1270017866,BRA,2026-09-20,Corinthians,Fluminense,1.0,3.0,"Abatti Abel, Ramon",2.44,7.0,11.0,0.0,16.0,3.0,2.38,6.0,1.0,0.0,21.0,5.0,20.0,10.0
+1270019568,BRA,2026-09-20,Gremio,Palmeiras,0.0,0.0,"Zanovelli da Silva, Paulo Cesar",0.94,4.0,2.0,0.0,19.0,5.0,2.52,10.0,9.0,0.0,14.0,5.0,7.0,31.0
+1270022121,BRA,2026-09-19,São Paulo FC,Internacional,1.0,0.0,"de Araujo, Bruno Arleu",1.01,1.0,3.0,0.0,15.0,1.0,0.67,1.0,3.0,0.0,13.0,3.0,6.0,13.0
+1270022972,BRA,2026-09-19,Vasco DA Gama,Coritiba,5.0,0.0,"da Silva Machado, Braulio",4.05,11.0,12.0,0.0,7.0,1.0,0.22,1.0,2.0,0.0,8.0,2.0,32.0,4.0
+1270021270,BRA,2026-09-19,Remo,Santos,1.0,2.0,"Pereira Sampaio, Wilton",0.77,4.0,5.0,1.0,9.0,2.0,0.9,4.0,4.0,0.0,14.0,4.0,14.0,11.0
+1270020419,BRA,2026-09-19,Mirassol,Botafogo,2.0,0.0,"Fernandes de Lima, Felipe",1.22,7.0,3.0,0.0,8.0,0.0,1.35,5.0,4.0,0.0,7.0,1.0,12.0,12.0
+1270017015,BRA,2026-09-19,Atletico-MG,Chapecoense,1.0,1.0,"Claus, Raphael",2.21,11.0,10.0,0.0,11.0,2.0,1.13,1.0,2.0,0.0,11.0,1.0,26.0,7.0
+1269957445,BRA,2026-09-16,Botafogo,Gremio,3.0,2.0,"Alves Batista, Edina",0.87,7.0,3.0,0.0,13.0,1.0,0.59,3.0,3.0,0.0,11.0,1.0,10.0,13.0
+1270008505,BRA,2026-09-14,Bahia,Remo,2.0,1.0,"Pereira de Lima, Rodrigo Jose",2.2,9.0,7.0,0.0,18.0,2.0,1.35,3.0,6.0,0.0,12.0,1.0,17.0,14.0
+1270011909,BRA,2026-09-13,Flamengo,Corinthians,2.0,1.0,"Pereira Sampaio, Wilton",2.62,10.0,20.0,0.0,14.0,4.0,0.3,1.0,0.0,0.0,9.0,3.0,32.0,3.0
+1270013611,BRA,2026-09-13,Mirassol,Vitoria,2.0,2.0,"Abatti Abel, Ramon",1.46,6.0,12.0,0.0,14.0,5.0,1.64,6.0,5.0,0.0,17.0,5.0,27.0,8.0
+1270015313,BRA,2026-09-12,Santos,Cruzeiro,2.0,1.0,"de Araujo, Bruno Arleu",1.98,9.0,13.0,0.0,19.0,3.0,1.7,4.0,3.0,0.0,14.0,2.0,31.0,9.0
+1270009356,BRA,2026-09-12,Botafogo,RB Bragantino,1.0,1.0,"Mendes de Salles Nascimento Filho, Fernando Antonio",1.65,6.0,5.0,0.0,11.0,3.0,0.81,8.0,3.0,1.0,9.0,2.0,21.0,14.0
+1270014462,BRA,2026-09-12,Palmeiras,São Paulo FC,2.0,0.0,"Klein, Rafael Rodrigo",2.4,7.0,9.0,0.0,21.0,4.0,1.34,2.0,6.0,1.0,12.0,1.0,19.0,8.0
+1270010207,BRA,2026-09-12,Chapecoense,Internacional,1.0,2.0,"Rodrigues de Souza, Flavio",0.7,2.0,4.0,0.0,19.0,6.0,0.34,2.0,2.0,0.0,11.0,4.0,13.0,4.0
+1270012760,BRA,2026-09-12,Gremio,Vasco DA Gama,1.0,2.0,"Claus, Raphael",0.87,4.0,3.0,0.0,10.0,3.0,1.65,5.0,5.0,0.0,14.0,3.0,14.0,17.0
+1270007654,BRA,2026-09-12,Atletico-MG,Fluminense,3.0,1.0,"Candancan, Matheus Delgado",1.88,7.0,5.0,0.0,8.0,1.0,0.59,3.0,2.0,0.0,11.0,2.0,15.0,10.0
+1270656967,ARG,2026-09-11,Newell’s Old Boys,Vélez Sarsfield,1.0,1.0,"Ramirez, Nicolas",2.05,6.0,8.0,0.0,13.0,0.0,0.42,1.0,2.0,0.0,13.0,1.0,15.0,7.0
+1270011058,BRA,2026-09-11,Coritiba,Athletico Paranaense,3.0,3.0,"do Nascimento Magalhaes, Wagner",1.66,7.0,8.0,1.0,15.0,3.0,1.83,5.0,3.0,0.0,23.0,4.0,22.0,14.0
+1270645904,ARG,2026-09-07,Unión Santa Fe,Instituto Cordoba,3.0,2.0,"Lamolina, Nicolas",0.95,4.0,2.0,1.0,6.0,1.0,0.65,2.0,7.0,1.0,12.0,4.0,9.0,11.0
+1270635692,ARG,2026-09-07,Barracas Central,Argentinos Juniors,0.0,0.0,"Hilfer, Leandro Rey",0.37,1.0,3.0,0.0,26.0,5.0,0.29,3.0,4.0,0.0,12.0,2.0,7.0,7.0
+1270006803,BRA,2026-09-07,Vitoria,Gremio,1.0,0.0,"Sampaio, Savio Pereira",1.67,6.0,6.0,0.0,13.0,2.0,0.45,5.0,1.0,0.0,19.0,5.0,20.0,11.0
+1270642500,ARG,2026-09-06,Racing Club,Atlético Tucumán,1.0,2.0,"Echavarria, Pablo",1.48,4.0,3.0,0.0,8.0,2.0,2.33,6.0,3.0,0.0,12.0,1.0,19.0,12.0
+1270643351,ARG,2026-09-06,River Plate,Independ. Rivadavia,3.0,1.0,"Ramirez, Nicolas",1.9,10.0,2.0,0.0,11.0,2.0,1.23,5.0,0.0,0.0,16.0,5.0,15.0,10.0
+1270640798,ARG,2026-09-06,Lanús,Defensa y Justicia,1.0,0.0,"Merlos, Andres",1.14,5.0,7.0,0.0,14.0,3.0,0.83,4.0,4.0,0.0,11.0,1.0,15.0,12.0
+1270637394,ARG,2026-09-06,Central Cordoba de Santiago,Independiente,0.0,1.0,"Gariano, Andres",1.36,5.0,11.0,0.0,11.0,0.0,1.78,5.0,3.0,0.0,9.0,1.0,30.0,15.0
+1270644202,ARG,2026-09-06,Rosario Central,Newell’s Old Boys,1.0,1.0,"Falcon Perez, Yael",0.42,2.0,10.0,0.0,20.0,4.0,0.5,2.0,2.0,0.0,21.0,6.0,12.0,5.0
+1270000846,BRA,2026-09-06,Corinthians,Chapecoense,1.0,2.0,"do Nascimento Magalhaes, Wagner",2.12,6.0,5.0,0.0,9.0,0.0,0.95,5.0,2.0,0.0,21.0,4.0,16.0,7.0
+1269999144,BRA,2026-09-06,Botafogo,Palmeiras,0.0,0.0,"Pereira de Lima, Rodrigo Jose",0.91,4.0,5.0,0.0,15.0,3.0,1.16,5.0,9.0,1.0,12.0,2.0,15.0,17.0
+1270005101,BRA,2026-09-06,Remo,Flamengo,0.0,1.0,"Casagrande, Lucas",0.44,1.0,7.0,1.0,9.0,2.0,2.1,5.0,9.0,0.0,13.0,2.0,7.0,21.0
+1270004250,BRA,2026-09-06,Internacional,Santos,2.0,3.0,"Gomes Stefano, Alex",1.43,6.0,7.0,1.0,18.0,4.0,1.25,3.0,2.0,0.0,15.0,4.0,15.0,5.0
+1270002548,BRA,2026-09-06,Cruzeiro,Athletico Paranaense,3.0,1.0,"Muniz Dos Santos, Daiane Caroline",3.07,6.0,7.0,0.0,9.0,2.0,1.29,7.0,2.0,0.0,14.0,2.0,20.0,17.0
+1270001697,BRA,2026-09-06,Coritiba,Mirassol,1.0,2.0,"Policarpo Bento, Andre Luis Skettino",1.88,6.0,5.0,0.0,14.0,2.0,2.19,7.0,7.0,0.0,10.0,4.0,17.0,20.0
+1270646755,ARG,2026-09-05,Vélez Sarsfield,Estudiantes de La Plata,1.0,0.0,"Dovalo, Pablo",1.51,3.0,5.0,0.0,16.0,2.0,0.39,2.0,1.0,0.0,19.0,5.0,11.0,6.0
+1270645053,ARG,2026-09-05,San Lorenzo de Almagro,Talleres Córdoba,1.0,0.0,"Echenique, Fernando",1.75,4.0,6.0,0.0,12.0,2.0,1.14,6.0,4.0,1.0,15.0,2.0,19.0,15.0
+1270639947,ARG,2026-09-05,Gimnasia M.,Boca Juniors,2.0,2.0,"Herrera, Dario",1.8,7.0,5.0,0.0,6.0,1.0,1.76,6.0,6.0,0.0,8.0,4.0,17.0,12.0
+1270639096,ARG,2026-09-05,Gimnasia La Plata,Tigre,2.0,1.0,"Zamora, Daniel",2.76,7.0,5.0,0.0,15.0,3.0,1.23,3.0,1.0,0.0,14.0,4.0,14.0,12.0
+1270634841,ARG,2026-09-05,Aldosivi,Banfield,3.0,1.0,"Martinez, Sebastian Nicolas",1.04,9.0,8.0,0.0,18.0,4.0,1.6,3.0,4.0,0.0,13.0,4.0,21.0,13.0
+1270003399,BRA,2026-09-05,Fluminense,Vasco DA Gama,1.0,0.0,"de Oliveira Lacerda, Davi",1.68,4.0,6.0,0.0,11.0,4.0,0.69,4.0,6.0,0.0,20.0,4.0,7.0,14.0
+1270005952,BRA,2026-09-05,São Paulo FC,Atletico-MG,2.0,0.0,"da Silva Machado, Braulio",1.99,5.0,16.0,0.0,19.0,1.0,0.66,0.0,2.0,0.0,12.0,1.0,23.0,4.0
+1269999995,BRA,2026-09-05,RB Bragantino,Bahia,2.0,3.0,"Lima Barbosa, Maguielson",1.65,10.0,10.0,0.0,11.0,2.0,2.36,5.0,8.0,0.0,17.0,2.0,24.0,11.0
+1270641649,ARG,2026-09-04,Platense,Deportivo Riestra,1.0,1.0,"Caranza, Alvaro",0.63,3.0,3.0,0.0,7.0,1.0,0.32,4.0,3.0,0.0,21.0,4.0,10.0,6.0
+1270636543,ARG,2026-09-04,Belgrano Cordoba,Huracan,1.0,1.0,,3.59,8.0,6.0,0.0,10.0,2.0,0.96,3.0,3.0,0.0,9.0,2.0,21.0,7.0
+1270638245,ARG,2026-09-04,Estudiantes de Rio Cuarto,Sarmiento de Junín,0.0,2.0,"Ferreyra, Brian",0.93,3.0,14.0,0.0,9.0,2.0,1.36,4.0,1.0,0.0,6.0,0.0,18.0,12.0
+1269816179,BRA,2026-09-02,Flamengo,Mirassol,2.0,0.0,"Daronco, Anderson",1.75,4.0,9.0,0.0,8.0,0.0,0.49,2.0,7.0,0.0,11.0,2.0,14.0,8.0
+1270633139,ARG,2026-08-31,Tigre,Barracas Central,0.0,0.0,"Tello Figueroa, Facundo",0.27,1.0,3.0,0.0,11.0,1.0,0.61,2.0,5.0,0.0,13.0,3.0,6.0,14.0
+1270630586,ARG,2026-08-31,Instituto Cordoba,San Lorenzo de Almagro,1.0,0.0,"Gariano, Andres",1.59,3.0,11.0,0.0,8.0,2.0,0.28,1.0,1.0,0.0,11.0,5.0,19.0,5.0
+1270627182,ARG,2026-08-31,Estudiantes de La Plata,Newell’s Old Boys,0.0,0.0,"Pafundi, Juan",2.03,9.0,6.0,0.0,10.0,1.0,1.07,2.0,0.0,0.0,15.0,1.0,24.0,9.0
+1270625480,ARG,2026-08-31,Defensa y Justicia,Platense,1.0,0.0,"Loustau, Juan Pablo",1.08,3.0,6.0,0.0,11.0,3.0,0.53,3.0,7.0,1.0,15.0,3.0,10.0,13.0
+1269996591,BRA,2026-08-31,Remo,Coritiba,2.0,3.0,"Muniz Dos Santos, Daiane Caroline",3.27,7.0,9.0,0.0,11.0,3.0,2.08,5.0,4.0,0.0,10.0,1.0,34.0,11.0
+1270629735,ARG,2026-08-30,Independ. Rivadavia,Racing Club,3.0,1.0,"Caranza, Alvaro",3.1,9.0,3.0,0.0,15.0,3.0,0.77,4.0,5.0,0.0,12.0,2.0,19.0,11.0
+1270628884,ARG,2026-08-30,Independiente,Gimnasia M.,0.0,3.0,"Zunino, Sebastian",0.89,4.0,7.0,0.0,7.0,1.0,0.65,4.0,4.0,0.0,15.0,1.0,11.0,11.0
+1270622076,ARG,2026-08-30,Argentinos Juniors,Aldosivi,2.0,1.0,"Lobo Medina, Luis",2.0,7.0,14.0,0.0,7.0,1.0,0.95,2.0,2.0,0.0,14.0,4.0,24.0,7.0
+1270623778,ARG,2026-08-30,Banfield,River Plate,2.0,3.0,"Hilfer, Leandro Rey",1.17,5.0,4.0,0.0,9.0,1.0,3.42,8.0,3.0,0.0,13.0,0.0,14.0,19.0
+1269992336,BRA,2026-08-30,Bahia,Internacional,3.0,2.0,"Zanovelli da Silva, Paulo Cesar",2.39,6.0,3.0,0.0,10.0,4.0,1.68,3.0,3.0,0.0,17.0,2.0,13.0,12.0
+1269995740,BRA,2026-08-30,Mirassol,Palmeiras,1.0,1.0,"Gobi, Joao Vitor",0.95,5.0,3.0,0.0,15.0,2.0,1.54,3.0,4.0,1.0,11.0,1.0,11.0,14.0
+1269994889,BRA,2026-08-30,Gremio,Chapecoense,3.0,1.0,"Pereira de Lima, Rodrigo Jose",0.77,5.0,5.0,0.0,11.0,3.0,2.46,9.0,7.0,0.0,10.0,2.0,12.0,32.0
+1269994038,BRA,2026-08-30,Flamengo,Botafogo,3.0,0.0,"Gomes Stefano, Alex",1.88,6.0,5.0,0.0,8.0,0.0,0.72,4.0,3.0,0.0,9.0,2.0,18.0,14.0
+1269993187,BRA,2026-08-30,Corinthians,Santos,0.0,1.0,"Pereira Sampaio, Wilton",0.76,2.0,8.0,0.0,9.0,4.0,1.37,4.0,1.0,0.0,16.0,3.0,18.0,8.0
+1269990634,BRA,2026-08-30,Athletico Paranaense,Fluminense,3.0,3.0,"Fernandes de Lima, Felipe",1.92,8.0,8.0,0.0,15.0,2.0,0.56,6.0,3.0,0.0,12.0,2.0,17.0,12.0
+1270632288,ARG,2026-08-29,Talleres Córdoba,Central Cordoba de Santiago,0.0,0.0,"Ramirez, Nicolas",0.98,5.0,6.0,0.0,9.0,2.0,1.2,4.0,6.0,0.0,11.0,1.0,24.0,16.0
+1270622927,ARG,2026-08-29,Atlético Tucumán,Belgrano Cordoba,0.0,0.0,"Martinez, Sebastian Nicolas",0.62,2.0,7.0,0.0,11.0,1.0,0.53,3.0,3.0,0.0,8.0,3.0,17.0,10.0
+1270628033,ARG,2026-08-29,Huracan,Estudiantes de Rio Cuarto,1.0,1.0,"Falcon Perez, Yael",1.58,2.0,8.0,0.0,12.0,2.0,0.95,1.0,2.0,0.0,17.0,4.0,18.0,5.0
+1270631437,ARG,2026-08-29,Rosario Central,Gimnasia La Plata,1.0,2.0,"Herrera, Dario",0.58,7.0,10.0,0.0,13.0,2.0,0.38,3.0,3.0,0.0,12.0,3.0,14.0,11.0
+1270626331,ARG,2026-08-29,Deportivo Riestra,Vélez Sarsfield,1.0,1.0,"Arasa, Nazareno",0.63,3.0,2.0,0.0,14.0,2.0,0.55,5.0,6.0,0.0,9.0,1.0,7.0,13.0
+1269998293,BRA,2026-08-29,Vasco DA Gama,Cruzeiro,3.0,1.0,"Mendes de Salles Nascimento Filho, Fernando Antonio",3.24,9.0,11.0,0.0,15.0,2.0,0.64,6.0,3.0,0.0,12.0,1.0,22.0,11.0
+1408048364,MEX,2026-12-10,Cruz Azul,Guadalajara Chivas,2.0,1.0,,1.76,8.0,8.0,0.0,12.0,1.0,0.82,3.0,2.0,1.0,13.0,4.0,21.0,6.0
+1407537764,COL,2026-12-09,Santa Fe,Independiente Medellin,2.0,0.0,"Ortega Jaimes, Carlos Arturo",2.08,6.0,9.0,0.0,24.0,4.0,0.8,4.0,3.0,0.0,7.0,1.0,14.0,9.0
+1407536913,COL,2026-12-09,Atlético Nacional,Once Caldas,2.0,2.0,"Ulloa Angulo, Diego",1.95,10.0,9.0,0.0,11.0,1.0,0.47,3.0,3.0,0.0,6.0,3.0,30.0,6.0
+1407089287,MEX,2026-12-04,Monterrey,Guadalajara Chivas,0.0,0.0,"Ramos Palazuelos, Cesar",0.95,5.0,6.0,0.0,14.0,3.0,1.41,5.0,5.0,0.0,13.0,2.0,17.0,17.0
+1407090138,MEX,2026-12-02,Toluca,Cruz Azul,2.0,1.0,"Caceres Hernandez, Victor Alfonso",1.44,6.0,3.0,0.0,24.0,5.0,2.2,2.0,1.0,0.0,11.0,3.0,16.0,20.0
+1405434092,MEX,2026-11-30,Cruz Azul,León FC,2.0,2.0,"Escobedo Gonzalez, Adonai",1.02,4.0,8.0,0.0,7.0,1.0,1.09,5.0,3.0,1.0,15.0,1.0,17.0,13.0
+1405434943,MEX,2026-11-29,Guadalajara Chivas,Pachuca,4.0,1.0,"Huitron, Daniel Quintero",1.35,6.0,3.0,0.0,11.0,5.0,2.35,6.0,6.0,0.0,13.0,2.0,13.0,14.0
+1405433241,MEX,2026-11-29,Club América,Monterrey,0.0,2.0,"Santander Aguirre, Luis Enrique",0.88,4.0,4.0,0.0,12.0,2.0,3.26,6.0,7.0,0.0,11.0,2.0,15.0,17.0
+1405432390,MEX,2026-11-28,Atlas,Toluca,2.0,2.0,,2.08,9.0,10.0,0.0,17.0,1.0,2.07,8.0,10.0,0.0,8.0,2.0,21.0,18.0
+1405428986,MEX,2026-11-27,León FC,Cruz Azul,0.0,4.0,"Ramos Palazuelos, Cesar",1.19,1.0,5.0,0.0,11.0,1.0,1.38,9.0,4.0,0.0,13.0,2.0,17.0,16.0
+1405430688,MEX,2026-11-26,Pachuca,Guadalajara Chivas,2.0,1.0,"Hernandez Gomez, Fernando",0.75,6.0,6.0,1.0,18.0,3.0,0.42,2.0,1.0,0.0,13.0,4.0,15.0,7.0
+1405429837,MEX,2026-11-26,Monterrey,Club América,0.0,0.0,"Caceres Hernandez, Victor Alfonso",0.51,1.0,3.0,1.0,5.0,0.0,1.37,8.0,12.0,0.0,21.0,6.0,8.0,19.0
+1405431539,MEX,2026-11-25,Toluca,Atlas,2.0,0.0,,2.03,6.0,7.0,0.0,7.0,2.0,0.8,5.0,5.0,0.0,7.0,1.0,19.0,11.0
+1319940930,MEX,2026-11-22,Querétaro,Necaxa,2.0,2.0,"Perez Villalobos, Salvador",0.75,4.0,5.0,0.0,9.0,2.0,1.51,4.0,6.0,0.0,9.0,0.0,8.0,13.0
+1319940079,MEX,2026-11-22,Guadalajara Chivas,Cruz Azul,1.0,0.0,"Huitron, Daniel Quintero",0.97,8.0,3.0,0.0,6.0,1.0,1.64,3.0,5.0,0.0,16.0,4.0,12.0,15.0
+1319939228,MEX,2026-11-22,Tigres UANL,Club América,1.0,0.0,"Pacheco Larios, Guillermo",0.74,4.0,7.0,0.0,10.0,2.0,0.36,4.0,5.0,0.0,16.0,4.0,14.0,10.0
+1319938377,MEX,2026-11-21,U.N.A.M. - Pumas,Monterrey,0.0,2.0,"Hernandez Gomez, Fernando",1.71,4.0,6.0,1.0,21.0,2.0,0.75,6.0,2.0,1.0,11.0,1.0,11.0,11.0
+1319937526,MEX,2026-11-21,Santos Laguna,León FC,1.0,2.0,"Santander Aguirre, Luis Enrique",0.46,2.0,4.0,1.0,15.0,0.0,1.41,5.0,5.0,0.0,12.0,2.0,6.0,20.0
+1319936675,MEX,2026-11-21,Pachuca,Toluca,2.0,0.0,,2.22,6.0,5.0,0.0,10.0,3.0,0.61,3.0,2.0,1.0,9.0,2.0,20.0,9.0
+1319934122,MEX,2026-11-21,Club Tijuana,Atlante FC,1.0,0.0,,2.39,7.0,5.0,0.0,12.0,3.0,0.47,3.0,9.0,0.0,18.0,4.0,16.0,10.0
+1319935824,MEX,2026-11-21,FC Juarez,Atlas,3.0,3.0,"Escobedo Gonzalez, Adonai",3.74,7.0,9.0,0.0,12.0,2.0,1.14,10.0,9.0,0.0,13.0,1.0,16.0,18.0
+1319934973,MEX,2026-11-20,Puebla,Atletico San Luis,1.0,1.0,"Hernandez Andrade, Karen",1.08,2.0,2.0,0.0,19.0,1.0,1.46,8.0,7.0,0.0,4.0,1.0,10.0,19.0
+1319860085,MEX,2026-11-14,Querétaro,Monterrey,0.0,1.0,"Santander Aguirre, Luis Enrique",0.56,2.0,4.0,2.0,19.0,4.0,1.73,5.0,6.0,0.0,14.0,2.0,12.0,16.0
+1319933271,MEX,2026-11-08,León FC,Guadalajara Chivas,1.0,1.0,,0.35,5.0,2.0,1.0,10.0,2.0,1.62,6.0,6.0,0.0,10.0,1.0,8.0,18.0
+1319932420,MEX,2026-11-08,Querétaro,Puebla,0.0,2.0,"García, Katia",1.41,5.0,9.0,0.0,11.0,3.0,1.27,3.0,0.0,0.0,12.0,3.0,21.0,9.0
+1319931569,MEX,2026-11-08,U.N.A.M. - Pumas,Club América,2.0,2.0,"Ramos Palazuelos, Cesar",1.57,3.0,4.0,0.0,18.0,6.0,1.83,2.0,2.0,0.0,14.0,3.0,16.0,12.0
+1319930718,MEX,2026-11-07,Toluca,Monterrey,4.0,0.0,"Huitron, Daniel Quintero",1.04,7.0,6.0,0.0,9.0,1.0,0.37,2.0,6.0,1.0,12.0,5.0,10.0,7.0
+1319929867,MEX,2026-11-07,Tigres UANL,Cruz Azul,2.0,3.0,"Lopez Penuelas, Ismael Rosario",1.7,8.0,10.0,0.0,13.0,3.0,2.15,7.0,4.0,0.0,13.0,4.0,19.0,18.0
+1319929016,MEX,2026-11-07,Atlas,Pachuca,1.0,4.0,"Hernandez Gomez, Fernando",1.18,6.0,7.0,1.0,12.0,3.0,1.85,8.0,5.0,0.0,15.0,1.0,11.0,15.0
+1319928165,MEX,2026-11-07,Atlante FC,Santos Laguna,0.0,2.0,"Ortiz Nava, Marco Antonio",1.65,5.0,3.0,1.0,13.0,0.0,0.69,3.0,6.0,0.0,10.0,2.0,18.0,12.0
+1319927314,MEX,2026-11-06,Necaxa,Club Tijuana,1.0,0.0,"Escobedo Gonzalez, Adonai",1.24,5.0,5.0,0.0,7.0,1.0,1.69,3.0,6.0,0.0,8.0,2.0,17.0,18.0
+1319926463,MEX,2026-11-06,Atletico San Luis,FC Juarez,0.0,1.0,"Caceres Hernandez, Victor Alfonso",0.97,8.0,8.0,0.0,9.0,2.0,1.46,4.0,3.0,0.0,22.0,3.0,18.0,15.0
+1319925612,MEX,2026-11-01,Cruz Azul,León FC,2.0,1.0,"Lopez Valle, Jesus Rafael",1.48,5.0,4.0,0.0,16.0,4.0,2.14,4.0,6.0,0.0,11.0,5.0,15.0,16.0
+1319924761,MEX,2026-11-01,Santos Laguna,Necaxa,1.0,0.0,"Huitron, Daniel Quintero",0.72,3.0,12.0,0.0,11.0,1.0,2.51,8.0,6.0,0.0,16.0,3.0,6.0,21.0
+1319923910,MEX,2026-11-01,Club América,Toluca,2.0,2.0,"Santander Aguirre, Luis Enrique",2.0,5.0,6.0,1.0,14.0,3.0,1.87,7.0,5.0,1.0,14.0,2.0,15.0,17.0
+1319922208,MEX,2026-10-31,Guadalajara Chivas,Atlante FC,4.0,2.0,"Escobedo Gonzalez, Adonai",1.56,7.0,6.0,0.0,6.0,0.0,1.55,4.0,4.0,0.0,10.0,1.0,15.0,8.0
+1319923059,MEX,2026-10-31,Monterrey,Club Tijuana,3.0,3.0,"Camacho Peregrina, Jorge Abraham",2.53,7.0,9.0,0.0,6.0,3.0,0.72,3.0,2.0,0.0,12.0,2.0,19.0,5.0
+1319921357,MEX,2026-10-31,Pachuca,Tigres UANL,3.0,0.0,"Caceres Hernandez, Victor Alfonso",2.7,7.0,4.0,0.0,17.0,2.0,0.43,2.0,4.0,1.0,6.0,1.0,21.0,10.0
+1319920506,MEX,2026-10-31,Puebla,U.N.A.M. - Pumas,1.0,2.0,"Mejia Garcia, Oscar",1.32,6.0,7.0,0.0,11.0,0.0,2.85,5.0,3.0,0.0,5.0,2.0,17.0,13.0
+1319919655,MEX,2026-10-30,FC Juarez,Querétaro,3.0,1.0,"Ortiz Nava, Marco Antonio",1.42,5.0,2.0,0.0,7.0,1.0,2.69,6.0,10.0,0.0,14.0,2.0,15.0,27.0
+1319918804,MEX,2026-10-30,Atletico San Luis,Atlas,0.0,1.0,"García, Katia",0.97,4.0,7.0,0.0,7.0,1.0,0.72,1.0,4.0,0.0,23.0,4.0,22.0,8.0
+1319860936,MEX,2026-10-29,Club América,Club Tijuana,1.0,1.0,"Hernandez Gomez, Fernando",1.53,8.0,9.0,0.0,12.0,2.0,0.4,2.0,2.0,1.0,12.0,4.0,28.0,6.0
+1319917953,MEX,2026-10-26,Club Tijuana,Santos Laguna,4.0,1.0,,3.22,7.0,3.0,0.0,15.0,2.0,0.54,3.0,4.0,0.0,8.0,4.0,15.0,12.0
+1319916251,MEX,2026-10-25,Club América,Pachuca,1.0,2.0,,2.74,8.0,6.0,0.0,17.0,2.0,0.56,4.0,5.0,0.0,16.0,2.0,21.0,16.0
+1319917102,MEX,2026-10-25,Querétaro,Cruz Azul,1.0,3.0,"Ramos Palazuelos, Cesar",1.18,4.0,8.0,0.0,12.0,1.0,1.67,7.0,6.0,0.0,8.0,1.0,10.0,14.0
+1319915400,MEX,2026-10-25,Atlas,Puebla,4.0,3.0,"Quirarte Contreras, Abraham de Jesus",1.3,6.0,7.0,0.0,9.0,0.0,1.05,4.0,3.0,1.0,13.0,2.0,16.0,12.0
+1319914549,MEX,2026-10-25,U.N.A.M. - Pumas,Tigres UANL,1.0,1.0,"Camacho Peregrina, Jorge Abraham",2.23,3.0,6.0,0.0,17.0,3.0,0.83,8.0,2.0,0.0,11.0,3.0,16.0,14.0
+1319913698,MEX,2026-10-24,Monterrey,Guadalajara Chivas,0.0,1.0,,1.81,5.0,8.0,1.0,16.0,2.0,1.26,7.0,3.0,0.0,9.0,0.0,11.0,11.0
+1319912847,MEX,2026-10-24,León FC,Toluca,1.0,1.0,,1.5,7.0,3.0,0.0,17.0,3.0,1.41,5.0,6.0,0.0,14.0,3.0,16.0,14.0
+1319911996,MEX,2026-10-24,Atlante FC,Atletico San Luis,0.0,1.0,"Lopez Penuelas, Ismael Rosario",2.1,9.0,7.0,0.0,19.0,3.0,0.57,4.0,2.0,0.0,9.0,1.0,21.0,7.0
+1319911145,MEX,2026-10-23,Necaxa,FC Juarez,1.0,1.0,"Astorga, Martin Molina",2.14,7.0,7.0,0.0,9.0,2.0,1.79,5.0,5.0,0.0,7.0,2.0,16.0,24.0
+1319910294,MEX,2026-10-22,Santos Laguna,U.N.A.M. - Pumas,2.0,0.0,"Pacheco Larios, Guillermo",1.8,2.0,8.0,0.0,15.0,3.0,0.16,1.0,3.0,1.0,9.0,1.0,9.0,5.0
+1319909443,MEX,2026-10-22,Pachuca,Cruz Azul,1.0,2.0,"Huitron, Daniel Quintero",1.12,5.0,0.0,0.0,20.0,5.0,1.84,5.0,8.0,0.0,11.0,3.0,14.0,11.0
+1319908592,MEX,2026-10-21,Toluca,Club Tijuana,2.0,2.0,"Vizcarra Armenta, Joaquin Alberto",2.16,6.0,17.0,0.0,12.0,0.0,1.38,4.0,5.0,0.0,9.0,0.0,32.0,12.0
+1319907741,MEX,2026-10-21,Puebla,Monterrey,1.0,4.0,"Lopez Penuelas, Ismael Rosario",1.14,4.0,2.0,0.0,5.0,0.0,1.44,6.0,8.0,0.0,5.0,2.0,12.0,14.0
+1319906890,MEX,2026-10-21,Atlas,Club América,2.0,5.0,"Ramos Palazuelos, Cesar",2.44,6.0,9.0,0.0,8.0,2.0,2.4,6.0,4.0,0.0,14.0,1.0,23.0,14.0
+1319906039,MEX,2026-10-21,Tigres UANL,León FC,0.0,2.0,,1.89,6.0,16.0,0.0,5.0,0.0,2.25,5.0,4.0,0.0,18.0,1.0,20.0,12.0
+1319904337,MEX,2026-10-20,FC Juarez,Atlante FC,0.0,1.0,"García, Katia",0.39,1.0,8.0,0.0,18.0,3.0,0.75,3.0,9.0,0.0,22.0,3.0,7.0,10.0
+1319903486,MEX,2026-10-20,Atletico San Luis,Querétaro,2.0,1.0,"Escobedo Gonzalez, Adonai",1.38,4.0,5.0,0.0,9.0,0.0,1.01,4.0,2.0,0.0,7.0,0.0,12.0,9.0
+1319905188,MEX,2026-10-20,Guadalajara Chivas,Necaxa,1.0,0.0,"Reynoso Arce, Vicente Jassiel",0.69,3.0,9.0,0.0,14.0,0.0,0.53,4.0,5.0,0.0,17.0,1.0,10.0,11.0
+1319902635,MEX,2026-10-18,Monterrey,Pachuca,2.0,1.0,"Ramos Palazuelos, Cesar",1.75,4.0,3.0,0.0,8.0,3.0,0.9,3.0,8.0,0.0,16.0,3.0,10.0,11.0
+1319901784,MEX,2026-10-18,Cruz Azul,FC Juarez,5.0,0.0,"Perez Villalobos, Salvador",2.69,9.0,2.0,0.0,10.0,1.0,1.14,4.0,8.0,0.0,13.0,4.0,15.0,10.0
+1319900933,MEX,2026-10-17,Toluca,Atletico San Luis,1.0,1.0,"Ortiz Nava, Marco Antonio",,6.0,15.0,0.0,9.0,0.0,,4.0,2.0,0.0,7.0,0.0,10.0,12.0
+1319900082,MEX,2026-10-17,León FC,Club América,3.0,5.0,"Lopez Penuelas, Ismael Rosario",1.56,7.0,7.0,0.0,11.0,4.0,2.13,10.0,2.0,0.0,25.0,4.0,13.0,15.0
+1319898380,MEX,2026-10-17,Guadalajara Chivas,Tigres UANL,1.0,1.0,"Hernandez Gomez, Fernando",1.61,6.0,10.0,0.0,15.0,2.0,0.42,3.0,6.0,1.0,11.0,0.0,30.0,7.0
+1319899231,MEX,2026-10-17,Santos Laguna,Querétaro,5.0,0.0,"Terrazas Chavez, Mario",4.08,5.0,3.0,0.0,12.0,2.0,1.52,2.0,1.0,1.0,9.0,2.0,14.0,16.0
+1319896678,MEX,2026-10-17,Club Tijuana,Puebla,0.0,0.0,"Huitron, Daniel Quintero",1.18,6.0,12.0,0.0,6.0,2.0,0.4,3.0,3.0,0.0,10.0,2.0,23.0,7.0
+1319897529,MEX,2026-10-17,Atlante FC,U.N.A.M. - Pumas,1.0,2.0,,0.96,5.0,10.0,0.0,15.0,2.0,1.15,3.0,0.0,0.0,11.0,1.0,16.0,6.0
+1319895827,MEX,2026-10-16,Necaxa,Atlas,0.0,2.0,"Caceres Hernandez, Victor Alfonso",1.81,3.0,10.0,0.0,14.0,1.0,2.18,5.0,6.0,1.0,12.0,1.0,20.0,14.0
+1319894976,MEX,2026-10-11,U.N.A.M. - Pumas,Cruz Azul,3.0,3.0,"Lopez Penuelas, Ismael Rosario",1.33,5.0,4.0,1.0,5.0,1.0,2.87,6.0,6.0,0.0,11.0,1.0,9.0,30.0
+1319894125,MEX,2026-10-11,Pachuca,Necaxa,3.0,3.0,"Quintero Hernandez, Maximiliano",1.11,6.0,5.0,0.0,15.0,4.0,3.24,7.0,3.0,0.0,16.0,4.0,18.0,16.0
+1319893274,MEX,2026-10-11,Atletico San Luis,Santos Laguna,1.0,2.0,"Hernandez Gomez, Fernando",0.7,3.0,6.0,0.0,9.0,0.0,2.47,8.0,3.0,0.0,13.0,1.0,16.0,17.0
+1319892423,MEX,2026-10-11,Club América,Monterrey,1.0,1.0,"Mejia Garcia, Oscar",1.25,8.0,6.0,1.0,12.0,1.0,0.38,2.0,5.0,0.0,15.0,1.0,14.0,7.0
+1319891572,MEX,2026-10-10,Atlas,Guadalajara Chivas,1.0,1.0,"Ortiz Nava, Marco Antonio",1.66,3.0,7.0,0.0,15.0,3.0,2.06,5.0,7.0,1.0,19.0,4.0,6.0,12.0
+1319890721,MEX,2026-10-10,FC Juarez,Club Tijuana,1.0,1.0,"Lopez Valle, Jesus Rafael",1.34,6.0,9.0,1.0,17.0,5.0,1.24,4.0,6.0,0.0,10.0,4.0,9.0,13.0
+1319889019,MEX,2026-10-10,Querétaro,Atlante FC,2.0,0.0,"Vizcarra Armenta, Joaquin Alberto",1.59,3.0,6.0,0.0,9.0,1.0,0.77,9.0,8.0,0.0,14.0,3.0,11.0,17.0
+1319889870,MEX,2026-10-10,Tigres UANL,Toluca,3.0,2.0,"Huitron, Daniel Quintero",1.72,13.0,5.0,0.0,13.0,1.0,1.18,8.0,6.0,0.0,20.0,4.0,20.0,17.0
+1319888168,MEX,2026-10-09,Puebla,León FC,1.0,1.0,"Camacho Peregrina, Jorge Abraham",0.63,6.0,6.0,0.0,6.0,1.0,1.81,3.0,6.0,1.0,10.0,1.0,18.0,11.0
+1319887317,MEX,2026-09-28,Necaxa,Club América,2.0,4.0,"Pacheco Larios, Guillermo",2.69,6.0,3.0,0.0,16.0,3.0,3.98,10.0,5.0,0.0,6.0,2.0,15.0,21.0
+1319886466,MEX,2026-09-27,León FC,FC Juarez,2.0,1.0,"Peinado Aguirre, Yonatan",0.74,3.0,1.0,0.0,14.0,2.0,1.31,1.0,4.0,0.0,14.0,2.0,7.0,9.0
+1319885615,MEX,2026-09-27,U.N.A.M. - Pumas,Atletico San Luis,2.0,3.0,"Caceres Hernandez, Victor Alfonso",1.4,6.0,11.0,0.0,12.0,1.0,2.35,7.0,2.0,0.0,10.0,2.0,15.0,11.0
+1319883913,MEX,2026-09-27,Tigres UANL,Puebla,1.0,0.0,"Reynoso Arce, Vicente Jassiel",1.85,4.0,5.0,0.0,7.0,0.0,0.42,1.0,0.0,0.0,9.0,1.0,12.0,10.0
+1319883062,MEX,2026-09-27,Santos Laguna,Pachuca,1.0,0.0,"Escobedo Gonzalez, Adonai",,9.0,10.0,0.0,12.0,2.0,,0.0,5.0,0.0,14.0,3.0,17.0,11.0
+1319882211,MEX,2026-09-26,Guadalajara Chivas,Querétaro,0.0,2.0,"Perez Villalobos, Salvador",1.34,5.0,13.0,1.0,7.0,0.0,2.01,6.0,6.0,0.0,7.0,2.0,26.0,13.0
+1319884764,MEX,2026-09-26,Cruz Azul,Toluca,3.0,3.0,"García, Katia",1.55,7.0,4.0,0.0,14.0,4.0,1.95,7.0,5.0,0.0,16.0,1.0,17.0,18.0
+1319881360,MEX,2026-09-26,Club Tijuana,Atlas,2.0,3.0,"Santander Aguirre, Luis Enrique",2.62,5.0,5.0,0.0,10.0,2.0,2.54,7.0,11.0,0.0,13.0,2.0,10.0,22.0
+1319880509,MEX,2026-09-25,Atlante FC,Monterrey,4.0,2.0,"Terrazas Chavez, Mario",1.86,7.0,2.0,0.0,8.0,2.0,1.1,7.0,6.0,0.0,10.0,2.0,14.0,17.0
+1319879658,MEX,2026-09-20,Querétaro,León FC,1.0,1.0,"Lopez Penuelas, Ismael Rosario",1.82,4.0,8.0,0.0,15.0,4.0,1.72,7.0,1.0,0.0,11.0,3.0,19.0,14.0
+1319878807,MEX,2026-09-20,Toluca,Santos Laguna,2.0,3.0,"Garcia Rodriguez, Luis Alfredo",3.45,9.0,6.0,1.0,9.0,1.0,1.86,6.0,7.0,0.0,13.0,1.0,24.0,22.0
+1319877956,MEX,2026-09-20,Pachuca,Club Tijuana,2.0,2.0,"Camacho Peregrina, Jorge Abraham",2.69,11.0,10.0,0.0,16.0,1.0,1.76,5.0,0.0,0.0,6.0,3.0,29.0,8.0
+1319877105,MEX,2026-09-20,Club América,Guadalajara Chivas,2.0,2.0,"Caceres Hernandez, Victor Alfonso",1.04,4.0,4.0,0.0,16.0,1.0,0.86,5.0,6.0,0.0,14.0,3.0,17.0,9.0
+1319876254,MEX,2026-09-19,Monterrey,Cruz Azul,1.0,0.0,"Lopez Valle, Jesus Rafael",0.82,5.0,6.0,0.0,13.0,1.0,1.28,4.0,4.0,0.0,14.0,2.0,17.0,13.0
+1319875403,MEX,2026-09-19,Atletico San Luis,Necaxa,3.0,1.0,"García, Katia",1.72,5.0,2.0,0.0,13.0,1.0,0.64,3.0,5.0,0.0,11.0,1.0,12.0,10.0
+1319874552,MEX,2026-09-19,Atlas,U.N.A.M. - Pumas,1.0,1.0,,,4.0,8.0,0.0,7.0,0.0,,3.0,6.0,1.0,8.0,0.0,20.0,10.0
+1319873701,MEX,2026-09-19,FC Juarez,Tigres UANL,2.0,0.0,"Ortiz Nava, Marco Antonio",1.84,5.0,2.0,0.0,10.0,1.0,1.67,5.0,9.0,0.0,13.0,1.0,14.0,13.0
+1319872850,MEX,2026-09-18,Puebla,Atlante FC,1.0,1.0,"Barba, Aldo Ballesteros",0.45,4.0,6.0,0.0,6.0,1.0,1.18,5.0,11.0,0.0,10.0,0.0,12.0,21.0
+1319857532,MEX,2026-09-15,Puebla,Toluca,0.0,1.0,"Escobedo Gonzalez, Adonai",0.56,2.0,6.0,0.0,7.0,1.0,1.95,3.0,5.0,0.0,14.0,1.0,14.0,11.0
+1319867744,MEX,2026-09-14,León FC,Atletico San Luis,2.0,0.0,"Huitron, Daniel Quintero",1.53,9.0,6.0,0.0,11.0,1.0,1.42,2.0,2.0,0.0,8.0,2.0,23.0,13.0
+1319870297,MEX,2026-09-13,Guadalajara Chivas,U.N.A.M. - Pumas,3.0,0.0,,0.86,5.0,6.0,0.0,11.0,1.0,0.5,5.0,4.0,0.0,12.0,2.0,8.0,15.0
+1319871148,MEX,2026-09-13,Santos Laguna,FC Juarez,2.0,1.0,"Pacheco Larios, Guillermo",3.31,10.0,12.0,0.0,13.0,4.0,1.63,5.0,6.0,0.0,14.0,4.0,25.0,12.0
+1319868595,MEX,2026-09-13,Cruz Azul,Club América,4.0,3.0,"Santander Aguirre, Luis Enrique",2.17,10.0,6.0,0.0,10.0,5.0,2.01,10.0,9.0,0.0,9.0,2.0,16.0,28.0
+1319871999,MEX,2026-09-12,Monterrey,Tigres UANL,0.0,0.0,,1.1,6.0,6.0,1.0,15.0,3.0,0.14,3.0,0.0,1.0,16.0,3.0,18.0,5.0
+1319869446,MEX,2026-09-12,Toluca,Atlas,5.0,2.0,,2.12,6.0,6.0,0.0,11.0,1.0,0.94,2.0,7.0,0.0,13.0,3.0,14.0,10.0
+1319866042,MEX,2026-09-12,Club Tijuana,Querétaro,0.0,1.0,"Hernandez Gomez, Fernando",2.03,4.0,13.0,0.0,8.0,0.0,0.81,4.0,4.0,0.0,14.0,5.0,24.0,8.0
+1319866893,MEX,2026-09-12,Atlante FC,Pachuca,0.0,3.0,,1.3,5.0,5.0,0.0,7.0,2.0,1.16,8.0,5.0,0.0,14.0,4.0,32.0,21.0
+1319865191,MEX,2026-09-11,Necaxa,Puebla,0.0,1.0,,1.02,2.0,8.0,1.0,11.0,1.0,0.68,4.0,5.0,0.0,12.0,3.0,9.0,12.0
+1319863489,MEX,2026-09-11,U.N.A.M. - Pumas,León FC,3.0,1.0,,,5.0,8.0,,13.0,2.0,,3.0,2.0,,5.0,1.0,14.0,13.0
+1319864340,MEX,2026-09-06,Cruz Azul,Santos Laguna,1.0,0.0,"Quintero Hernandez, Maximiliano",1.87,8.0,9.0,0.0,8.0,0.0,0.39,1.0,5.0,0.0,9.0,1.0,25.0,11.0
+1319862638,MEX,2026-09-06,Atlas,Atlante FC,1.0,1.0,,1.18,3.0,3.0,0.0,19.0,2.0,1.93,2.0,1.0,0.0,16.0,3.0,16.0,8.0
+1319861787,MEX,2026-09-05,Tigres UANL,Necaxa,1.0,1.0,"Hernandez Andrade, Karen",1.77,6.0,6.0,0.0,13.0,3.0,3.36,4.0,3.0,0.0,10.0,2.0,21.0,17.0
+1319859234,MEX,2026-09-05,Atletico San Luis,Guadalajara Chivas,0.0,3.0,"Camacho Peregrina, Jorge Abraham",0.67,4.0,3.0,0.0,8.0,1.0,0.76,3.0,2.0,0.0,8.0,0.0,10.0,7.0
+1319858383,MEX,2026-09-05,FC Juarez,Pachuca,0.0,2.0,"García, Katia",0.63,1.0,1.0,0.0,17.0,6.0,0.93,4.0,3.0,0.0,20.0,4.0,10.0,14.0
+1319856681,MEX,2026-08-30,Monterrey,Atletico San Luis,1.0,3.0,"Santander Aguirre, Luis Enrique",2.0,8.0,14.0,0.0,10.0,1.0,1.19,4.0,1.0,0.0,10.0,2.0,26.0,9.0
+1319855830,MEX,2026-08-30,Toluca,FC Juarez,4.0,0.0,"Quirarte Contreras, Abraham de Jesus",3.19,9.0,5.0,0.0,11.0,1.0,0.16,2.0,3.0,0.0,8.0,1.0,26.0,6.0
+1319854979,MEX,2026-08-30,Santos Laguna,Tigres UANL,0.0,0.0,"Lopez Valle, Jesus Rafael",0.89,4.0,12.0,0.0,7.0,4.0,1.26,2.0,3.0,1.0,11.0,1.0,20.0,15.0
+1269997442,BRA,2026-08-29,São Paulo FC,RB Bragantino,2.0,1.0,"Daronco, Anderson",1.55,8.0,9.0,0.0,11.0,3.0,0.47,3.0,7.0,0.0,14.0,4.0,17.0,8.0
+1269991485,BRA,2026-08-29,Atletico-MG,Vitoria,2.0,1.0,"Alves Batista, Edina",1.46,8.0,4.0,0.0,12.0,2.0,0.64,3.0,5.0,0.0,13.0,1.0,18.0,14.0
+1319854128,MEX,2026-08-29,Club América,Puebla,2.0,0.0,"Perez Villalobos, Salvador",0.81,6.0,3.0,0.0,10.0,0.0,0.8,6.0,8.0,0.0,8.0,1.0,20.0,23.0
+1319853277,MEX,2026-08-29,Pachuca,Guadalajara Chivas,1.0,1.0,"Caceres Hernandez, Victor Alfonso",1.51,7.0,8.0,0.0,20.0,4.0,1.51,5.0,7.0,0.0,8.0,0.0,17.0,12.0
+1319852426,MEX,2026-08-29,Atlas,Querétaro,1.0,3.0,"Ortiz Nava, Marco Antonio",1.11,3.0,6.0,1.0,8.0,0.0,1.5,5.0,2.0,0.0,14.0,2.0,14.0,12.0
+1319851575,MEX,2026-08-29,Club Tijuana,U.N.A.M. - Pumas,2.0,0.0,"Ramos Palazuelos, Cesar",2.5,3.0,3.0,0.0,12.0,1.0,0.44,3.0,6.0,1.0,10.0,1.0,11.0,10.0
+1270624629,ARG,2026-08-28,Boca Juniors,Lanús,1.0,0.0,"Dovalo, Pablo",1.16,4.0,11.0,0.0,8.0,2.0,0.91,2.0,3.0,0.0,15.0,1.0,19.0,10.0
+1270633990,ARG,2026-08-28,Unión Santa Fe,Sarmiento de Junín,4.0,1.0,"Echavarria, Pablo",1.28,5.0,2.0,0.0,11.0,1.0,0.49,6.0,4.0,0.0,11.0,2.0,12.0,11.0
+1319850724,MEX,2026-08-28,Necaxa,Cruz Azul,1.0,3.0,"Lopez Penuelas, Ismael Rosario",0.44,4.0,7.0,0.0,15.0,5.0,1.91,8.0,7.0,0.0,14.0,2.0,13.0,22.0
+1319849873,MEX,2026-08-28,Atlante FC,León FC,1.0,1.0,"Astorga, Martin Molina",1.05,4.0,3.0,0.0,19.0,2.0,1.43,5.0,3.0,0.0,10.0,1.0,17.0,12.0
+1270620374,ARG,2026-08-24,Talleres Córdoba,Rosario Central,2.0,2.0,"Martinez, Sebastian Nicolas",1.67,3.0,1.0,0.0,15.0,3.0,2.64,11.0,10.0,0.0,14.0,6.0,6.0,25.0
+1270616119,ARG,2026-08-24,Lanús,Argentinos Juniors,1.0,1.0,"Zunino, Sebastian",1.5,8.0,5.0,0.0,8.0,1.0,0.58,4.0,2.0,0.0,7.0,0.0,14.0,14.0
+1270621225,ARG,2026-08-24,Tigre,Central Cordoba de Santiago,2.0,1.0,,2.4,2.0,4.0,0.0,12.0,3.0,1.45,2.0,5.0,0.0,13.0,2.0,15.0,12.0
+1269982124,BRA,2026-08-24,Botafogo,Athletico Paranaense,2.0,3.0,"Policarpo Bento, Andre Luis Skettino",2.89,8.0,13.0,0.0,12.0,2.0,0.83,6.0,2.0,0.0,9.0,1.0,33.0,7.0
+1270617821,ARG,2026-08-23,Racing Club,Boca Juniors,1.0,1.0,"Ramirez, Nicolas",1.28,5.0,5.0,0.0,11.0,3.0,0.96,2.0,1.0,0.0,9.0,2.0,14.0,15.0
+1270618672,ARG,2026-08-23,River Plate,Vélez Sarsfield,2.0,2.0,"Herrera, Dario",0.55,3.0,3.0,0.0,13.0,2.0,0.96,4.0,5.0,0.0,13.0,1.0,13.0,11.0
+1270611864,ARG,2026-08-23,Belgrano Cordoba,Defensa y Justicia,1.0,2.0,,1.26,6.0,8.0,0.0,7.0,2.0,1.25,4.0,0.0,0.0,15.0,2.0,25.0,9.0
+1270619523,ARG,2026-08-23,Sarmiento de Junín,Estudiantes de La Plata,2.0,0.0,,1.57,6.0,3.0,0.0,17.0,2.0,1.64,6.0,5.0,0.0,9.0,4.0,11.0,19.0
+1270611013,ARG,2026-08-23,Barracas Central,Platense,1.0,2.0,"Mastrangelo, Hernan",1.6,6.0,4.0,0.0,18.0,4.0,2.67,7.0,4.0,0.0,10.0,1.0,11.0,19.0
+1269984677,BRA,2026-08-23,Coritiba,Corinthians,2.0,1.0,"Daronco, Anderson",0.41,3.0,4.0,0.0,8.0,2.0,0.68,3.0,14.0,0.0,9.0,2.0,12.0,16.0
+1269988932,BRA,2026-08-23,Santos,Mirassol,1.0,1.0,"Alves Batista, Edina",1.46,7.0,10.0,0.0,9.0,2.0,0.27,3.0,2.0,1.0,13.0,3.0,21.0,5.0
+1269983826,BRA,2026-08-23,Chapecoense,São Paulo FC,1.0,0.0,"Klein, Rafael Rodrigo",0.64,4.0,7.0,0.0,17.0,4.0,1.81,5.0,3.0,0.0,7.0,0.0,13.0,22.0
+1269989783,BRA,2026-08-23,Vitoria,Bahia,0.0,2.0,,0.46,2.0,7.0,0.0,13.0,4.0,4.28,9.0,7.0,0.0,10.0,3.0,14.0,28.0
+1269988081,BRA,2026-08-23,Palmeiras,Vasco DA Gama,4.0,1.0,,1.74,5.0,5.0,0.0,8.0,1.0,2.15,4.0,3.0,0.0,21.0,3.0,13.0,12.0
+1269982975,BRA,2026-08-23,RB Bragantino,Gremio,1.0,0.0,,2.86,4.0,8.0,0.0,9.0,2.0,0.48,1.0,5.0,0.0,12.0,3.0,27.0,14.0
+1319849022,MEX,2026-08-23,U.N.A.M. - Pumas,Necaxa,1.0,1.0,"Ortiz Nava, Marco Antonio",1.2,5.0,8.0,0.0,10.0,2.0,1.46,4.0,4.0,0.0,12.0,2.0,23.0,16.0
+1319848171,MEX,2026-08-23,Atletico San Luis,Pachuca,1.0,1.0,"Escobedo Gonzalez, Adonai",2.71,7.0,1.0,0.0,13.0,0.0,0.99,2.0,4.0,1.0,17.0,2.0,17.0,10.0
+1319846469,MEX,2026-08-23,Cruz Azul,Atlas,0.0,2.0,"Pacheco Larios, Guillermo",1.56,5.0,9.0,0.0,7.0,0.0,1.65,5.0,4.0,0.0,11.0,1.0,25.0,11.0
+1270616970,ARG,2026-08-22,Newell’s Old Boys,Banfield,2.0,1.0,"Viola, Felipe",1.43,6.0,3.0,0.0,12.0,1.0,1.61,6.0,3.0,0.0,15.0,3.0,14.0,14.0
+1270614417,ARG,2026-08-22,Huracan,Deportivo Riestra,0.0,0.0,"Tello Figueroa, Facundo",0.49,4.0,3.0,0.0,9.0,0.0,0.96,2.0,4.0,0.0,21.0,4.0,12.0,13.0
+1270615268,ARG,2026-08-22,Independiente,Independ. Rivadavia,0.0,0.0,"Falcon Perez, Yael",0.88,3.0,11.0,0.0,8.0,2.0,0.68,4.0,3.0,0.0,12.0,3.0,12.0,10.0
+1270613566,ARG,2026-08-22,Gimnasia La Plata,Gimnasia M.,2.0,3.0,"Hilfer, Leandro Rey",1.48,5.0,6.0,0.0,4.0,0.0,1.98,6.0,1.0,0.0,24.0,3.0,15.0,14.0
+1270610162,ARG,2026-08-22,Atlético Tucumán,Instituto Cordoba,0.0,0.0,"Merlos, Andres",0.28,3.0,9.0,0.0,8.0,3.0,0.69,3.0,2.0,0.0,3.0,2.0,12.0,8.0
+1269985528,BRA,2026-08-22,Cruzeiro,Flamengo,2.0,1.0,"Pereira de Lima, Rodrigo Jose",1.05,6.0,3.0,0.0,13.0,3.0,1.24,3.0,3.0,0.0,7.0,1.0,24.0,14.0
+1269987230,BRA,2026-08-22,Internacional,Atletico-MG,0.0,0.0,"Casagrande, Lucas",1.2,3.0,6.0,0.0,18.0,5.0,0.84,5.0,5.0,0.0,15.0,3.0,23.0,11.0
+1269986379,BRA,2026-08-22,Fluminense,Remo,2.0,1.0,"Gobi, Joao Vitor",1.24,9.0,11.0,0.0,10.0,1.0,0.34,1.0,2.0,0.0,10.0,1.0,20.0,7.0
+1319842214,MEX,2026-08-22,Puebla,Santos Laguna,3.0,2.0,"Huitron, Daniel Quintero",1.02,7.0,6.0,0.0,11.0,0.0,0.37,2.0,7.0,0.0,8.0,1.0,16.0,6.0
+1319843916,MEX,2026-08-22,Guadalajara Chivas,Club Tijuana,5.0,2.0,"Terrazas Chavez, Mario",,8.0,4.0,0.0,15.0,3.0,,4.0,4.0,0.0,10.0,1.0,13.0,16.0
+1319844767,MEX,2026-08-22,Querétaro,Toluca,1.0,2.0,"Peinado Aguirre, Yonatan",,3.0,7.0,0.0,15.0,3.0,,3.0,6.0,1.0,8.0,3.0,18.0,18.0
+1319843065,MEX,2026-08-22,FC Juarez,Club América,1.0,2.0,,1.38,3.0,5.0,0.0,15.0,5.0,1.88,10.0,7.0,0.0,12.0,1.0,10.0,18.0
+1270612715,ARG,2026-08-21,Estudiantes de Rio Cuarto,San Lorenzo de Almagro,0.0,0.0,"Arasa, Nazareno",0.46,2.0,0.0,0.0,18.0,3.0,0.51,4.0,1.0,0.0,4.0,1.0,8.0,13.0
+1270609311,ARG,2026-08-21,Aldosivi,Unión Santa Fe,1.0,3.0,"Amiconi, Bruno",0.4,4.0,4.0,0.0,6.0,3.0,1.54,7.0,4.0,1.0,9.0,1.0,13.0,18.0
+1319847320,MEX,2026-08-21,Tigres UANL,Atlante FC,2.0,0.0,"Hernandez Gomez, Fernando",1.17,4.0,5.0,0.0,15.0,0.0,1.14,4.0,1.0,1.0,16.0,1.0,18.0,11.0
+1319845618,MEX,2026-08-21,León FC,Monterrey,2.0,0.0,"Ramos Palazuelos, Cesar",1.71,5.0,3.0,1.0,11.0,1.0,1.41,4.0,10.0,0.0,12.0,3.0,11.0,20.0
+1319841363,MEX,2026-08-18,Pachuca,Puebla,2.0,3.0,,2.25,4.0,5.0,0.0,10.0,0.0,2.27,5.0,3.0,0.0,15.0,0.0,22.0,12.0
+1270601652,ARG,2026-08-17,Gimnasia M.,Talleres Córdoba,3.0,1.0,"Gariano, Andres",2.46,6.0,7.0,1.0,14.0,3.0,1.45,5.0,3.0,1.0,8.0,3.0,18.0,14.0
+1270608460,ARG,2026-08-17,Vélez Sarsfield,Defensa y Justicia,1.0,1.0,"Ramirez, Nicolas",0.85,3.0,6.0,0.0,15.0,4.0,1.29,6.0,9.0,0.0,19.0,3.0,10.0,20.0
+1270602503,ARG,2026-08-17,Lanús,Independiente,1.0,3.0,"Martinez, Sebastian Nicolas",1.92,6.0,10.0,1.0,18.0,2.0,1.16,4.0,5.0,0.0,11.0,3.0,21.0,14.0
+1270600801,ARG,2026-08-17,Estudiantes de Rio Cuarto,Atlético Tucumán,0.0,1.0,"Echenique, Fernando",0.31,1.0,4.0,0.0,12.0,1.0,0.34,3.0,6.0,1.0,15.0,3.0,12.0,9.0
+1269977869,BRA,2026-08-17,Internacional,Remo,1.0,1.0,"Alves Batista, Edina",1.39,3.0,4.0,0.0,13.0,1.0,0.9,3.0,5.0,0.0,12.0,4.0,11.0,12.0
+1319840512,MEX,2026-08-17,Necaxa,León FC,1.0,2.0,"Santander Aguirre, Luis Enrique",1.22,8.0,7.0,0.0,15.0,2.0,0.97,7.0,3.0,1.0,14.0,1.0,25.0,16.0
+1319839661,MEX,2026-08-17,Club Tijuana,Cruz Azul,2.0,1.0,"Caceres Hernandez, Victor Alfonso",1.81,4.0,5.0,0.0,13.0,2.0,1.3,6.0,6.0,0.0,15.0,4.0,13.0,15.0
+1270599099,ARG,2026-08-16,Central Cordoba de Santiago,Instituto Cordoba,0.0,1.0,"Herrera, Dario",0.56,0.0,4.0,0.0,13.0,1.0,1.48,6.0,9.0,0.0,10.0,2.0,7.0,13.0
+1270597397,ARG,2026-08-16,Barracas Central,Rosario Central,0.0,1.0,"Dovalo, Pablo",1.78,5.0,7.0,0.0,10.0,0.0,0.58,3.0,1.0,0.0,7.0,3.0,16.0,7.0
+1270605907,ARG,2026-08-16,River Plate,Argentinos Juniors,2.0,0.0,"Tello Figueroa, Facundo",1.58,3.0,2.0,0.0,15.0,1.0,0.7,0.0,4.0,0.0,15.0,4.0,8.0,9.0
+1270607609,ARG,2026-08-16,Sarmiento de Junín,Huracan,2.0,0.0,,1.56,5.0,9.0,0.0,14.0,2.0,0.19,0.0,4.0,1.0,16.0,4.0,18.0,10.0
+1269976167,BRA,2026-08-16,Corinthians,Cruzeiro,1.0,2.0,"de Oliveira Lacerda, Davi",1.36,6.0,3.0,0.0,16.0,1.0,1.28,6.0,8.0,0.0,14.0,4.0,20.0,15.0

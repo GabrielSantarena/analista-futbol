@@ -1,0 +1,46 @@
+codigo,fecha,hora,inicio,local,visitante
+ARG,2026-12-12,19:00,2026-12-12 19:00,Rosario Central,River Plate
+USA,2026-12-12,20:30,2026-12-12 20:30,New England Revolution,Charlotte FC
+USA,2026-12-12,23:00,2026-12-12 23:00,Vancouver Whitecaps,St. Louis CITY SC
+BOL,2026-12-12,16:00,2026-12-12 16:00,ABB,Nacional Potosí
+BOL,2026-12-12,16:00,2026-12-12 16:00,GV San José,Independiente Petrolero
+BOL,2026-12-12,16:00,2026-12-12 16:00,Real Tomayapo,Universitario de Vinto
+ECU,2026-12-12,18:30,2026-12-12 18:30,Delfín,Técnico Universitario
+ECU,2026-12-12,18:30,2026-12-12 18:30,Orense,Manta F.C.
+VEN,2026-12-12,18:30,2026-12-12 18:30,Carabobo,Deportivo Táchira
+CRC,2026-12-12,23:00,2026-12-12 23:00,Saprissa,Alajuelense
+KSA,2026-12-12,09:40,2026-12-12 09:40,Neom SC,Al Taawoun
+KSA,2026-12-12,11:25,2026-12-12 11:25,Al Ettifaq,Al Hazem
+KSA,2026-12-12,13:00,2026-12-12 13:00,Al Nassr,Al Shabab
+AUS,2026-12-12,03:00,2026-12-12 03:00,Central Coast Mariners FC,Brisbane Roar FC
+AUS,2026-12-12,05:40,2026-12-12 05:40,Melbourne Victory,Newcastle Jets
+MEX,2026-12-13,23:07,2026-12-13 23:07,Guadalajara,Cruz Azul
+COL,2026-12-13,20:30,2026-12-13 20:30,Independiente Santa Fe,Atlético Bucaramanga
+BOL,2026-12-13,17:00,2026-12-13 17:00,Real Potosí,Always Ready
+BOL,2026-12-13,17:00,2026-12-13 17:00,San Antonio Bulo Bulo,Bolívar
+PER,2026-12-13,19:00,2026-12-13 19:00,Alianza Lima,Universitario
+ECU,2026-12-13,16:00,2026-12-13 16:00,Independiente del Valle,Barcelona SC
+ECU,2026-12-13,18:30,2026-12-13 18:30,Macará,Aucas
+ECU,2026-12-13,18:30,2026-12-13 18:30,Universidad Católica (Quito),Liga de Quito
+CRC,2026-12-13,14:00,2026-12-13 14:00,Cartaginés,Sporting San José
+AUS,2026-12-13,05:00,2026-12-13 05:00,Western Sydney Wanderers FC,Wellington Phoenix
+KSA,2026-12-15,11:50,2026-12-15 11:50,Al Hazem,Al Qadsiah
+KSA,2026-12-15,14:30,2026-12-15 14:30,Al Ahli,Al Ettifaq
+AUS,2026-12-15,05:30,2026-12-15 05:30,Adelaide United FC,Brisbane Roar FC
+COL,2026-12-16,21:30,2026-12-16 21:30,Atlético Bucaramanga,Independiente Santa Fe
+KSA,2026-12-16,11:30,2026-12-16 11:30,Al Fateh,Al Kholood
+KSA,2026-12-16,11:45,2026-12-16 11:45,Al Shabab,Neom SC
+KSA,2026-12-16,14:30,2026-12-16 14:30,Al Fayha,Al Nassr
+KSA,2026-12-17,11:45,2026-12-17 11:45,Al Riyadh,Al Ittihad
+KSA,2026-12-17,14:30,2026-12-17 14:30,Al Hilal,Abha
+USA,2026-12-18,17:00,2026-12-18 17:00,TBD Home,TBD Away
+KSA,2026-12-18,10:00,2026-12-18 10:00,Al Khaleej,Al Diriyah
+KSA,2026-12-18,14:30,2026-12-18 14:30,Al Taawoun,Al Faisaly
+AUS,2026-12-18,05:40,2026-12-18 05:40,Sydney FC,Perth Glory FC
+AUS,2026-12-19,01:00,2026-12-19 01:00,Wellington Phoenix,Auckland FC
+AUS,2026-12-19,03:00,2026-12-19 03:00,Brisbane Roar FC,Western Sydney Wanderers FC
+AUS,2026-12-19,05:40,2026-12-19 05:40,Melbourne City FC,Melbourne Victory
+AUS,2026-12-20,03:00,2026-12-20 03:00,Adelaide United FC,Newcastle Jets
+KSA,2026-12-21,11:45,2026-12-21 11:45,Al Riyadh,Al Hilal
+KSA,2026-12-21,14:30,2026-12-21 14:30,Al Ittihad,Al Shabab
+AUS,2026-12-21,05:00,2026-12-21 05:00,Macarthur FC,Central Coast Mariners FC
