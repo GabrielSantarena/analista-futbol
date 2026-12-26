@@ -132,6 +132,23 @@
   .boleta-f { display: grid; grid-template-columns: 18px 46px minmax(0, 1fr) auto 40px auto; gap: 6px; align-items: center; font-size: 13px; padding: 4px 0; border-top: 1px solid #1a2533; }
   .boleta-f .n { color: var(--muted); font-size: 12px; } .bt-eq { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .bt-p { font: 600 13px "IBM Plex Mono", monospace; color: var(--ambar); text-align: right; } .bt-d { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .bl { max-width: 760px; }
+  .btn-neu { height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #2a3a50; background: #0e1620; color: var(--fg); font: 500 13px Inter, sans-serif; cursor: pointer; }
+  .bl-sug { display: grid; gap: 4px; margin: 0 0 8px; }
+  .bl-sug button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; text-align: left; min-height: 44px; padding: 6px 12px; border-radius: 10px; border: 1px solid #2a3a50; background: #0e1620; color: var(--fg); font: 600 14px Inter, sans-serif; cursor: pointer; }
+  .bl-sug small { display: block; color: var(--muted); font-weight: 400; font-size: 11px; } .bl-sug i { font-style: normal; color: var(--verde); font-size: 13px; }
+  .bl textarea { width: 100%; box-sizing: border-box; height: 120px; border-radius: 10px; border: 1px solid #2a3a50; background: #121b26; color: var(--fg); font: 15px/1.4 Inter, sans-serif; padding: 10px 14px; }
+  .bl-dob { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); margin: 10px 0; }
+  .bl-dob button { width: 40px; height: 36px; border-radius: 8px; border: 1px solid #2a3a50; background: none; color: var(--fg); font: 600 14px "IBM Plex Mono", monospace; cursor: pointer; } .bl-dob button.on { border-color: var(--verde); background: #13261c; }
+  .bl-f { display: grid; grid-template-columns: 18px minmax(0, 1fr) repeat(3, 44px) 28px; gap: 5px; align-items: center; padding: 8px 0; border-top: 1px solid #1a2533; }
+  .bl-f .n { color: var(--muted); font-size: 12px; } .bl-f .eq { font-size: 14px; line-height: 1.25; min-width: 0; } .bl-f .eq b { display: block; font-weight: 600; white-space: normal; overflow-wrap: anywhere; }
+  .bl-f .eq small { display: block; color: var(--muted); font-size: 11px; text-transform: none; letter-spacing: 0; } .bl-f .eq small.ok { color: var(--verde); } .bl-f .eq small.mal { color: #ff8a8a; }
+  .bl-m { height: 44px; padding: 0; border-radius: 8px; border: 1px solid #223146; background: #0e1620; color: var(--muted); cursor: pointer; font: 700 15px "IBM Plex Mono", monospace; }
+  .bl-m small { display: block; font: 500 10px "IBM Plex Mono", monospace; } .bl-m.on { background: var(--verde); border-color: var(--verde); color: #06210f; } .bl-m.dob { background: var(--ambar); border-color: var(--ambar); color: #1a1200; }
+  .bl-m:disabled { cursor: default; }
+  .bl-x { height: 44px; width: 28px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 18px; cursor: pointer; }
+  .bl-tot { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; border-top: 1px solid #2a3a50; padding-top: 10px; font-size: 13px; color: var(--muted); } .bl-tot b { color: var(--ambar); font: 700 20px "IBM Plex Mono", monospace; }
+  .bl-bot { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
   .mia { font-style: normal; color: var(--ambar); margin-left: 6px; text-transform: none; letter-spacing: 0; }
   .fuentes { display: grid; gap: 4px; font-size: 12px; }
   .fuentes div { display: grid; grid-template-columns: 86px repeat(3, minmax(0, 1fr)); gap: 6px; text-align: center; color: var(--muted); }
@@ -789,6 +806,8 @@ function filaPartido(p, conLiga) {
       pr.conCasas ? h("div", {}, h("small", {}, "MODELO"), ...fila3(...pr.modelo.map((v) => ["", v]))) : null,
       pr.conCasas ? h("div", {}, h("small", {}, "CASAS"), ...fila3(...pr.casas.map((v) => ["", v]))) : null,
       cuotasDe(p)[0] ? h("div", {}, h("small", {}, "CUOTA"), ...cuotasDe(p).map((c) => h("span", {}, c || "—"))) : null),
+    conLiga && !empezo(p) ? h("button", { class: "btn-neu", onclick: () => { const i = enBoleta(p); if (i >= 0) quitarDeBoleta(i); else sumarABoleta(p); render(); } },
+      enBoleta(p) >= 0 ? "✓ En mi boleta · quitar" : "+ Agregar a mi boleta") : null,
     empezo(p) ? panelVivo(p) : null,
     conLiga && !empezo(p) ? filaProximoGol(p, null) : null,
     conLiga ? panelMercados(p, pr) : h("div", { class: "fila3" }, h("div", {}, h("small", {}, "DOBLE"), h("b", { class: "verde" }, `${pr.doble} · ${pct(pr.pDoble)}`)),
@@ -1235,6 +1254,140 @@ function vistaMisJugadas(root) {
   root.append(h("p", { class: "note" }, "Las jugadas se guardan solo en este navegador. Si un partido ya se jugó pero figura pendiente, todavía no se cargó el resultado. Los mercados sin dato (por ejemplo córners en una liga que no los trae) quedan sin marcar."), borrar);
 }
 
+// ---- Mi boleta: los partidos que te dieron. Marca 1, X o 2 y pone las dobles donde más suben la chance de acertar todos ----
+const BOL_KEY = "prode_boleta_v1";
+let memBol = null;
+function boleta() {
+  if (memBol) return memBol;
+  try { memBol = JSON.parse(localStorage.getItem(BOL_KEY) || "null"); } catch (e) { /* sin almacenamiento */ }
+  if (!memBol || !Array.isArray(memBol.partidos)) memBol = { dobles: 2, partidos: [], fija: false };
+  return memBol;
+}
+function grabarBoleta() { try { localStorage.setItem(BOL_KEY, JSON.stringify(memBol)); } catch (e) { /* sin almacenamiento */ } }
+const inicioB = (x) => ({ ...x, inicio: `${x.fecha}T${x.hora || "23:59"}` });
+const enBoleta = (p) => boleta().partidos.findIndex((x) => claveJ(x) === claveJ(p));
+function sumarABoleta(p) {
+  const b = boleta();
+  if (enBoleta(p) >= 0) return;
+  b.partidos.push({ codigo: p.codigo, local: p.local, visitante: p.visitante, fecha: isoDia(p.fecha), hora: p.hora || "", p: probs(p).p, marca: "", mano: false });
+  const x = b.partidos[b.partidos.length - 1];
+  if (b.fija) x.marca = probs(p).pick; else marcarBoleta(b); // fijada: no se tocan las demás
+  grabarBoleta();
+}
+function quitarDeBoleta(i) { const b = boleta(); b.partidos.splice(i, 1); if (!b.partidos.length) b.fija = false; marcarBoleta(b); grabarBoleta(); }
+const pMarca = (x, m = x.marca) => ["1", "X", "2"].reduce((t, k, i) => t + (m.includes(k) ? x.p[i] : 0), 0);
+// Las que tocaste a mano y las de partidos empezados quedan como están; el resto se calcula
+function marcarBoleta(b) {
+  if (b.fija) return;
+  const libres = [];
+  let quedan = b.dobles;
+  for (const x of b.partidos) {
+    if (x.marca && (x.mano || empezo(inicioB(x)))) { if (x.marca.length > 1) quedan--; continue; }
+    const o = [0, 1, 2].sort((i, j) => x.p[j] - x.p[i]);
+    x.marca = "1X2"[o[0]];
+    libres.push({ x, doble: [o[0], o[1]].sort().map((i) => "1X2"[i]).join(""), mejora: (x.p[o[0]] + x.p[o[1]]) / x.p[o[0]] });
+  }
+  libres.sort((a, c) => c.mejora - a.mejora).slice(0, Math.max(0, quedan)).forEach((l) => { l.x.marca = l.doble; });
+}
+// Lista pegada: un partido por renglón ("Boca vs River", "3) Boca - River")
+function leerLista(texto, todos) {
+  const no = []; let si = 0;
+  for (const cruda of texto.split("\n")) {
+    const r = cruda.replace(/^\s*\d{1,2}\s*[.)\-:]\s*/, "").replace(/\b\d{1,2}[:.]\d{2}\b/g, "").trim();
+    if (!r) continue;
+    const eq = r.split(/\s+(?:vs?\.?|contra|x|-|–|—)\s+/i).map((t) => t.trim()).filter(Boolean);
+    let mejor = null, puntos = 0;
+    if (eq.length === 2) for (const p of todos) {
+      const a = parecido(eq[0], p.local), c = parecido(eq[1], p.visitante);
+      if (a >= 0.5 && c >= 0.5 && a + c >= 1.2 && a + c > puntos) { puntos = a + c; mejor = p; }
+    }
+    if (mejor) { sumarABoleta(mejor); si++; } else no.push(r);
+  }
+  return { si, no };
+}
+function vistaBoleta(root, lista) {
+  const b = boleta(), todos = lista.filter((p) => !empezo(p));
+  // Actualiza los porcentajes con los datos nuevos mientras no esté fijada ni haya empezado
+  if (!b.fija) for (const x of b.partidos) {
+    const p = todos.find((q) => q.codigo === x.codigo && q.local === x.local && q.visitante === x.visitante && Math.abs(difDias(q.fecha, x.fecha)) <= 3);
+    if (p) { x.p = probs(p).p; x.fecha = isoDia(p.fecha); x.hora = p.hora || ""; }
+  }
+  if (!b.fija && !b.abierta && b.partidos.some((x) => empezo(inicioB(x)))) b.fija = true;
+  marcarBoleta(b); grabarBoleta();
+  const caja = h("div", { class: "bl" });
+  root.append(caja);
+  const sug = h("div", { class: "bl-sug" });
+  const busca = h("input", { type: "search", class: "buscar", placeholder: "Agregar partido: escribí un equipo…", "aria-label": "Agregar partido" });
+  busca.addEventListener("input", () => {
+    const q = sinAcentos(busca.value).trim();
+    const hay = q.length < 2 ? [] : todos.filter((p) => sinAcentos(p.local + " " + p.visitante).includes(q)).slice(0, 6);
+    sug.replaceChildren(...(q.length >= 2 && !hay.length ? [h("p", { class: "note" }, "No hay partidos próximos con ese equipo.")] : hay.map((p) => {
+      const ya = enBoleta(p) >= 0;
+      return h("button", { disabled: ya, onclick: () => { sumarABoleta(p); render(); } },
+        h("span", {}, `${p.local} vs ${p.visitante}`, h("small", {}, `${ligaCorta(p.codigo)} · ${diaCorto(p.fecha)}${p.hora ? " " + p.hora : ""}`)), h("i", {}, ya ? "✓ ya está" : "+ Agregar"));
+    })));
+  });
+  if (!b.fija) {
+    caja.append(busca, sug);
+    if (estado.pegar) {
+      const ta = h("textarea", { placeholder: "Un partido por renglón:\nBoca vs River\nRacing vs Independiente", "aria-label": "Lista de partidos" });
+      caja.append(ta, h("div", { class: "bl-bot" },
+        h("button", { class: "btn-neu", onclick: () => { const r = leerLista(ta.value, todos); estado.pegar = false; estado.pegado = r; render(); } }, "Agregar todos"),
+        h("button", { class: "btn-neu", onclick: () => { estado.pegar = false; render(); } }, "Cancelar")));
+    } else caja.append(h("button", { class: "btn-neu", onclick: () => { estado.pegar = true; estado.pegado = null; render(); } }, "Pegar la lista completa"));
+    if (estado.pegado && estado.pegado.no.length) caja.append(h("div", { class: "aviso", style: { marginTop: "8px" } }, h("i", {}, "⚠"),
+      h("span", {}, `No encontré: ${estado.pegado.no.join(" · ")}. Probá buscarlos por un equipo; puede que la página no tenga esa liga.`)));
+  }
+  if (!b.partidos.length) { caja.append(h("div", { style: { marginTop: "12px" } }, card(null, vacio("Agregá los partidos de tu boleta y te marco 1, X o 2 en cada uno, con las dobles donde más convienen.")))); return; }
+
+  const abiertas = b.partidos.map(inicioB).filter((x) => !resultadoDe(x));
+  seguirVivo = { partidos: abiertas, repintar: () => { if (caja.isConnected && !busca.value && !estado.pegar) render(); } };
+  pedirVivo(abiertas.filter(empezo));
+
+  if (!b.fija) caja.append(h("div", { class: "bl-dob" }, h("span", {}, "Dobles permitidas"), ...[0, 1, 2, 3, 4].map((n) =>
+    h("button", { class: b.dobles === n ? "on" : null, "aria-pressed": String(b.dobles === n), onclick: () => { b.dobles = n; grabarBoleta(); render(); } }, n))));
+  const usadas = b.partidos.filter((x) => x.marca.length > 1).length;
+  if (!b.fija && usadas > b.dobles) caja.append(h("div", { class: "aviso" }, h("i", {}, "⚠"), h("span", {}, `Marcaste ${usadas} dobles y tu boleta permite ${b.dobles}.`)));
+
+  let jugados = 0, bien = 0;
+  const filas_ = b.partidos.map((x, i) => {
+    const xi = inicioB(x), r = resultadoDe(x), v = r ? null : verVivo(xi), cerrado = b.fija || empezo(xi);
+    let pie = `${ligaCorta(x.codigo).replace("🔹 ", "")} · ${diaCorto(x.fecha)}${x.hora ? " " + x.hora : ""}`, cl = null;
+    if (r) { jugados++; const ok = x.marca.includes(r.res); if (ok) bien++; pie = `Final ${r.gl}-${r.gv} ${ok ? "✓" : "✗"}`; cl = ok ? "ok" : "mal"; }
+    else if (v) { const ok = x.marca.includes(v.gl > v.gv ? "1" : v.gl === v.gv ? "X" : "2");
+      pie = `${v.estado === "post" ? "Final" : "● " + (v.reloj === "ET" ? "entretiempo" : v.reloj)} ${v.gl}-${v.gv} · ${v.estado === "post" ? (ok ? "✓" : "✗") : ok ? "va bien" : "va mal"}`; cl = ok ? "ok" : "mal"; }
+    const tocar = (k) => { const s = x.marca.includes(k) ? x.marca.replace(k, "") : x.marca.length >= 2 ? k : x.marca + k;
+      if (!s) return; x.marca = ["1", "X", "2"].filter((c) => s.includes(c)).join(""); x.mano = true; marcarBoleta(b); grabarBoleta(); render(); };
+    return h("div", { class: "bl-f" }, h("span", { class: "n" }, i + 1),
+      h("span", { class: "eq" }, h("b", {}, x.local), h("b", {}, x.visitante), h("small", { class: cl }, pie),
+        x.mano && !cerrado ? h("small", {}, "marcado por vos") : null),
+      ...["1", "X", "2"].map((k, n) => { const on = x.marca.includes(k);
+        return h("button", { class: "bl-m" + (on ? (x.marca.length > 1 ? " dob" : " on") : ""), disabled: cerrado, "aria-pressed": String(on),
+          "aria-label": `${x.local} vs ${x.visitante}: ${k}`, onclick: () => tocar(k) }, k, h("small", {}, Math.round(x.p[n] * 100) + "%")); }),
+      b.fija ? h("span", {}) : h("button", { class: "bl-x", "aria-label": `Quitar ${x.local} vs ${x.visitante}`, onclick: () => { quitarDeBoleta(i); render(); } }, "×"));
+  });
+  const todo = b.partidos.reduce((t, x) => t * pMarca(x), 1), esp = sum(b.partidos, (x) => pMarca(x));
+  const chica = todo >= 0.1 ? pct(todo) : todo >= 0.001 ? pct(todo, 1) : "menos de 0,1%";
+  caja.append(h("div", { class: "boleta" },
+    h("div", { class: "boleta-t" }, "Mi boleta", h("small", {}, ` · ${b.partidos.length} partido${b.partidos.length === 1 ? "" : "s"} · ${usadas} doble${usadas === 1 ? "" : "s"}${b.fija ? " · fijada" : ""}`)),
+    ...filas_,
+    jugados ? h("div", { class: "bl-tot" }, h("span", {}, "Aciertos hasta ahora"), h("b", {}, `${bien} de ${jugados}`)) : null,
+    h("div", { class: "bl-tot" }, h("span", {}, "Chance de acertar todos"), h("b", {}, chica)),
+    h("div", { class: "bl-tot", style: { border: 0, paddingTop: "2px" } }, h("span", {}, "Aciertos esperados"), h("span", {}, `${num(esp, 1)} de ${b.partidos.length}`))));
+  const copiar = h("button", { class: "btn-neu", onclick: async () => {
+    const t = b.partidos.map((x, i) => `${i + 1}. ${x.local} vs ${x.visitante}: ${x.marca}`).join("\n");
+    try { await navigator.clipboard.writeText(t); copiar.textContent = "Copiada ✓"; } catch (e) { copiar.textContent = "No se pudo copiar"; } } }, "Copiar");
+  const nueva = h("button", { class: "btn-sec", onclick: () => {
+    if (!nueva.dataset.si) { nueva.dataset.si = "1"; nueva.textContent = "Tocá de nuevo para vaciarla"; return; }
+    memBol = { dobles: b.dobles, partidos: [], fija: false }; estado.pegado = null; grabarBoleta(); render(); } }, "Nueva boleta");
+  caja.append(h("div", { class: "bl-bot" },
+    h("button", { class: "btn-neu", onclick: () => { b.fija = !b.fija; b.abierta = !b.fija; grabarBoleta(); render(); } }, b.fija ? "Editar" : "Ya la jugué (fijar)"),
+    !b.fija && b.partidos.some((x) => x.mano && !empezo(inicioB(x))) ? h("button", { class: "btn-neu", onclick: () => { b.partidos.forEach((x) => { if (!empezo(inicioB(x))) x.mano = false; }); render(); } }, "Volver a lo sugerido") : null,
+    copiar, nueva),
+    h("p", { class: "note" }, b.fija ? "Fijada: las marcas ya no cambian aunque se actualicen los porcentajes."
+      : "Verde: resultado simple. Amarillo: doble oportunidad. Tocá 1, X o 2 para cambiarlo. Las dobles van donde más suben la chance de acertar todos. Se guarda solo en este navegador."));
+}
+
 // ===== Ligas y prode =====
 seccion("prode", "Prode", (root) => {
   if (!L) { root.append(h("h1", {}, "Prode"), card(null, h("div", { class: "empty" }, "Todavía no hay ligas cargadas. Hacé doble clic en ",
@@ -1256,12 +1409,14 @@ seccion("prode", "Prode", (root) => {
   const nota = h("p", { class: "note" }, `Horarios en hora argentina · datos de football-data.co.uk, ESPN, API-Football y Highlightly actualizados al ${fecha(L.actualizado)}.`);
 
   if (esTodas) {
-    const modos = [["proximos", "Próximos"], ["resultados", "Resultados"], ["mias", "Mis jugadas"]];
+    const modos = [["proximos", "Próximos"], ["boleta", "Mi boleta"], ["resultados", "Resultados"], ["mias", "Mis jugadas"]];
+    const proximos = () => codigos.flatMap((c) => (L.pred[c] ? filas(L.pred[c]) : []).map((p) => ({ ...p, codigo: c })))
+      .sort((a, b) => String(a.inicio || a.fecha).localeCompare(String(b.inicio || b.fecha)));
     root.append(h("div", { class: "seg" }, modos.map(([k, t]) => h("button", { class: estado.modo === k ? "on" : null, onclick: () => { estado.modo = k; render(); } }, t))));
     if (estado.modo === "resultados") vistaResultados(root, codigos, true);
     else if (estado.modo === "mias") vistaMisJugadas(root);
-    else vistaProximos(root, codigos.flatMap((c) => (L.pred[c] ? filas(L.pred[c]) : []).map((p) => ({ ...p, codigo: c })))
-      .sort((a, b) => String(a.inicio || a.fecha).localeCompare(String(b.inicio || b.fecha))), true);
+    else if (estado.modo === "boleta") vistaBoleta(root, proximos());
+    else vistaProximos(root, proximos(), true);
     root.append(nota);
     return;
   }
