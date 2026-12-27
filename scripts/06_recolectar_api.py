@@ -7,6 +7,7 @@ en la rama "datos-api". Gasta 1 consulta por la lista del día + 1 por partido (
 Uso: API_FOOTBALL_KEY=... python scripts/06_recolectar_api.py --archivo estadisticas.csv [--fecha 2026-12-01]
 """
 import argparse
+import json
 import os
 import sys
 import time
@@ -24,20 +25,23 @@ TERMINADO = {"FT", "AET", "PEN"}
 CAMPOS = {"Corner Kicks": "corners", "Yellow Cards": "amarillas", "Red Cards": "rojas", "Total Shots": "tiros",
           "Shots on Goal": "al_arco", "expected_goals": "xg", "Ball Possession": "posesion", "Fouls": "faltas"}
 TOPE = 90  # dejamos margen sobre las 100 diarias
+RESERVA = 30  # y estas quedan libres para pedir los partidos de la boleta desde la página
 
 
 class Api:
     def __init__(self, key):
         self.s = requests.Session()
         self.s.headers["x-apisports-key"] = key
-        self.usadas = 0
+        self.usadas, self.quedan = 0, None
 
     def get(self, ruta, **params):
-        if self.usadas >= TOPE:
+        if self.usadas >= TOPE or (self.quedan is not None and self.quedan <= RESERVA):
             raise RuntimeError("tope diario alcanzado")
         for intento in range(3):
             r = self.s.get(BASE + ruta, params=params, timeout=30)
             self.usadas += 1
+            if r.headers.get("x-ratelimit-requests-remaining", "").isdigit():
+                self.quedan = int(r.headers["x-ratelimit-requests-remaining"])
             time.sleep(6.5)  # 10 por minuto
             if r.status_code == 200:
                 j = r.json()
@@ -82,6 +86,12 @@ def main():
             fx += api.get("/fixtures", date=fecha, timezone="America/Argentina/Buenos_Aires")
         except RuntimeError as e:
             print("salteo", fecha, "->", e)
+    # La lista cruda la reutiliza 09_otros_partidos.py (tmp/ no se guarda en la rama)
+    tmp = os.path.join(os.path.dirname(os.path.abspath(a.archivo)), "tmp")
+    os.makedirs(tmp, exist_ok=True)
+    if fx and not a.fecha:
+        with open(os.path.join(tmp, "fixtures.json"), "w", encoding="utf-8") as fh:
+            json.dump(fx, fh)
     # Árbitros de todas nuestras ligas (jugados y próximos): historial por árbitro y árbitro del próximo partido
     arb = [{"id": f["fixture"]["id"], "codigo": TODAS[f["league"]["id"]], "fecha": f["fixture"]["date"][:10],
             "local": f["teams"]["home"]["name"], "visitante": f["teams"]["away"]["name"], "arbitro": f["fixture"].get("referee"),

@@ -215,13 +215,27 @@ def ligas():
     return out
 
 
+def otros():
+    """Partidos de otras ligas y copas (09_otros_partidos.py) para la boleta: terminados y por jugar."""
+    f = D / "apifootball" / "otros.json"
+    if not f.exists():
+        return None
+    try:
+        o = json.loads(f.read_text(encoding="utf-8"))
+    except ValueError:
+        return None
+    ahora = datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).strftime("%Y-%m-%dT%H:%M")
+    return {"hecho": o["hecho"], "res": {p["id"]: p["g"] for p in o["partidos"] if "g" in p},
+            "partidos": [{k: v for k, v in p.items() if k != "lid" and v is not None} for p in o["partidos"] if p["inicio"] > ahora and not p.get("sus")]}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--salida", default=str(RAIZ / "dashboard.html"))
     ap.add_argument("--con-torneos", action="store_true", help="agrega los torneos terminados y el modelo de xG")
     args = ap.parse_args()
     ahora = datetime.now(ZoneInfo("America/Argentina/Buenos_Aires"))
-    datos = {"generado": str(ahora.date()), "hecho": ahora.strftime("%Y-%m-%dT%H:%M"), "ligas": ligas()}
+    datos = {"generado": str(ahora.date()), "hecho": ahora.strftime("%Y-%m-%dT%H:%M"), "ligas": ligas(), "otros": otros()}
     if args.con_torneos:
         datos.update({**torneos(), "calc": calculadora(), "modelo": json.loads((D / "metricas.json").read_text(encoding="utf-8"))})
     elif datos["ligas"] is None:

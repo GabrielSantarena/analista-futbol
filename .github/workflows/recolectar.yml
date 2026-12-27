@@ -14,7 +14,7 @@ on:
         required: false
   push:
     branches: [main]
-    paths: [scripts/06_recolectar_api.py, scripts/07_espn.py, scripts/08_highlightly.py, .github/workflows/recolectar.yml]
+    paths: [scripts/06_recolectar_api.py, scripts/07_espn.py, scripts/08_highlightly.py, scripts/09_otros_partidos.py, futbol/referencia.py, .github/workflows/recolectar.yml]
 
 permissions:
   contents: write
@@ -42,6 +42,11 @@ jobs:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           FECHA: ${{ inputs.fecha }}
         run: python scripts/06_recolectar_api.py --archivo data/apifootball/estadisticas.csv ${FECHA:+--fecha $FECHA} || echo "API-Football falló; sigo con lo demás"
+      - name: Partidos de otras ligas y copas para la boleta (solo la lista)
+        if: ${{ !inputs.fecha }}
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: python scripts/09_otros_partidos.py --dir data/apifootball || echo "Otros partidos falló; sigo"
       - name: Historial de ESPN (sigue donde quedó)
         run: python scripts/07_espn.py --dir data/apifootball --minutos 35 || echo "ESPN falló; sigo"
       - name: Highlightly (xG y árbitro de América)
