@@ -25,20 +25,23 @@ TERMINADO = {"FT", "AET", "PEN"}
 CAMPOS = {"Corner Kicks": "corners", "Yellow Cards": "amarillas", "Red Cards": "rojas", "Total Shots": "tiros",
           "Shots on Goal": "al_arco", "expected_goals": "xg", "Ball Possession": "posesion", "Fouls": "faltas"}
 TOPE = 90  # dejamos margen sobre las 100 diarias
+RESERVA = 20  # y estas quedan libres para pedir los partidos de la boleta desde la página
 
 
 class Api:
     def __init__(self, key):
         self.s = requests.Session()
         self.s.headers["x-apisports-key"] = key
-        self.usadas = 0
+        self.usadas, self.quedan = 0, None
 
     def get(self, ruta, **params):
-        if self.usadas >= TOPE:
+        if self.usadas >= TOPE or (self.quedan is not None and self.quedan <= RESERVA):
             raise RuntimeError("tope diario alcanzado")
         for intento in range(3):
             r = self.s.get(BASE + ruta, params=params, timeout=30)
             self.usadas += 1
+            if r.headers.get("x-ratelimit-requests-remaining", "").isdigit():
+                self.quedan = int(r.headers["x-ratelimit-requests-remaining"])
             time.sleep(6.5)  # 10 por minuto
             if r.status_code == 200:
                 j = r.json()

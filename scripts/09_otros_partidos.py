@@ -1,14 +1,16 @@
 """Partidos de cualquier liga o copa para armar la boleta (API-Football, plan gratis).
 
 Guarda en otros.json los partidos de ayer, hoy y mañana con:
-- cuotas: mediana de las casas (unas 9 páginas por día de partidos);
-- estadísticas de la temporada de cada equipo (1 consulta por partido): primero los que no tienen cuotas;
+- cuotas: mediana de las casas (el plan gratis solo da las primeras 3 páginas: unos 30 partidos por día);
+- estadísticas de la temporada de cada equipo: con los resultados que se van juntando en resultados.csv (gratis) y,
+  si no alcanza, 1 consulta por partido, primero los que no tienen cuotas;
 - bajas informadas. Solo se muestran: en 4.166 partidos de 2022-2025 contarlas no mejoró el acierto.
 Se corre después de 06_recolectar_api.py y usa solo las consultas que sobran del día.
 
 Uso: API_FOOTBALL_KEY=... python scripts/09_otros_partidos.py --dir data/apifootball
 """
 import argparse
+import csv
 import json
 import os
 import re
@@ -28,7 +30,7 @@ BASE = "https://v3.football.api-sports.io"
 TZ = "America/Argentina/Buenos_Aires"
 TERMINADO = {"FT", "AET", "PEN"}
 AFUERA = re.compile(r"\bU-?(1[5-9]|2[0-3])\b|\bW$|\bWomen|Femenin|Feminin|Youth|Primavera|Reserve|Juvenil|\bII$|\bIII$", re.I)
-RESERVA = int(os.environ.get("RESERVA", 8))  # consultas que quedan siempre sin usar
+RESERVA = int(os.environ.get("RESERVA", 35))  # consultas que quedan libres para pedir los partidos de la boleta desde la página
 
 
 class Sin(Exception):
@@ -103,6 +105,32 @@ def nuevo_partido(f):
     return r
 
 
+def historial(archivo, P):
+    """Suma los terminados a resultados.csv y devuelve los totales por (liga, equipo) de los últimos 300 días."""
+    filas = {}
+    if archivo.exists():
+        with open(archivo, encoding="utf-8", newline="") as fh:
+            filas = {int(r["id"]): r for r in csv.DictReader(fh)}
+    for p in P.values():
+        if "g" in p:
+            filas[p["id"]] = {"id": p["id"], "fecha": p["inicio"][:10], "lid": p["lid"], "local": p["local"], "visitante": p["visitante"], "gl": p["g"][0], "gv": p["g"][1]}
+    orden = sorted(filas.values(), key=lambda r: (r["fecha"], int(r["id"])))
+    with open(archivo, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, ["id", "fecha", "lid", "local", "visitante", "gl", "gv"])
+        w.writeheader()
+        w.writerows(orden)
+    desde, tot = str(datetime.now(ZoneInfo(TZ)).date() - timedelta(days=300)), {}
+    for r in orden:
+        if r["fecha"] < desde:
+            continue
+        gl, gv = int(r["gl"]), int(r["gv"])
+        for eq, a, b in ((r["local"], gl, gv), (r["visitante"], gv, gl)):
+            x = tot.setdefault((int(r["lid"]), eq), {"t": [0, 0, 0], "f": ""})
+            x["t"] = [x["t"][0] + 1, x["t"][1] + a, x["t"][2] + b]
+            x["f"] += "G" if a > b else "E" if a == b else "P"
+    return tot
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default="data/apifootball")
@@ -132,6 +160,12 @@ def main():
             n = nuevo_partido(f)
             P[n["id"]] = {**P.get(n["id"], {}), **n}
         print(f"{len(fx)} partidos en la lista, {len(P)} guardados")
+        propias = historial(d / "resultados.csv", P)
+        for p in P.values():
+            t = propias.get((p["lid"], p["local"])), propias.get((p["lid"], p["visitante"]))
+            pr = all(t) and prob_estadisticas(t[0]["t"], t[1]["t"])
+            if pr and not p.get("e") and "g" not in p:
+                p["e"] = {"p": [round(x, 3) for x in pr], "pj": [t[0]["t"][0], t[1]["t"][0]], "f": [t[0]["f"][-5:], t[1]["f"][-5:]]}
         dias = [str(hoy + timedelta(days=k)) for k in ((0, 1) if ahora.hour < 18 else (1, 0))]
         por_venir = lambda: [p for p in P.values() if p["inicio"] > ahora.strftime("%Y-%m-%dT%H:%M") and not p.get("sus")]
         for dia in dias:  # bajas (1 consulta por día)
@@ -154,7 +188,7 @@ def main():
                 continue
             pag, total = 1, 1
             try:
-                while pag <= total:
+                while pag <= min(total, 3):
                     j = api.get("/odds", date=dia, bet=1, page=pag, timezone=TZ)
                     total = (j.get("paging") or {}).get("total") or 1
                     for r in j["response"]:

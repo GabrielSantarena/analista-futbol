@@ -224,7 +224,9 @@ def otros():
         o = json.loads(f.read_text(encoding="utf-8"))
     except ValueError:
         return None
-    return {"hecho": o["hecho"], "partidos": [{k: v for k, v in p.items() if k != "lid" and v is not None} for p in o["partidos"]]}
+    ahora = datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).strftime("%Y-%m-%dT%H:%M")
+    return {"hecho": o["hecho"], "res": {p["id"]: p["g"] for p in o["partidos"] if "g" in p},
+            "partidos": [{k: v for k, v in p.items() if k != "lid" and v is not None} for p in o["partidos"] if p["inicio"] > ahora and not p.get("sus")]}
 
 
 def main():
