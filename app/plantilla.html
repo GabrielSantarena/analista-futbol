@@ -1652,7 +1652,7 @@ function vistaBoleta(root, lista) {
   if (cant > 1 && (!faltan || b.fija)) caja.append(h("div", { class: "bl-tabs" }, ...Array.from({ length: cant }, (_, k) =>
     h("button", { class: k === ver ? "on" : null, "aria-pressed": String(k === ver), onclick: () => { estado.verBol = k; render(); } }, `Boleta ${k + 1}`, jugados ? h("small", { class: bien(k) === mejor ? "ok" : null }, `${bien(k)}/${jugados}`) : null))));
   caja.append(h("div", { class: "boleta" },
-    h("div", { class: "boleta-t" }, `Boleta ${ver + 1}${cant > 1 ? " de " + cant : ""}`, h("small", {}, ` · ${b.partidos.length} partido${b.partidos.length === 1 ? "" : "s"} · ${usadas} doble${usadas === 1 ? "" : "s"}${b.fija ? " · fijada" : ""}`)),
+    h("div", { class: "boleta-t" }, faltan && !b.fija ? "Mi lista" : `Boleta ${ver + 1}${cant > 1 ? " de " + cant : ""}`, h("small", {}, ` · ${b.partidos.length} partido${b.partidos.length === 1 ? "" : "s"}${faltan && !b.fija ? "" : ` · ${usadas} doble${usadas === 1 ? "" : "s"}`}${b.fija ? " · fijada" : ""}`)),
     ...filas_,
     jugados ? h("div", { class: "bl-tot" }, h("span", {}, "Aciertos hasta ahora"), h("b", {}, `${bien(ver)} de ${jugados}`)) : null,
     ...(faltan && !b.fija ? [] : [h("div", { class: "bl-tot" }, h("span", {}, jugados ? "Chance que tenía antes de jugarse" : "Chance de acertar todos con esta"), h("b", {}, pctChico(una))),
