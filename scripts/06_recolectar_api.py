@@ -34,8 +34,9 @@ class Api:
         self.s.headers["x-apisports-key"] = key
         self.usadas, self.quedan = 0, None
 
-    def get(self, ruta, **params):
-        if self.usadas >= TOPE or (self.quedan is not None and self.quedan <= RESERVA):
+    def get(self, ruta, esencial=False, **params):
+        """esencial: no respeta la reserva (la lista de partidos del día, que la boleta necesita)."""
+        if self.usadas >= TOPE or (not esencial and self.quedan is not None and self.quedan <= RESERVA):
             raise RuntimeError("tope diario alcanzado")
         for intento in range(3):
             r = self.s.get(BASE + ruta, params=params, timeout=30)
@@ -83,7 +84,7 @@ def main():
     fx = []
     for fecha in fechas:
         try:
-            fx += api.get("/fixtures", date=fecha, timezone="America/Argentina/Buenos_Aires")
+            fx += api.get("/fixtures", esencial=True, date=fecha, timezone="America/Argentina/Buenos_Aires")
         except RuntimeError as e:
             print("salteo", fecha, "->", e)
     # La lista cruda la reutiliza 09_otros_partidos.py (tmp/ no se guarda en la rama)
