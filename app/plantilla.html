@@ -148,6 +148,18 @@
   .bl-m:disabled { cursor: default; }
   .bl-x { height: 44px; width: 28px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 18px; cursor: pointer; }
   .bl-tot { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; border-top: 1px solid #2a3a50; padding-top: 10px; font-size: 13px; color: var(--muted); } .bl-tot b { color: var(--ambar); font: 700 20px "IBM Plex Mono", monospace; }
+  .bl-rec { background: #121b26; border: 1px solid #2a3a50; border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+  .bl-rec-t { font-size: 15px; } .bl-rec-t b { color: var(--verde); } .bl-rec-t b.no { color: #ff8a8a; } .bl-rec p { font-size: 12px; color: var(--muted); margin: 8px 0; line-height: 1.4; }
+  .bl-cant { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
+  .bl-cant button { display: grid; justify-items: center; gap: 1px; padding: 6px 0; min-height: 58px; border-radius: 8px; border: 1px solid #223146; background: #0e1620; color: var(--fg); cursor: pointer; font: 600 12px "IBM Plex Mono", monospace; }
+  .bl-cant b { font-size: 16px; } .bl-cant span { color: var(--ambar); } .bl-cant small { color: var(--muted); font-size: 10px; min-height: 12px; }
+  .bl-cant button.rec b { color: var(--verde); } .bl-cant button.on { border-color: var(--verde); background: #13261c; }
+  .bl-plata { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .bl-plata label { font-size: 11px; color: var(--muted); display: grid; gap: 3px; }
+  .bl-plata input { width: 100%; box-sizing: border-box; height: 38px; border-radius: 8px; border: 1px solid #2a3a50; background: #0e1620; color: var(--fg); font: 16px Inter, sans-serif; padding: 0 10px; } .bl-plata input::placeholder { color: var(--muted); font-size: 13px; }
+  .bl-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin: 10px 0 0; }
+  .bl-tabs button { height: 38px; border-radius: 8px; border: 1px solid #2a3a50; background: none; color: var(--muted); font: 600 13px Inter, sans-serif; cursor: pointer; } .bl-tabs button.on { background: #1e2e44; color: var(--fg); }
+  .bl-tabs small { margin-left: 6px; font: 600 12px "IBM Plex Mono", monospace; } .bl-tabs small.ok { color: var(--verde); }
+  .bl-f .eq small.dif { color: var(--ambar); }
   .bl-bot { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
   .mia { font-style: normal; color: var(--ambar); margin-left: 6px; text-transform: none; letter-spacing: 0; }
   .fuentes { display: grid; gap: 4px; font-size: 12px; }
@@ -1260,34 +1272,61 @@ let memBol = null;
 function boleta() {
   if (memBol) return memBol;
   try { memBol = JSON.parse(localStorage.getItem(BOL_KEY) || "null"); } catch (e) { /* sin almacenamiento */ }
-  if (!memBol || !Array.isArray(memBol.partidos)) memBol = { dobles: 2, partidos: [], fija: false };
+  if (!memBol || !Array.isArray(memBol.partidos) || memBol.partidos.some((x) => !Array.isArray(x.marcas) || !Array.isArray(x.mano))) memBol = { dobles: 2, partidos: [], fija: false };
   return memBol;
 }
 function grabarBoleta() { try { localStorage.setItem(BOL_KEY, JSON.stringify(memBol)); } catch (e) { /* sin almacenamiento */ } }
 const inicioB = (x) => ({ ...x, inicio: `${x.fecha}T${x.hora || "23:59"}` });
 const enBoleta = (p) => boleta().partidos.findIndex((x) => claveJ(x) === claveJ(p));
+const MAX_BOL = 6;
 function sumarABoleta(p) {
   const b = boleta();
   if (enBoleta(p) >= 0) return;
-  b.partidos.push({ codigo: p.codigo, local: p.local, visitante: p.visitante, fecha: isoDia(p.fecha), hora: p.hora || "", p: probs(p).p, marca: "", mano: false });
-  const x = b.partidos[b.partidos.length - 1];
-  if (b.fija) x.marca = probs(p).pick; else marcarBoleta(b); // fijada: no se tocan las demás
-  grabarBoleta();
+  const pr = probs(p);
+  b.partidos.push({ codigo: p.codigo, local: p.local, visitante: p.visitante, fecha: isoDia(p.fecha), hora: p.hora || "", p: pr.p,
+    marcas: b.fija ? Array(MAX_BOL).fill(pr.pick) : [], mano: [] }); // fijada: no se tocan las demás marcas
+  marcarBoleta(b); grabarBoleta();
 }
 function quitarDeBoleta(i) { const b = boleta(); b.partidos.splice(i, 1); if (!b.partidos.length) b.fija = false; marcarBoleta(b); grabarBoleta(); }
-const pMarca = (x, m = x.marca) => ["1", "X", "2"].reduce((t, k, i) => t + (m.includes(k) ? x.p[i] : 0), 0);
-// Las que tocaste a mano y las de partidos empezados quedan como están; el resto se calcula
+const pMarca = (x, m) => ["1", "X", "2"].reduce((t, k, i) => t + (m.includes(k) ? x.p[i] : 0), 0);
+const OPC = ["1", "X", "2", "1X", "12", "X2"];
+// Arma las boletas de a una: la 1 es la más probable y cada una de las siguientes es la más probable que no repite
+// ninguna combinación de las anteriores. Se resuelve exacto recorriendo los partidos: (dobles usadas, boletas ya diferenciadas).
+// Lo que tocaste a mano y los partidos empezados quedan como están.
 function marcarBoleta(b) {
   if (b.fija) return;
-  const libres = [];
-  let quedan = b.dobles;
-  for (const x of b.partidos) {
-    if (x.marca && (x.mano || empezo(inicioB(x)))) { if (x.marca.length > 1) quedan--; continue; }
-    const o = [0, 1, 2].sort((i, j) => x.p[j] - x.p[i]);
-    x.marca = "1X2"[o[0]];
-    libres.push({ x, doble: [o[0], o[1]].sort().map((i) => "1X2"[i]).join(""), mejora: (x.p[o[0]] + x.p[o[1]]) / x.p[o[0]] });
+  const ps = b.partidos;
+  for (let k = 0; k < MAX_BOL; k++) {
+    const fijo = ps.map((x) => (x.marcas[k] && (x.mano[k] || empezo(inicioB(x))) ? x.marcas[k] : null));
+    const maxD = Math.max(b.dobles, fijo.filter((m) => m && m.length > 1).length);
+    let est = new Map([["0|0", { v: 1, d: 0, s: 0, m: [] }]]);
+    ps.forEach((x, i) => {
+      const sig = new Map();
+      for (const e of est.values()) for (const m of fijo[i] ? [fijo[i]] : OPC) {
+        const d = e.d + (m.length > 1 ? 1 : 0);
+        if (d > maxD) continue;
+        let s = e.s;
+        for (let q = 0; q < k; q++) if (![...m].some((c) => x.marcas[q].includes(c))) s |= 1 << q;
+        const v = e.v * pMarca(x, m), c = `${d}|${s}`, ant = sig.get(c);
+        if (!ant || v > ant.v) sig.set(c, { v, d, s, m: [...e.m, m] });
+      }
+      est = sig;
+    });
+    const bits = (n) => { let c = 0; for (; n; n >>= 1) c += n & 1; return c; };
+    const mejor = [...est.values()].sort((p, q) => bits(q.s) - bits(p.s) || q.v - p.v)[0];
+    ps.forEach((x, i) => { x.marcas[k] = mejor.m[i]; });
   }
-  libres.sort((a, c) => c.mejora - a.mejora).slice(0, Math.max(0, quedan)).forEach((l) => { l.x.marca = l.doble; });
+}
+// Chance de que al menos una de las primeras n boletas acierte todo (descuenta combinaciones repetidas)
+function chanceBoletas(ps, n) {
+  let tot = 0;
+  for (let s = 1; s < 1 << n; s++) {
+    let v = 1, c = 0;
+    for (let q = 0; q < n; q++) c += (s >> q) & 1;
+    for (const x of ps) { v *= ["1", "X", "2"].reduce((t, k, i) => { for (let q = 0; q < n; q++) if ((s >> q) & 1 && !x.marcas[q].includes(k)) return t; return t + x.p[i]; }, 0); if (!v) break; }
+    tot += c % 2 ? v : -v;
+  }
+  return tot;
 }
 // Lista pegada: un partido por renglón ("Boca vs River", "3) Boca - River")
 function leerLista(texto, todos) {
@@ -1305,6 +1344,18 @@ function leerLista(texto, todos) {
   }
   return { si, no };
 }
+// Cuántas conviene jugar. Con precio y premio: mientras lo que suma la siguiente × premio supere su precio.
+// Sin esos datos: mientras la siguiente sume al menos el 60% de lo que suma la primera.
+const CORTE_BOL = 0.6;
+function recomendarBoletas(b) {
+  const ch = [0]; for (let n = 1; n <= MAX_BOL; n++) ch.push(chanceBoletas(b.partidos, n));
+  const suma = ch.slice(1).map((c, i) => c - ch[i]), conPlata = b.precio > 0 && b.premio > 0;
+  let n = 0;
+  while (n < MAX_BOL && suma[n] > 1e-9 && (conPlata ? suma[n] * b.premio > b.precio : suma[n] >= CORTE_BOL * suma[0])) n++;
+  return { ch, suma, conPlata, n };
+}
+const pctChico = (v) => v >= 0.1 ? pct(v) : v >= 0.001 ? pct(v, 1) : v >= 0.0001 ? pct(v, 2) : "<0,01%";
+const plata = (v) => "$" + Math.round(v).toLocaleString("es-AR");
 function vistaBoleta(root, lista) {
   const b = boleta(), todos = lista.filter((p) => !empezo(p));
   // Actualiza los porcentajes con los datos nuevos mientras no esté fijada ni haya empezado
@@ -1312,8 +1363,9 @@ function vistaBoleta(root, lista) {
     const p = todos.find((q) => q.codigo === x.codigo && q.local === x.local && q.visitante === x.visitante && Math.abs(difDias(q.fecha, x.fecha)) <= 3);
     if (p) { x.p = probs(p).p; x.fecha = isoDia(p.fecha); x.hora = p.hora || ""; }
   }
-  if (!b.fija && !b.abierta && b.partidos.some((x) => empezo(inicioB(x)))) b.fija = true;
-  marcarBoleta(b); grabarBoleta();
+  marcarBoleta(b);
+  if (!b.fija && !b.abierta && b.partidos.some((x) => empezo(inicioB(x)))) { b.cant = b.cant || Math.max(1, recomendarBoletas(b).n); b.fija = true; }
+  grabarBoleta();
   const caja = h("div", { class: "bl" });
   root.append(caja);
   const sug = h("div", { class: "bl-sug" });
@@ -1341,51 +1393,75 @@ function vistaBoleta(root, lista) {
   if (!b.partidos.length) { caja.append(h("div", { style: { marginTop: "12px" } }, card(null, vacio("Agregá los partidos de tu boleta y te marco 1, X o 2 en cada uno, con las dobles donde más convienen.")))); return; }
 
   const abiertas = b.partidos.map(inicioB).filter((x) => !resultadoDe(x));
-  seguirVivo = { partidos: abiertas, repintar: () => { if (caja.isConnected && !busca.value && !estado.pegar) render(); } };
+  seguirVivo = { partidos: abiertas, repintar: () => { if (caja.isConnected && !busca.value && !estado.pegar && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName)) render(); } };
   pedirVivo(abiertas.filter(empezo));
 
   if (!b.fija) caja.append(h("div", { class: "bl-dob" }, h("span", {}, "Dobles permitidas"), ...[0, 1, 2, 3, 4].map((n) =>
     h("button", { class: b.dobles === n ? "on" : null, "aria-pressed": String(b.dobles === n), onclick: () => { b.dobles = n; grabarBoleta(); render(); } }, n))));
-  const usadas = b.partidos.filter((x) => x.marca.length > 1).length;
-  if (!b.fija && usadas > b.dobles) caja.append(h("div", { class: "aviso" }, h("i", {}, "⚠"), h("span", {}, `Marcaste ${usadas} dobles y tu boleta permite ${b.dobles}.`)));
+  const rec = recomendarBoletas(b), cant = b.cant || Math.max(1, rec.n);
+  const ver = Math.min(estado.verBol || 0, cant - 1); // boleta que se está mirando
+  const partidosTxt = (n) => `${n} boleta${n === 1 ? "" : "s"}`;
 
-  let jugados = 0, bien = 0;
+  // Recomendación
+  const campo = (k, t) => { const e = h("input", { type: "text", inputmode: "numeric", value: b[k] ? b[k].toLocaleString("es-AR") : "", placeholder: "opcional", "aria-label": t });
+    e.addEventListener("change", () => { b[k] = +e.value.replace(/\D/g, "") || 0; b.cant = null; grabarBoleta(); render(); });
+    return h("label", {}, h("span", {}, t), e); };
+  if (!b.fija) caja.append(h("div", { class: "bl-rec" },
+    h("div", { class: "bl-rec-t" }, rec.n ? ["Recomiendo ", h("b", {}, partidosTxt(rec.n))] : ["Por precio y premio ", h("b", { class: "no" }, "no conviene ninguna")]),
+    h("div", { class: "bl-cant", role: "group", "aria-label": "Cuántas boletas vas a jugar" }, ...rec.suma.map((s_, i) => {
+      const n = i + 1;
+      return h("button", { class: (n === cant ? "on" : "") + (n === rec.n ? " rec" : ""), "aria-pressed": String(n === cant), "aria-label": `${partidosTxt(n)}: ${pctChico(rec.ch[n])}`,
+        onclick: () => { b.cant = n; grabarBoleta(); render(); } }, h("b", {}, n), h("span", {}, pctChico(rec.ch[n])), h("small", {}, i ? "+" + pctChico(s_) : "")); })),
+    h("p", {}, rec.conPlata
+      ? `Jugando ${cant} gastás ${plata(cant * b.precio)} y en promedio vuelven ${plata(rec.ch[cant] * b.premio)}. Sirve cada boleta que devuelve más de lo que cuesta.`
+      : "Arriba, cuántas jugás; abajo, la chance de que alguna acierte todos. Recomiendo sumar mientras la siguiente aporte al menos el 60% de lo que aporta la primera."),
+    h("div", { class: "bl-plata" }, campo("precio", "Precio por boleta"), campo("premio", "Premio si acertás todos"))));
+
+  const usadas = b.partidos.filter((x) => x.marcas[ver].length > 1).length;
+  if (!b.fija && usadas > b.dobles) caja.append(h("div", { class: "aviso" }, h("i", {}, "⚠"), h("span", {}, `Marcaste ${usadas} dobles en la boleta ${ver + 1} y permite ${b.dobles}.`)));
+
+  // Aciertos de cada boleta con los partidos terminados
+  const res = b.partidos.map((x) => resultadoDe(x)?.res || null), jugados = res.filter(Boolean).length;
+  const bien = (k) => b.partidos.filter((x, i) => res[i] && x.marcas[k].includes(res[i])).length;
   const filas_ = b.partidos.map((x, i) => {
-    const xi = inicioB(x), r = resultadoDe(x), v = r ? null : verVivo(xi), cerrado = b.fija || empezo(xi);
+    const xi = inicioB(x), r = resultadoDe(x), v = r ? null : verVivo(xi), cerrado = b.fija || empezo(xi), marca = x.marcas[ver];
     let pie = `${ligaCorta(x.codigo).replace("🔹 ", "")} · ${diaCorto(x.fecha)}${x.hora ? " " + x.hora : ""}`, cl = null;
-    if (r) { jugados++; const ok = x.marca.includes(r.res); if (ok) bien++; pie = `Final ${r.gl}-${r.gv} ${ok ? "✓" : "✗"}`; cl = ok ? "ok" : "mal"; }
-    else if (v) { const ok = x.marca.includes(v.gl > v.gv ? "1" : v.gl === v.gv ? "X" : "2");
+    if (r) { const ok = marca.includes(r.res); pie = `Final ${r.gl}-${r.gv} ${ok ? "✓" : "✗"}`; cl = ok ? "ok" : "mal"; }
+    else if (v) { const ok = marca.includes(v.gl > v.gv ? "1" : v.gl === v.gv ? "X" : "2");
       pie = `${v.estado === "post" ? "Final" : "● " + (v.reloj === "ET" ? "entretiempo" : v.reloj)} ${v.gl}-${v.gv} · ${v.estado === "post" ? (ok ? "✓" : "✗") : ok ? "va bien" : "va mal"}`; cl = ok ? "ok" : "mal"; }
-    const tocar = (k) => { const s = x.marca.includes(k) ? x.marca.replace(k, "") : x.marca.length >= 2 ? k : x.marca + k;
-      if (!s) return; x.marca = ["1", "X", "2"].filter((c) => s.includes(c)).join(""); x.mano = true; marcarBoleta(b); grabarBoleta(); render(); };
+    const tocar = (k) => { const s = marca.includes(k) ? marca.replace(k, "") : marca.length >= 2 ? k : marca + k;
+      if (!s) return; x.marcas[ver] = ["1", "X", "2"].filter((c) => s.includes(c)).join(""); x.mano[ver] = true; marcarBoleta(b); grabarBoleta(); render(); };
     return h("div", { class: "bl-f" }, h("span", { class: "n" }, i + 1),
       h("span", { class: "eq" }, h("b", {}, x.local), h("b", {}, x.visitante), h("small", { class: cl }, pie),
-        x.mano && !cerrado ? h("small", {}, "marcado por vos") : null),
-      ...["1", "X", "2"].map((k, n) => { const on = x.marca.includes(k);
-        return h("button", { class: "bl-m" + (on ? (x.marca.length > 1 ? " dob" : " on") : ""), disabled: cerrado, "aria-pressed": String(on),
+        x.mano[ver] && !cerrado ? h("small", {}, "marcado por vos") : ver && marca !== x.marcas[0] ? h("small", { class: "dif" }, `en la 1: ${x.marcas[0]}`) : null),
+      ...["1", "X", "2"].map((k, n) => { const on = marca.includes(k);
+        return h("button", { class: "bl-m" + (on ? (marca.length > 1 ? " dob" : " on") : ""), disabled: cerrado, "aria-pressed": String(on),
           "aria-label": `${x.local} vs ${x.visitante}: ${k}`, onclick: () => tocar(k) }, k, h("small", {}, Math.round(x.p[n] * 100) + "%")); }),
       b.fija ? h("span", {}) : h("button", { class: "bl-x", "aria-label": `Quitar ${x.local} vs ${x.visitante}`, onclick: () => { quitarDeBoleta(i); render(); } }, "×"));
   });
-  const todo = b.partidos.reduce((t, x) => t * pMarca(x), 1), esp = sum(b.partidos, (x) => pMarca(x));
-  const chica = todo >= 0.1 ? pct(todo) : todo >= 0.001 ? pct(todo, 1) : "menos de 0,1%";
+  const una = b.partidos.reduce((t, x) => t * pMarca(x, x.marcas[ver]), 1), esp = sum(b.partidos, (x) => pMarca(x, x.marcas[ver]));
+  const mejor = jugados ? Math.max(...Array.from({ length: cant }, (_, k) => bien(k))) : 0;
+  if (cant > 1) caja.append(h("div", { class: "bl-tabs" }, ...Array.from({ length: cant }, (_, k) =>
+    h("button", { class: k === ver ? "on" : null, "aria-pressed": String(k === ver), onclick: () => { estado.verBol = k; render(); } }, `Boleta ${k + 1}`, jugados ? h("small", { class: bien(k) === mejor ? "ok" : null }, `${bien(k)}/${jugados}`) : null))));
   caja.append(h("div", { class: "boleta" },
-    h("div", { class: "boleta-t" }, "Mi boleta", h("small", {}, ` · ${b.partidos.length} partido${b.partidos.length === 1 ? "" : "s"} · ${usadas} doble${usadas === 1 ? "" : "s"}${b.fija ? " · fijada" : ""}`)),
+    h("div", { class: "boleta-t" }, `Boleta ${ver + 1}${cant > 1 ? " de " + cant : ""}`, h("small", {}, ` · ${b.partidos.length} partido${b.partidos.length === 1 ? "" : "s"} · ${usadas} doble${usadas === 1 ? "" : "s"}${b.fija ? " · fijada" : ""}`)),
     ...filas_,
-    jugados ? h("div", { class: "bl-tot" }, h("span", {}, "Aciertos hasta ahora"), h("b", {}, `${bien} de ${jugados}`)) : null,
-    h("div", { class: "bl-tot" }, h("span", {}, "Chance de acertar todos"), h("b", {}, chica)),
+    jugados ? h("div", { class: "bl-tot" }, h("span", {}, "Aciertos hasta ahora"), h("b", {}, `${bien(ver)} de ${jugados}`)) : null,
+    h("div", { class: "bl-tot" }, h("span", {}, jugados ? "Chance que tenía antes de jugarse" : "Chance de acertar todos con esta"), h("b", {}, pctChico(una))),
+    cant > 1 ? h("div", { class: "bl-tot", style: { border: 0, paddingTop: "2px" } }, h("span", {}, `Con las ${cant} juntas`), h("span", {}, pctChico(rec.ch[cant]))) : null,
     h("div", { class: "bl-tot", style: { border: 0, paddingTop: "2px" } }, h("span", {}, "Aciertos esperados"), h("span", {}, `${num(esp, 1)} de ${b.partidos.length}`))));
   const copiar = h("button", { class: "btn-neu", onclick: async () => {
-    const t = b.partidos.map((x, i) => `${i + 1}. ${x.local} vs ${x.visitante}: ${x.marca}`).join("\n");
-    try { await navigator.clipboard.writeText(t); copiar.textContent = "Copiada ✓"; } catch (e) { copiar.textContent = "No se pudo copiar"; } } }, "Copiar");
+    const t = Array.from({ length: cant }, (_, k) => (cant > 1 ? `Boleta ${k + 1}\n` : "") + b.partidos.map((x, i) => `${i + 1}. ${x.local} vs ${x.visitante}: ${x.marcas[k]}`).join("\n")).join("\n\n");
+    try { await navigator.clipboard.writeText(t); copiar.textContent = "Copiado ✓"; } catch (e) { copiar.textContent = "No se pudo copiar"; } } }, cant > 1 ? "Copiar todas" : "Copiar");
   const nueva = h("button", { class: "btn-sec", onclick: () => {
-    if (!nueva.dataset.si) { nueva.dataset.si = "1"; nueva.textContent = "Tocá de nuevo para vaciarla"; return; }
-    memBol = { dobles: b.dobles, partidos: [], fija: false }; estado.pegado = null; grabarBoleta(); render(); } }, "Nueva boleta");
+    if (!nueva.dataset.si) { nueva.dataset.si = "1"; nueva.textContent = "Tocá de nuevo para vaciar"; return; }
+    memBol = { dobles: b.dobles, precio: b.precio, premio: b.premio, partidos: [], fija: false }; estado.pegado = null; estado.verBol = 0; grabarBoleta(); render(); } }, "Empezar de nuevo");
   caja.append(h("div", { class: "bl-bot" },
-    h("button", { class: "btn-neu", onclick: () => { b.fija = !b.fija; b.abierta = !b.fija; grabarBoleta(); render(); } }, b.fija ? "Editar" : "Ya la jugué (fijar)"),
-    !b.fija && b.partidos.some((x) => x.mano && !empezo(inicioB(x))) ? h("button", { class: "btn-neu", onclick: () => { b.partidos.forEach((x) => { if (!empezo(inicioB(x))) x.mano = false; }); render(); } }, "Volver a lo sugerido") : null,
+    h("button", { class: "btn-neu", onclick: () => { b.fija = !b.fija; b.abierta = !b.fija; b.cant = b.fija ? cant : b.cant; grabarBoleta(); render(); } }, b.fija ? "Editar" : cant > 1 ? "Ya las jugué (fijar)" : "Ya la jugué (fijar)"),
+    !b.fija && b.partidos.some((x) => x.mano.some(Boolean) && !empezo(inicioB(x))) ? h("button", { class: "btn-neu", onclick: () => { b.partidos.forEach((x) => { if (!empezo(inicioB(x))) x.mano = []; }); render(); } }, "Volver a lo sugerido") : null,
     copiar, nueva),
-    h("p", { class: "note" }, b.fija ? "Fijada: las marcas ya no cambian aunque se actualicen los porcentajes."
-      : "Verde: resultado simple. Amarillo: doble oportunidad. Tocá 1, X o 2 para cambiarlo. Las dobles van donde más suben la chance de acertar todos. Se guarda solo en este navegador."));
+    h("p", { class: "note" }, b.fija ? "Fijadas: las marcas ya no cambian aunque se actualicen los porcentajes."
+      : "Verde: resultado simple. Amarillo: doble oportunidad. Tocá 1, X o 2 para cambiarlo. La boleta 1 es la más probable y las demás cubren otras combinaciones, sin repetir. Se guarda solo en este navegador."));
 }
 
 // ===== Ligas y prode =====
