@@ -25,7 +25,7 @@ TERMINADO = {"FT", "AET", "PEN"}
 CAMPOS = {"Corner Kicks": "corners", "Yellow Cards": "amarillas", "Red Cards": "rojas", "Total Shots": "tiros",
           "Shots on Goal": "al_arco", "expected_goals": "xg", "Ball Possession": "posesion", "Fouls": "faltas"}
 TOPE = 90  # dejamos margen sobre las 100 diarias
-RESERVA = 20  # y estas quedan libres para pedir los partidos de la boleta desde la página
+RESERVA = 30  # y estas quedan libres para pedir los partidos de la boleta desde la página
 
 
 class Api:

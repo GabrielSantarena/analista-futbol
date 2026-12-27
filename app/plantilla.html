@@ -1325,7 +1325,7 @@ function partidosBoleta(lista) {
   for (const o of DATA.otros?.partidos || []) {
     const [f, hm] = o.inicio.split("T"), x = { ...o, codigo: OTRO, fecha: f, hora: hm };
     const ig = (porHora[f] || []).find((p) => Math.abs(fechaInicio(p) - fechaInicio(x)) <= 100 * 60000 && esMismo(p, x));
-    if (ig) { ig.id = o.id; ig.b = o.b; ig.qo = o.q; } else otros_.push(x);
+    if (ig) { ig.id = o.id; } else otros_.push(x);
   }
   memPB = { lista: lista.length, todos: [...pag, ...otros_].sort((a, b) => fechaInicio(a) - fechaInicio(b)) };
   return memPB.todos;
@@ -1336,10 +1336,9 @@ function ponerDatos(x, p) { // datos nuevos de la página, sin pisar lo que se t
   else {
     const pr = probs(p), c = cuotasDe(p)[0] ? [p.cuota_local, p.cuota_empate, p.cuota_visitante] : null;
     x.m = pr.modelo;
-    if (pr.casas) x.q = { p: pr.casas, c }; else if (p.qo && (viejo || !x.q)) x.q = p.qo;
+    if (pr.casas && !x.traido) x.q = { p: pr.casas, c }; // la que trajiste vos es más nueva que la guardada
   }
   if (p.id) x.id = p.id;
-  if (p.b) x.b = p.b;
   calcularP(x);
 }
 function sumarABoleta(p) {
@@ -1395,14 +1394,29 @@ function leerEstadisticas(resp) {
 }
 const horaLocal = () => { const d = new Date(); return `${hoyISO()}T${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
 const faltaPedir = (x) => { // qué conviene pedir: cuotas que no están o tienen más de 3 horas, y estadísticas que no están
-  if (!x.id || empezo(inicioB(x)) || (x.codigo !== OTRO && x.q && !x.traido)) return [];
+  if (!x.id || empezo(inicioB(x))) return [];
   const hace = x.traido ? (new Date() - fechaInicio({ inicio: x.traido })) / 36e5 : Infinity, o = [];
   if (x.traido ? hace > 3 : true) o.push("odds");
   if (x.codigo === OTRO && !x.e && !x.sinE) o.push("predictions");
   return o;
 };
+// Todavía no se pidió nada de este partido y no hay con qué calcularlo
+const pendiente = (x) => x.src === null && !x.traido && !!x.id && !empezo(inicioB(x));
+const diasUTC = (ps) => uniq(ps.map((x) => fechaInicio(inicioB(x)).toISOString().slice(0, 10)));
 async function traerDatos(partidos, clave, avisar) {
   let n = 0;
+  avisar("Buscando las bajas…");
+  for (const dia of diasUTC(partidos)) { // 1 consulta por día, sirve para todos
+    const R = await api(`/injuries?date=${dia}`, clave) || [];
+    for (const x of partidos) {
+      const b = [[], []];
+      for (const r of R) if (r.fixture.id === x.id) {
+        const nom = r.player.name + (r.player.type === "Questionable" ? " (duda)" : ""), l = b[parecido(x.local, r.team.name) >= parecido(x.visitante, r.team.name) ? 0 : 1];
+        if (!l.includes(nom)) l.push(nom);
+      }
+      if (b[0].length || b[1].length) x.b = b;
+    }
+  }
   for (const x of partidos) {
     avisar(`Buscando ${++n} de ${partidos.length}: ${x.local}…`);
     const pide = faltaPedir(x);
@@ -1505,7 +1519,8 @@ function formCuota(x) {
       h("button", { class: "btn-neu", onclick: () => { estado.cuotaDe = null; render(); } }, "Cancelar")));
 }
 function cuadroDatos(b) {
-  const pedir = b.partidos.filter((x) => faltaPedir(x).length), n = sum(pedir, (x) => faltaPedir(x).length), clave = leerClave();
+  const pedir = b.partidos.filter((x) => faltaPedir(x).length), n = sum(pedir, (x) => faltaPedir(x).length) + diasUTC(pedir).length, clave = leerClave();
+  if (pedir.length && !estado.trayendo && /^Listo/.test(estado.datosMsg || "")) estado.datosMsg = ""; // ya pasó: vuelve a mostrar el costo
   if (!pedir.length && !estado.datosMsg) return null;
   const msg = h("p", { class: "note", role: "status", style: { margin: "6px 0 0" } }, estado.datosMsg || "");
   const ir_ = async (k) => {
@@ -1518,9 +1533,9 @@ function cuadroDatos(b) {
   };
   if (!pedir.length) return h("div", { class: "bl-datos" }, msg);
   if (clave || !estado.pedirClave) return h("div", { class: "bl-datos" }, h("div", { class: "bl-bot", style: { margin: 0 } },
-    h("button", { class: "btn-ver", disabled: !!estado.trayendo, onclick: (e) => { if (!clave) { estado.pedirClave = true; render(); return; } e.target.disabled = true; ir_(clave); } }, `Traer cuotas y estadísticas (${pedir.length} partido${pedir.length === 1 ? "" : "s"})`),
+    h("button", { class: "btn-ver", disabled: !!estado.trayendo, onclick: (e) => { if (!clave) { estado.pedirClave = true; render(); return; } e.target.disabled = true; ir_(clave); } }, `Traer datos (${pedir.length} partido${pedir.length === 1 ? "" : "s"})`),
     clave ? h("button", { class: "btn-neu", onclick: () => { try { localStorage.removeItem(CLAVE_KEY); } catch (e) { /* nada */ } estado.claveMem = ""; render(); } }, "Olvidar clave") : null),
-    estado.datosMsg ? msg : h("p", { class: "note", style: { margin: "6px 0 0" } }, `Usa ${n} de las 100 consultas diarias de API-Football.`));
+    estado.datosMsg ? msg : h("p", { class: "note", style: { margin: "6px 0 0" } }, `Cuotas, estadísticas y bajas. Usa ${n} de las 100 consultas diarias, y solo cuando lo tocás: conviene hacerlo cerca del cierre de la boleta.`));
   const e = h("input", { type: "password", autocomplete: "off", placeholder: "Tu clave de API-Football", "aria-label": "Tu clave de API-Football", class: "buscar", style: { margin: "0 0 8px" } });
   return h("div", { class: "bl-datos" }, e, h("div", { class: "bl-bot", style: { margin: 0 } },
     h("button", { class: "btn-ver", onclick: () => { const k = e.value.trim(); if (!k) return; estado.claveMem = k; try { localStorage.setItem(CLAVE_KEY, k); } catch (e2) { /* queda en memoria */ } estado.pedirClave = false; ir_(k); render(); } }, "Guardar y traer"),
@@ -1531,7 +1546,7 @@ function cuadroDatos(b) {
 function detalleB(x, i, cerrado) {
   const tres = (p) => p.map((v) => Math.round(v * 100)).join("/"), distinto = x.ref && favorito(x.ref) !== favorito(x.casas);
   const bajas = x.b && (x.b[0].length || x.b[1].length);
-  return [x.src === null ? h("small", { class: "dif" }, "⚠ sin datos: usa el promedio general") : x.src ? h("small", {}, `Según ${x.src}`) : null,
+  return [pendiente(x) ? h("small", {}, "Falta traer los datos") : x.src === null ? h("small", { class: "dif" }, "⚠ sin datos: usa el promedio general") : x.src ? h("small", {}, `Según ${x.src}`) : null,
     x.ref ? h("small", { class: distinto ? "dif" : null }, `${x.m ? "Modelo" : "Estad."} ${tres(x.ref)}${distinto ? " ⚠ no coincide" : ""}`) : null,
     x.e && x.e.f && (x.e.f[0] || x.e.f[1]) ? h("small", {}, `Forma ${x.e.f[0] || "—"} · ${x.e.f[1] || "—"}`) : null,
     bajas ? h("details", {}, h("summary", {}, `Bajas ${x.b[0].length} · ${x.b[1].length}`), h("small", {}, `${x.local}: ${x.b[0].join(", ") || "ninguna informada"}`), h("small", {}, `${x.visitante}: ${x.b[1].join(", ") || "ninguna informada"}`)) : null,
@@ -1587,14 +1602,17 @@ function vistaBoleta(root, lista) {
   if (!b.fija) caja.append(h("div", { class: "bl-dob" }, h("span", {}, "Dobles permitidas"), ...[0, 1, 2, 3, 4].map((n) =>
     h("button", { class: b.dobles === n ? "on" : null, "aria-pressed": String(b.dobles === n), onclick: () => { b.dobles = n; grabarBoleta(); render(); } }, n))));
   const rec = recomendarBoletas(b), cant = b.cant || Math.max(1, rec.n);
-  const ver = Math.min(estado.verBol || 0, cant - 1); // boleta que se está mirando
+  const ver = b.partidos.some(pendiente) && !b.fija ? 0 : Math.min(estado.verBol || 0, cant - 1); // boleta que se está mirando
   const partidosTxt = (n) => `${n} boleta${n === 1 ? "" : "s"}`;
 
   // Recomendación
   const campo = (k, t) => { const e = h("input", { type: "text", inputmode: "numeric", value: b[k] ? b[k].toLocaleString("es-AR") : "", placeholder: "opcional", "aria-label": t });
     e.addEventListener("change", () => { b[k] = +e.value.replace(/\D/g, "") || 0; b.cant = null; grabarBoleta(); render(); });
     return h("label", {}, h("span", {}, t), e); };
-  if (!b.fija) caja.append(h("div", { class: "bl-rec" },
+  const faltan = b.partidos.filter(pendiente).length;
+  if (!b.fija && faltan) caja.append(h("div", { class: "bl-rec" }, h("div", { class: "bl-rec-t" }, faltan === 1 ? "Falta traer 1 partido" : `Faltan traer ${faltan} partidos`),
+    h("p", { style: { marginBottom: 0 } }, "La lista queda guardada. Cuando quieras definirla, tocá \"Traer datos\": ahí se marcan los resultados, las dobles y cuántas boletas conviene jugar.")));
+  if (!b.fija && !faltan) caja.append(h("div", { class: "bl-rec" },
     h("div", { class: "bl-rec-t" }, rec.n ? ["Recomiendo ", h("b", {}, partidosTxt(rec.n))] : ["Por precio y premio ", h("b", { class: "no" }, "no conviene ninguna")]),
     h("div", { class: "bl-cant", role: "group", "aria-label": "Cuántas boletas vas a jugar" }, ...rec.suma.map((s_, i) => {
       const n = i + 1;
@@ -1622,24 +1640,24 @@ function vistaBoleta(root, lista) {
     return h("div", { class: "bl-f" }, h("span", { class: "n" }, i + 1),
       h("span", { class: "eq" }, h("b", {}, x.local), h("b", {}, x.visitante), h("small", { class: cl }, pie),
         x.mano[ver] && !cerrado ? h("small", {}, "marcado por vos") : ver && marca !== x.marcas[0] ? h("small", { class: "dif" }, `en la 1: ${x.marcas[0]}`) : null),
-      ...["1", "X", "2"].map((k, n) => { const on = marca.includes(k);
+      ...["1", "X", "2"].map((k, n) => { const esp_ = pendiente(x), on = marca.includes(k) && (!esp_ || x.mano[ver] || b.fija);
         return h("button", { class: "bl-m" + (on ? (marca.length > 1 ? " dob" : " on") : ""), disabled: cerrado, "aria-pressed": String(on),
-          "aria-label": `${x.local} vs ${x.visitante}: ${k}`, onclick: () => tocar(k) }, k, h("small", {}, Math.round(x.p[n] * 100) + "%")); }),
+          "aria-label": `${x.local} vs ${x.visitante}: ${k}`, onclick: () => tocar(k) }, k, h("small", {}, esp_ ? "–" : Math.round(x.p[n] * 100) + "%")); }),
       b.fija ? h("span", {}) : h("button", { class: "bl-x", "aria-label": `Quitar ${x.local} vs ${x.visitante}`, onclick: () => { quitarDeBoleta(i); render(); } }, "×"),
       r ? null : h("div", { class: "bl-det" }, ...detalleB(x, i, cerrado)),
       estado.cuotaDe === i && !cerrado ? h("div", { style: { gridColumn: "1 / -1" } }, formCuota(x)) : null);
   });
   const una = b.partidos.reduce((t, x) => t * pMarca(x, x.marcas[ver]), 1), esp = sum(b.partidos, (x) => pMarca(x, x.marcas[ver]));
   const mejor = jugados ? Math.max(...Array.from({ length: cant }, (_, k) => bien(k))) : 0;
-  if (cant > 1) caja.append(h("div", { class: "bl-tabs" }, ...Array.from({ length: cant }, (_, k) =>
+  if (cant > 1 && (!faltan || b.fija)) caja.append(h("div", { class: "bl-tabs" }, ...Array.from({ length: cant }, (_, k) =>
     h("button", { class: k === ver ? "on" : null, "aria-pressed": String(k === ver), onclick: () => { estado.verBol = k; render(); } }, `Boleta ${k + 1}`, jugados ? h("small", { class: bien(k) === mejor ? "ok" : null }, `${bien(k)}/${jugados}`) : null))));
   caja.append(h("div", { class: "boleta" },
     h("div", { class: "boleta-t" }, `Boleta ${ver + 1}${cant > 1 ? " de " + cant : ""}`, h("small", {}, ` · ${b.partidos.length} partido${b.partidos.length === 1 ? "" : "s"} · ${usadas} doble${usadas === 1 ? "" : "s"}${b.fija ? " · fijada" : ""}`)),
     ...filas_,
     jugados ? h("div", { class: "bl-tot" }, h("span", {}, "Aciertos hasta ahora"), h("b", {}, `${bien(ver)} de ${jugados}`)) : null,
-    h("div", { class: "bl-tot" }, h("span", {}, jugados ? "Chance que tenía antes de jugarse" : "Chance de acertar todos con esta"), h("b", {}, pctChico(una))),
+    ...(faltan && !b.fija ? [] : [h("div", { class: "bl-tot" }, h("span", {}, jugados ? "Chance que tenía antes de jugarse" : "Chance de acertar todos con esta"), h("b", {}, pctChico(una))),
     cant > 1 ? h("div", { class: "bl-tot", style: { border: 0, paddingTop: "2px" } }, h("span", {}, `Con las ${cant} juntas`), h("span", {}, pctChico(rec.ch[cant]))) : null,
-    h("div", { class: "bl-tot", style: { border: 0, paddingTop: "2px" } }, h("span", {}, "Aciertos esperados"), h("span", {}, `${num(esp, 1)} de ${b.partidos.length}`))));
+    h("div", { class: "bl-tot", style: { border: 0, paddingTop: "2px" } }, h("span", {}, "Aciertos esperados"), h("span", {}, `${num(esp, 1)} de ${b.partidos.length}`))])));
   const copiar = h("button", { class: "btn-neu", onclick: async () => {
     const t = Array.from({ length: cant }, (_, k) => (cant > 1 ? `Boleta ${k + 1}\n` : "") + b.partidos.map((x, i) => `${i + 1}. ${x.local} vs ${x.visitante}: ${x.marcas[k]}`).join("\n")).join("\n\n");
     try { await navigator.clipboard.writeText(t); copiar.textContent = "Copiado ✓"; } catch (e) { copiar.textContent = "No se pudo copiar"; } } }, cant > 1 ? "Copiar todas" : "Copiar");
@@ -1649,7 +1667,7 @@ function vistaBoleta(root, lista) {
   caja.append(h("div", { class: "bl-bot" },
     h("button", { class: "btn-neu", onclick: () => { b.fija = !b.fija; b.abierta = !b.fija; b.cant = b.fija ? cant : b.cant; grabarBoleta(); render(); } }, b.fija ? "Editar" : cant > 1 ? "Ya las jugué (fijar)" : "Ya la jugué (fijar)"),
     !b.fija && b.partidos.some((x) => x.mano.some(Boolean) && !empezo(inicioB(x))) ? h("button", { class: "btn-neu", onclick: () => { b.partidos.forEach((x) => { if (!empezo(inicioB(x))) x.mano = []; }); render(); } }, "Volver a lo sugerido") : null,
-    copiar, nueva),
+    faltan && !b.fija ? null : copiar, nueva),
     h("p", { class: "note" }, b.fija ? "Fijadas: las marcas ya no cambian aunque se actualicen los porcentajes."
       : "Verde: resultado simple. Amarillo: doble oportunidad. Tocá 1, X o 2 para cambiarlo. La boleta 1 es la más probable y las demás cubren otras combinaciones, sin repetir. Se guarda solo en este navegador."));
 }
