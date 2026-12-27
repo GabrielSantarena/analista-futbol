@@ -1,28 +1,19 @@
-# Temporal: prueba de 09_otros_partidos.py. Se borra al terminar.
-name: Sondeo otros
+# Temporal: ¿la API acepta pedidos desde el navegador? Se borra al terminar.
+name: Sondeo cors
 on:
   push:
     branches: [pruebas]
     paths: [.github/workflows/sondeo.yml]
-permissions:
-  contents: write
 jobs:
   sondeo:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install requests tzdata
       - run: |
-          mkdir -p data/apifootball
-          python scripts/09_otros_partidos.py --dir data/apifootball | tee log.txt
-          echo "::notice title=Sondeo::$(tr '\n' '|' < log.txt)"
-          cp data/apifootball/otros.json sondeo_otros.json
-          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f sondeo_otros.json && git commit -qm "Sondeo temporal: datos" && git push -q
+          O="Origin: https://gabrielsantarena.github.io"
+          A=$(curl -s -o /dev/null -D - -X OPTIONS -H "$O" -H "Access-Control-Request-Method: GET" -H "Access-Control-Request-Headers: x-apisports-key" "https://v3.football.api-sports.io/status" | tr -d '\r' | grep -i "^HTTP\|access-control" | tr '\n' '|')
+          B=$(curl -s -o /tmp/b -D - -H "$O" -H "x-apisports-key: $K" "https://v3.football.api-sports.io/status" | tr -d '\r' | grep -i "^HTTP\|access-control\|ratelimit" | tr '\n' '|')
+          C=$(python3 -c "import json;print(json.load(open('/tmp/b'))['response']['requests'])")
+          echo "::notice title=Preflight::$A"
+          echo "::notice title=Get::$B $C"
         env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-          RESERVA: 30
+          K: ${{ secrets.API_FOOTBALL_KEY }}
