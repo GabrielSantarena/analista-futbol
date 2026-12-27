@@ -7,6 +7,7 @@ en la rama "datos-api". Gasta 1 consulta por la lista del día + 1 por partido (
 Uso: API_FOOTBALL_KEY=... python scripts/06_recolectar_api.py --archivo estadisticas.csv [--fecha 2026-12-01]
 """
 import argparse
+import json
 import os
 import sys
 import time
@@ -82,6 +83,12 @@ def main():
             fx += api.get("/fixtures", date=fecha, timezone="America/Argentina/Buenos_Aires")
         except RuntimeError as e:
             print("salteo", fecha, "->", e)
+    # La lista cruda la reutiliza 09_otros_partidos.py (tmp/ no se guarda en la rama)
+    tmp = os.path.join(os.path.dirname(os.path.abspath(a.archivo)), "tmp")
+    os.makedirs(tmp, exist_ok=True)
+    if fx and not a.fecha:
+        with open(os.path.join(tmp, "fixtures.json"), "w", encoding="utf-8") as fh:
+            json.dump(fx, fh)
     # Árbitros de todas nuestras ligas (jugados y próximos): historial por árbitro y árbitro del próximo partido
     arb = [{"id": f["fixture"]["id"], "codigo": TODAS[f["league"]["id"]], "fecha": f["fixture"]["date"][:10],
             "local": f["teams"]["home"]["name"], "visitante": f["teams"]["away"]["name"], "arbitro": f["fixture"].get("referee"),

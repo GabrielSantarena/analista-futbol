@@ -1,19 +1,28 @@
-# Temporal: sondeo de cuotas. Se borra al terminar.
-name: Sondeo cuotas
+# Temporal: prueba de 09_otros_partidos.py. Se borra al terminar.
+name: Sondeo otros
 on:
   push:
     branches: [pruebas]
-    paths: [scripts/sondeo2.py, .github/workflows/sondeo.yml]
+    paths: [.github/workflows/sondeo.yml]
+permissions:
+  contents: write
 jobs:
   sondeo:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests tzdata pandas scikit-learn scipy
-      - run: python scripts/sondeo2.py
+      - run: pip install requests tzdata
+      - run: |
+          mkdir -p data/apifootball
+          python scripts/09_otros_partidos.py --dir data/apifootball | tee log.txt
+          echo "::notice title=Sondeo::$(tr '\n' '|' < log.txt)"
+          cp data/apifootball/otros.json sondeo_otros.json
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f sondeo_otros.json && git commit -qm "Sondeo temporal: datos" && git push -q
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          RESERVA: 30
