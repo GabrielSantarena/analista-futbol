@@ -1,0 +1,268 @@
+id,fecha,lid,local,visitante,gl,gv
+1556742,2026-12-26,179,Celtic,Motherwell,1,1
+1556743,2026-12-26,179,Dundee,ST Mirren,3,2
+1556744,2026-12-26,179,Falkirk,Dundee Utd,0,1
+1556746,2026-12-26,179,Kilmarnock,Rangers,1,4
+1556747,2026-12-26,179,ST Johnstone,Aberdeen,2,3
+1556923,2026-12-26,180,Dunfermline,Raith Rovers,1,0
+1556924,2026-12-26,180,Livingston,Stenhousemuir,3,2
+1556925,2026-12-26,180,Partick,Queen's Park,3,1
+1557102,2026-12-26,183,Cove Rangers,Peterhead,1,2
+1557103,2026-12-26,183,East Kilbride,Queen of the South,7,0
+1557104,2026-12-26,183,Hamilton Academical,Airdrie United,1,1
+1557527,2026-12-26,39,Aston Villa,Leeds,2,0
+1557530,2026-12-26,39,Everton,Sunderland,0,2
+1557531,2026-12-26,39,Fulham,Brighton,0,4
+1557532,2026-12-26,39,Hull City,Liverpool,1,1
+1557533,2026-12-26,39,Ipswich,Brentford,0,0
+1557535,2026-12-26,39,Newcastle,Manchester City,1,2
+1557536,2026-12-26,39,Tottenham,Bournemouth,1,0
+1557839,2026-12-26,184,Dumbarton,Clyde,1,1
+1557841,2026-12-26,184,Kelty Hearts,Stirling Albion,1,0
+1557842,2026-12-26,184,Spartans,Edinburgh City,2,1
+1558717,2026-12-26,144,Club Brugge KV,Charleroi,2,2
+1558720,2026-12-26,144,Kortrijk,Cercle Brugge,0,1
+1558722,2026-12-26,144,OH Leuven,KVC Westerlo,0,0
+1558723,2026-12-26,144,RAAL La Louvière,SK Beveren,0,1
+1558724,2026-12-26,144,Standard Liege,Union St. Gilloise,0,3
+1562152,2026-12-26,408,Bangor,Limavady United,4,1
+1562153,2026-12-26,408,Coleraine FC,Ballymena United,2,2
+1562154,2026-12-26,408,Crusaders FC,Cliftonville FC,3,0
+1562155,2026-12-26,408,Dungannon Swifts,Portadown,2,0
+1562156,2026-12-26,408,Glentoran,Linfield,1,1
+1562157,2026-12-26,408,Larne,Carrick Rangers,2,1
+1563347,2026-12-26,40,Blackburn,Birmingham,0,2
+1563348,2026-12-26,40,Bolton,Burnley,2,1
+1563349,2026-12-26,40,Cardiff,Millwall,0,1
+1563350,2026-12-26,40,Charlton,Southampton,2,1
+1563351,2026-12-26,40,Lincoln,West Brom,0,0
+1563352,2026-12-26,40,Portsmouth,Watford,4,4
+1563353,2026-12-26,40,Preston,Derby,1,1
+1563354,2026-12-26,40,QPR,Bristol City,1,1
+1563355,2026-12-26,40,Sheffield Utd,Middlesbrough,1,0
+1563356,2026-12-26,40,Stoke City,Wrexham,1,2
+1563357,2026-12-26,40,West Ham,Norwich,1,1
+1563358,2026-12-26,40,Wolves,Swansea,2,2
+1563923,2026-12-26,42,Barnet,Colchester,2,0
+1563924,2026-12-26,42,Bristol Rovers,Walsall,1,2
+1563925,2026-12-26,42,Cheltenham,Port Vale,1,1
+1563926,2026-12-26,42,Chesterfield,Northampton,3,0
+1563927,2026-12-26,42,Crawley Town,Gillingham,2,2
+1563928,2026-12-26,42,Exeter City,Newport County,0,2
+1563929,2026-12-26,42,Fleetwood Town,Crewe,1,1
+1563930,2026-12-26,42,Oldham,York,5,1
+1563931,2026-12-26,42,Rotherham,Rochdale,2,3
+1563932,2026-12-26,42,Salford City,Grimsby,1,1
+1563933,2026-12-26,42,Shrewsbury,Swindon Town,0,1
+1563934,2026-12-26,42,Tranmere,Accrington ST,3,0
+1564475,2026-12-26,41,Bradford,Stockport County,0,2
+1564476,2026-12-26,41,Burton Albion,Sheffield Wednesday,1,1
+1564477,2026-12-26,41,Doncaster,Wigan,2,0
+1564478,2026-12-26,41,Huddersfield,Blackpool,1,1
+1564479,2026-12-26,41,Leicester,AFC Wimbledon,4,1
+1564480,2026-12-26,41,Luton,Bromley,5,0
+1564481,2026-12-26,41,Mansfield Town,Barnsley,1,3
+1564482,2026-12-26,41,Milton Keynes Dons,Leyton Orient,3,1
+1564483,2026-12-26,41,Notts County,Cambridge United,2,0
+1564484,2026-12-26,41,Oxford United,Plymouth,0,2
+1564485,2026-12-26,41,Peterborough,Wycombe,2,1
+1564486,2026-12-26,41,Stevenage,Reading,0,3
+1564974,2026-12-26,407,Armagh City,Loughgall,4,2
+1564975,2026-12-26,407,Ballinamallard United,Moyola Park,0,3
+1564977,2026-12-26,407,Glenavon FC,Annagh United,1,0
+1564978,2026-12-26,407,Institute,Strabane Athletic,6,0
+1564980,2026-12-26,407,Rathfriland,Ards,1,2
+1564981,2026-12-26,407,Warrenpoint Town,Newry City AFC,0,1
+1576044,2026-12-26,110,Barry Town,Penybont,0,2
+1576046,2026-12-26,110,Cambrian & Clydach,Cardiff MET,0,3
+1576047,2026-12-26,110,GAP Connah S Quay FC,The New Saints,1,3
+1576048,2026-12-26,110,Haverfordwest County AFC,Ammanford AFC,4,0
+1576049,2026-12-26,110,Holywell,Flint Town United,0,2
+1576050,2026-12-26,110,Llandudno,Colwyn Bay,0,2
+1576051,2026-12-26,110,Trefelin,Briton Ferry,1,2
+1580591,2026-12-26,111,Denbigh Town,Ruthin Town,2,1
+1580592,2026-12-26,111,Bala Town,Llanuwchllyn,2,0
+1580593,2026-12-26,111,Brickfield Rangers,Gresford Athletic,3,0
+1580594,2026-12-26,111,Buckley Town,Mold Alexandra,3,4
+1580596,2026-12-26,111,Rhyl,Bangor City 1876 FC,1,1
+1580597,2026-12-26,111,Newtown AFC,Caersws,2,1
+1580598,2026-12-26,111,Porthmadog,Holyhead Hotspur,1,2
+1580831,2026-12-26,111,Afan Lido,Baglan Dragons,2,2
+1580832,2026-12-26,111,Caerau (Ely),Cardiff Draconians,4,1
+1580833,2026-12-26,111,Carmarthen Town,Pontardawe Town,3,2
+1580834,2026-12-26,111,llanelli AFC,Swansea University,2,4
+1580836,2026-12-26,111,Ynyshir Albions,Newport City,0,1
+1585413,2026-12-26,43,Aldershot Town,Woking,1,2
+1585415,2026-12-26,43,Boreham Wood,Wealdstone,2,2
+1585416,2026-12-26,43,Eastleigh,Worthing,1,0
+1585417,2026-12-26,43,Gateshead,Carlisle,2,3
+1585418,2026-12-26,43,Harrogate Town,FC Halifax Town,1,3
+1585419,2026-12-26,43,Hartlepool,Boston United,3,1
+1585420,2026-12-26,43,Kidderminster Harriers,Forest Green,0,4
+1585421,2026-12-26,43,Scunthorpe,Altrincham,0,3
+1585422,2026-12-26,43,Solihull Moors,Tamworth,3,1
+1585423,2026-12-26,43,Southend,AFC Hornchurch,2,1
+1585424,2026-12-26,43,Yeovil Town,Sutton Utd,3,0
+1587969,2026-12-26,50,Brackley Town,Oxford City,0,1
+1587970,2026-12-26,50,Chester,AFC Telford United,2,2
+1587971,2026-12-26,50,Chorley,Morecambe,0,0
+1587972,2026-12-26,50,Darlington 1883,Scarborough Athletic,1,3
+1587973,2026-12-26,50,Harborough Town,Bedford Town,2,2
+1587974,2026-12-26,50,Hebburn Town,South Shields,0,2
+1587975,2026-12-26,50,Hereford,Merthyr Town,5,0
+1587976,2026-12-26,50,King's Lynn Town,Spalding United,1,0
+1587977,2026-12-26,50,Macclesfield,Buxton,2,2
+1587978,2026-12-26,50,Marine,Southport,1,1
+1587979,2026-12-26,50,Radcliffe,Spennymoor Town,3,1
+1587980,2026-12-26,50,Worksop Town,Hednesford Town,2,3
+1588521,2026-12-26,51,Chelmsford City,Braintree,2,3
+1588522,2026-12-26,51,Dorking Wanderers,Horsham,2,1
+1588523,2026-12-26,51,Ebbsfleet United,Dagenham & Redbridge,2,1
+1588524,2026-12-26,51,Farnborough,Farnham Town,2,1
+1588525,2026-12-26,51,Folkestone Invicta,Dover,0,2
+1588526,2026-12-26,51,Hemel Hempstead Town,Chesham United,1,1
+1588527,2026-12-26,51,Maidstone Utd,Billericay Town,2,1
+1588528,2026-12-26,51,Salisbury,Weston-super-Mare,3,1
+1588529,2026-12-26,51,Slough Town,Maidenhead,1,0
+1588530,2026-12-26,51,Tonbridge Angels,AFC Totton,3,0
+1588532,2026-12-26,51,Walton & Hersham,Hampton & Richmond,2,1
+1593726,2026-12-26,188,Western Sydney Wanderers,Newcastle Jets,4,2
+1596606,2026-12-26,59,Avro,Curzon Ashton,0,2
+1596607,2026-12-26,59,AFC Emley,Cleethorpes Town,0,6
+1596608,2026-12-26,59,United of Manchester,Bury,3,5
+1596609,2026-12-26,59,Gainsborough Trinity,Guiseley AFC,1,2
+1596610,2026-12-26,59,Hyde United,Ashton United,3,2
+1596611,2026-12-26,59,Ilkeston Town,Alfreton Town,5,0
+1596613,2026-12-26,59,Leek Town,Quorn,1,2
+1596614,2026-12-26,59,Stockton Town,Workington,1,3
+1596615,2026-12-26,59,Rylands,Warrington Town,0,2
+1596616,2026-12-26,59,Whitby Town,Redcar Athletic,1,2
+1597069,2026-12-26,931,Bishop's Stortford,Leighton Town,3,0
+1597070,2026-12-26,931,Bury Town,Peterborough Sports,2,3
+1597071,2026-12-26,931,Kettering Town,Banbury United,2,0
+1597072,2026-12-26,931,Needham Market,Leiston,4,2
+1597073,2026-12-26,931,Racing Club Warwick,Leamington,4,3
+1597074,2026-12-26,931,Real Bedford,Hitchin Town,2,0
+1597075,2026-12-26,931,Redditch United,Alvechurch,1,3
+1597076,2026-12-26,931,Rushall Olympic,Stratford Town,2,2
+1597077,2026-12-26,931,Stourbridge,Bromsgrove Sporting,1,2
+1597231,2026-12-26,931,Stamford,Anstey Nomads,1,1
+1597530,2026-12-26,60,Basingstoke Town,Wimborne Town,0,0
+1597531,2026-12-26,60,Berkhamsted,Bracknell Town,2,2
+1597533,2026-12-26,60,Frome Town,Poole Town,1,2
+1597534,2026-12-26,60,Gloucester City,Chippenham Town,5,1
+1597535,2026-12-26,60,Hanworth Villa,Hanwell Town,0,0
+1597536,2026-12-26,60,Malvern Town,Evesham United,1,2
+1597537,2026-12-26,60,Plymouth Parkway,Taunton Town,1,0
+1597538,2026-12-26,60,Sholing,Havant & Wville,1,4
+1597540,2026-12-26,60,Yate Town,Bath City,1,3
+1598124,2026-12-26,296,Port FC,Uthai Thani,0,1
+1598125,2026-12-26,296,Prachuap,Ayutthaya FC,3,1
+1598126,2026-12-26,296,Buriram United,Bangkok United,3,0
+1598127,2026-12-26,296,Chiangrai United,Rayong FC,1,0
+1601674,2026-12-26,136,Avellino,Juve Stabia,6,0
+1602238,2026-12-26,570,Bibiani Gold Stars,Berekum Chelsea,2,1
+1602245,2026-12-26,570,Vision,Asante Kotoko,3,0
+1602791,2026-12-26,297,Phrae United,Chiangmai United,2,1
+1602792,2026-12-26,297,Kanchanaburi,Nong Bua Pitchaya,1,2
+1602793,2026-12-26,297,Muangthong United,Chanthaburi,1,1
+1602794,2026-12-26,297,Muang Loei United,Mahasarakham United,1,2
+1607499,2026-12-26,202,US Ben Guerdane,ES Tunis,0,0
+1607503,2026-12-26,202,ES Hammam-Sousse,AS Marsa,0,0
+1610688,2026-12-26,410,Kirivong Sok Sen Chey,Dangkor Senchey,2,0
+1610689,2026-12-26,410,National Defense,Svay Rieng,1,4
+1611421,2026-12-26,186,CR Belouizdad,Olympique Akbou,2,1
+1621435,2026-12-26,496,Hapoel Umm al-Fahm,Hapoel Tirat HaCarmel,2,2
+1621438,2026-12-26,496,Maccabi Neve Sha'anan,Hapoel Nazareth Illit,1,1
+1622898,2026-12-26,274,Bali United,Persebaya Surabaya,4,0
+1622899,2026-12-26,274,Java United,Dewa United,0,5
+1622900,2026-12-26,274,Garudayaksa,Isenmulang Kalteng,0,1
+1622901,2026-12-26,274,Persijap,PSM Makassar,1,2
+1622902,2026-12-26,274,PSS Sleman,Persija,2,2
+1628086,2026-12-26,542,Naft Maysan,Gharraf,2,0
+1628087,2026-12-26,542,Newroz,Al Karkh,1,1
+1628088,2026-12-26,542,Zakho,Duhok,1,1
+1628422,2026-12-26,311,Besa Kavajë,FK Kukesi,4,2
+1628423,2026-12-26,311,Burreli,Iliria Fushë-Krujë,0,1
+1628424,2026-12-26,311,Bylis,Korabi Peshkopi,2,0
+1628425,2026-12-26,311,Flamurtari,Oriku,1,0
+1628426,2026-12-26,311,Kastrioti Krujë,Besëlidhja Lezhë,0,1
+1628427,2026-12-26,311,Sopoti Librazhd,Pogradeci,0,1
+1630487,2026-12-26,418,Xankəndi FK,Şimal,0,0
+1630611,2026-12-26,400,Roan United,Red Arrows,1,1
+1630697,2026-12-26,400,Nchanga Rangers,NAPSA Stars,0,1
+1630704,2026-12-26,400,Power Dynamos,Man Utd Zambia Academy,2,0
+1632588,2026-12-26,405,Gicumbi,Etincelles,3,1
+1632589,2026-12-26,405,Gorilla,Marines,2,1
+1632590,2026-12-26,405,Mukura,APR,1,2
+1632591,2026-12-26,405,Sunrise,Al Hilal Omdurman,1,2
+1633969,2026-12-26,340,Ho Chi Minh,Bình Phước,0,3
+1634522,2026-12-26,309,Al Jubail,Al Shoalah,1,3
+1634523,2026-12-26,309,Al-Washm,Al-Kawkab,1,1
+1634524,2026-12-26,309,Al Arabi SC,Al Rawdhah,2,1
+1634525,2026-12-26,309,Al Loa,Jubbah,2,1
+1634527,2026-12-26,309,Jerash,Al Sharq,2,0
+1634528,2026-12-26,309,Al Entesar,Qilwah,1,1
+1639160,2026-12-26,677,Al-Khor,Al-Rayyan SC,1,2
+1639163,2026-12-26,677,Al Waab,Al-Duhail SC,1,5
+1639165,2026-12-26,677,Al Shamal,Al Wakrah,0,4
+1640151,2026-12-26,398,City Club,Abahani,2,1
+1640152,2026-12-26,398,Fakirerpool,Brothers Union,2,0
+1640154,2026-12-26,398,Rahmatgonj MFS,Fortis,0,0
+1641393,2026-12-26,363,Adama Kenema,Bahardar,2,1
+1641396,2026-12-26,363,Gamo Chencha,Mebrat Hayl,0,0
+1641397,2026-12-26,363,Awassa Kenema,Ethiopia Bunna,0,2
+1641398,2026-12-26,363,Mekelakeya,Hadiya Hosaena,1,1
+1641400,2026-12-26,363,Sheger Ketema,Welwalo Adigrat Uni,0,1
+1644321,2026-12-26,303,Al Jazira Al Hamra,Palm City,2,2
+1644322,2026-12-26,303,Al Thaid,Al Bataeh,0,3
+1645733,2026-12-26,425,Qamishli,Tishreen,0,3
+1645739,2026-12-26,425,Jaish,Homs Al Fidaa,1,4
+1646242,2026-12-26,424,FC Mk de Kinshasa,Maniema Union,1,2
+1646246,2026-12-26,424,Vita Club,Rangers,1,0
+1647355,2026-12-26,716,Warriors,Kowloon City,0,1
+1648060,2026-12-26,384,Beitar Jerusalem,Ashdod,3,0
+1648070,2026-12-26,384,Maccabi Haifa,Hapoel Ra'anana,2,0
+1648075,2026-12-26,384,Bnei Sakhnin,Hapoel Beer Sheva,2,1
+1649324,2026-12-26,584,Al Bashaer Club,Al Shomooa SC,1,1
+1649326,2026-12-26,584,Al-Khmes,Al Malaab El Libby,1,1
+1649330,2026-12-26,584,Al Afriqi Derna SC,Al Hilal,1,1
+1649399,2026-12-26,584,Al Jadida,Khaleej Sart,1,1
+1649647,2026-12-26,387,Al Faisaly,Al Buqa'a,1,1
+1649756,2026-12-26,844,Vegas,Étoile du Congo,2,0
+1649758,2026-12-26,844,Racing Club Brazzavile,Kondzo,1,1
+1651275,2026-12-26,417,Al Ahli,Al Riffa,0,2
+1651276,2026-12-26,417,Malkiya,East Riffa,1,5
+1651517,2026-12-26,828,AS Gabes,EM Mahdia,2,1
+1652107,2026-12-26,968,Lozo,Stade Migoveen,2,4
+1652108,2026-12-26,968,Mangasport,Pélican,2,0
+1652109,2026-12-26,968,Missile,FC 105,2,3
+1652110,2026-12-26,968,Stade Mandji,Ogooue FC,2,1
+1652111,2026-12-26,968,US Oyem,Cercle Mbéri,0,0
+1652112,2026-12-26,968,Vautour Club,Bitam,0,1
+1653317,2026-12-26,402,Alamal Atbara,Al-Ahly Merowe,1,1
+1653320,2026-12-26,402,Al Saham Ad Damer,Al Rabita Alsaleem,0,0
+1654619,2026-12-26,726,Oman Club,Al Seeb,0,2
+1654620,2026-12-26,726,Sohar,Al-Nahda,1,1
+1657503,2026-12-26,200,UTS Rabat,CR Khemis Zemamra,0,0
+1657504,2026-12-26,200,Moghreb Tetouan,FAR Rabat,0,2
+1657505,2026-12-26,200,CODM Meknès,Maghreb Fès,0,0
+1659790,2026-12-26,187,Usm El Harrach,MC Saida,5,0
+1660715,2026-12-26,762,Kédia,Tevragh-Zeïne,0,1
+1660716,2026-12-26,762,SNIM,Nouakchott Academie,1,2
+1660717,2026-12-26,762,Kaédi,N'Zidane,0,0
+1660718,2026-12-26,762,Chemal,Pompiers,2,0
+1660719,2026-12-26,762,Nouadhibou,Armée,3,0
+1661418,2026-12-26,201,KAC Kenitra,Riadi Salmi,0,2
+1661419,2026-12-26,201,Union Sportive Boujaad,Mouloudia Oujda,0,0
+1661420,2026-12-26,201,USM Oujda,Chabab Atl. Khenifra,0,0
+1661421,2026-12-26,201,Yacoub El Mansour,Olympique Safi,2,1
+1661434,2026-12-26,598,US Bougouba,Binga,0,3
+1661435,2026-12-26,598,ASKO,USFAS Bamako,0,0
+1661436,2026-12-26,598,Derby Academie,Onze Créateurs,3,1
+1666436,2026-12-26,386,Adiake,San-Pédro,0,2
+1666437,2026-12-26,386,SOL,Stella,2,0
+1666665,2026-12-26,403,Diambars,DSC,1,1
+1666666,2026-12-26,403,Essamaye,HLM,1,1
+1666667,2026-12-26,403,Wally Daan,Teungueth,0,0
+1666668,2026-12-26,403,Gorée,Guédiawaye,0,2

@@ -1,0 +1,31 @@
+codigo,fecha,hora,inicio,local,visitante
+KSA,2027-01-02,10:30,2027-01-02 10:30,Al Faisaly,Al Riyadh
+KSA,2027-01-02,11:55,2027-01-02 11:55,Al Diriyah,Al Shabab
+KSA,2027-01-02,13:30,2027-01-02 13:30,Al Qadsiah,Al Khaleej
+AUS,2027-01-02,05:40,2027-01-02 05:40,Sydney FC,Brisbane Roar FC
+CRC,2027-01-03,19:00,2027-01-03 19:00,Saprissa,Cartaginés
+AUS,2027-01-03,03:00,2027-01-03 03:00,Melbourne Victory,Perth Glory FC
+KSA,2027-01-07,10:35,2027-01-07 10:35,Al Fayha,Neom SC
+KSA,2027-01-07,12:10,2027-01-07 12:10,Al Kholood,Al Ittihad
+KSA,2027-01-07,13:30,2027-01-07 13:30,Al Fateh,Al Nassr
+MEX,2027-01-08,22:00,2027-01-08 22:00,Atlante,Querétaro
+MEX,2027-01-09,00:00,2027-01-09 00:00,Atlas,León
+MEX,2027-01-09,00:00,2027-01-09 00:00,FC Juárez,Cruz Azul
+KSA,2027-01-08,10:35,2027-01-08 10:35,Al Faisaly,Al Hilal
+KSA,2027-01-08,11:45,2027-01-08 11:45,Al Khaleej,Al Taawoun
+KSA,2027-01-08,14:00,2027-01-08 14:00,Al Ahli,Al Diriyah
+AUS,2027-01-08,05:40,2027-01-08 05:40,Central Coast Mariners FC,Western Sydney Wanderers FC
+AUS,2027-01-08,07:45,2027-01-08 07:45,Perth Glory FC,Macarthur FC
+MEX,2027-01-09,20:00,2027-01-09 20:00,Atlético de San Luis,Pumas UNAM
+MEX,2027-01-09,22:00,2027-01-09 22:00,América,Necaxa
+MEX,2027-01-09,22:00,2027-01-09 22:00,Tigres UANL,Santos
+MEX,2027-01-10,00:00,2027-01-10 00:00,Tijuana,Guadalajara
+KSA,2027-01-09,09:30,2027-01-09 09:30,Al Hazem,Abha
+KSA,2027-01-09,12:00,2027-01-09 12:00,Al Riyadh,Al Ettifaq
+KSA,2027-01-09,13:30,2027-01-09 13:30,Al Qadsiah,Al Shabab
+AUS,2027-01-09,03:00,2027-01-09 03:00,Newcastle Jets,Auckland FC
+AUS,2027-01-09,04:00,2027-01-09 04:00,Brisbane Roar FC,Melbourne Victory
+AUS,2027-01-09,05:40,2027-01-09 05:40,Adelaide United FC,Sydney FC
+MEX,2027-01-10,21:00,2027-01-10 21:00,Toluca,Puebla
+MEX,2027-01-10,23:00,2027-01-10 23:00,Pachuca,Monterrey
+AUS,2027-01-10,03:00,2027-01-10 03:00,Melbourne City FC,Wellington Phoenix
